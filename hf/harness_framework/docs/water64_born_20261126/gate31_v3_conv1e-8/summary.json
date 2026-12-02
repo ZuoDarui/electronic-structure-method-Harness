@@ -1,0 +1,261 @@
+{
+ "status": "accepted",
+ "passed_count": 31,
+ "case_count": 31,
+ "reasons": [],
+ "max_metrics": {
+  "anchor_energy_abs": 2.220446049250313e-16,
+  "density_max_abs": 5.893752152985599e-10,
+  "density_reconstruction_max_abs": 2.6020852139652106e-18,
+  "density_symmetry_max_abs": 0.0,
+  "electron_count_abs": 2.842170943040401e-14,
+  "energy_max_abs": 5.684341886080801e-13,
+  "energy_reconstruction_abs": 4.547473508864641e-13,
+  "idempotency_max_abs": 1.5987211554602254e-14,
+  "jk_linearity_max_abs": 1.5987211554602254e-14,
+  "jk_max_abs": 1.7763568394002505e-14,
+  "jk_symmetry_max_abs": 0.0,
+  "occupation_max_abs": 0.0,
+  "orbital_equation_max_abs": 8.384642979919477e-11,
+  "orbital_order_error": 0.0,
+  "orthogonality_max_abs": 3.7124218754979634e-14,
+  "residual_max_abs": 1.660784842982821e-10
+ },
+ "tolerances": {
+  "anchor_energy_abs": 1e-09,
+  "density_max_abs": 1e-08,
+  "density_reconstruction_max_abs": 1e-10,
+  "density_symmetry_max_abs": 1e-11,
+  "electron_count_abs": 1e-09,
+  "energy_max_abs": 1e-08,
+  "energy_reconstruction_abs": 1e-09,
+  "idempotency_max_abs": 1e-08,
+  "jk_linearity_max_abs": 1e-09,
+  "jk_max_abs": 1e-09,
+  "jk_symmetry_max_abs": 1e-11,
+  "occupation_max_abs": 1e-12,
+  "orbital_equation_max_abs": 1e-07,
+  "orbital_order_error": 1e-12,
+  "orthogonality_max_abs": 1e-10,
+  "residual_max_abs": 1e-07
+ },
+ "cases": [
+  {
+   "case_id": "h2-sto3g-exact",
+   "status": "passed",
+   "scf_cycles": 1,
+   "candidate_energy": -1.1167593073964253,
+   "reference_energy": -1.1167593073964255
+  },
+  {
+   "case_id": "h2-sto3g-df",
+   "status": "passed",
+   "scf_cycles": 1,
+   "candidate_energy": -1.1167936336519935,
+   "reference_energy": -1.1167936336519941
+  },
+  {
+   "case_id": "h2-stretched-631g-exact",
+   "status": "passed",
+   "scf_cycles": 9,
+   "candidate_energy": -0.9974972943283564,
+   "reference_energy": -0.9974972943283578
+  },
+  {
+   "case_id": "h2-stretched-631g-df",
+   "status": "passed",
+   "scf_cycles": 9,
+   "candidate_energy": -0.9975855760552934,
+   "reference_energy": -0.997585576055295
+  },
+  {
+   "case_id": "heh-cation-631g-exact",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -2.909841631386981,
+   "reference_energy": -2.9098416313869793
+  },
+  {
+   "case_id": "heh-cation-631g-df",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -2.9098864625903174,
+   "reference_energy": -2.9098864625903174
+  },
+  {
+   "case_id": "he-ccpvdz-exact",
+   "status": "passed",
+   "scf_cycles": 2,
+   "candidate_energy": -2.8551604772427392,
+   "reference_energy": -2.8551604772427397
+  },
+  {
+   "case_id": "he-ccpvdz-df",
+   "status": "passed",
+   "scf_cycles": 2,
+   "candidate_energy": -2.855162189023412,
+   "reference_energy": -2.855162189023414
+  },
+  {
+   "case_id": "be-631g-exact",
+   "status": "passed",
+   "scf_cycles": 3,
+   "candidate_energy": -14.566764033509624,
+   "reference_energy": -14.566764033509637
+  },
+  {
+   "case_id": "be-631g-df",
+   "status": "passed",
+   "scf_cycles": 3,
+   "candidate_energy": -14.566734086925848,
+   "reference_energy": -14.566734086925873
+  },
+  {
+   "case_id": "lih-631g-exact",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -7.979321565020229,
+   "reference_energy": -7.979321565020226
+  },
+  {
+   "case_id": "lih-631g-df",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -7.979320144964469,
+   "reference_energy": -7.9793201449644675
+  },
+  {
+   "case_id": "hf-631g-exact",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -99.98340893328242,
+   "reference_energy": -99.98340893328243
+  },
+  {
+   "case_id": "hf-631g-df",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -99.97865606002091,
+   "reference_energy": -99.97865606002085
+  },
+  {
+   "case_id": "water-631gs-exact",
+   "status": "passed",
+   "scf_cycles": 13,
+   "candidate_energy": -76.00910803237788,
+   "reference_energy": -76.00910803237784
+  },
+  {
+   "case_id": "water-631gs-df",
+   "status": "passed",
+   "scf_cycles": 13,
+   "candidate_energy": -76.0083061218328,
+   "reference_energy": -76.00830612183282
+  },
+  {
+   "case_id": "water-ccpvdz-exact",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -76.02676567312005,
+   "reference_energy": -76.02676567312005
+  },
+  {
+   "case_id": "water-ccpvdz-df",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -76.02593629970248,
+   "reference_energy": -76.02593629970238
+  },
+  {
+   "case_id": "ammonia-sto3g-exact",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -55.45408566958295,
+   "reference_energy": -55.454085669582966
+  },
+  {
+   "case_id": "ammonia-sto3g-df",
+   "status": "passed",
+   "scf_cycles": 12,
+   "candidate_energy": -55.45243913423823,
+   "reference_energy": -55.452439134238276
+  },
+  {
+   "case_id": "methane-631g-exact",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -40.18048776613086,
+   "reference_energy": -40.18048776613083
+  },
+  {
+   "case_id": "methane-631g-df",
+   "status": "passed",
+   "scf_cycles": 10,
+   "candidate_energy": -40.18034950677231,
+   "reference_energy": -40.1803495067723
+  },
+  {
+   "case_id": "n2-ccpvdz-exact",
+   "status": "passed",
+   "scf_cycles": 11,
+   "candidate_energy": -108.95412801374538,
+   "reference_energy": -108.95412801374523
+  },
+  {
+   "case_id": "n2-ccpvdz-df",
+   "status": "passed",
+   "scf_cycles": 11,
+   "candidate_energy": -108.95089911060727,
+   "reference_energy": -108.95089911060681
+  },
+  {
+   "case_id": "co-631g-exact",
+   "status": "passed",
+   "scf_cycles": 13,
+   "candidate_energy": -112.66720455887626,
+   "reference_energy": -112.66720455887621
+  },
+  {
+   "case_id": "co-631g-df",
+   "status": "passed",
+   "scf_cycles": 13,
+   "candidate_energy": -112.66624140541653,
+   "reference_energy": -112.66624140541644
+  },
+  {
+   "case_id": "ethylene-sto3g-exact",
+   "status": "passed",
+   "scf_cycles": 11,
+   "candidate_energy": -77.07208779770465,
+   "reference_energy": -77.07208779770465
+  },
+  {
+   "case_id": "ethylene-sto3g-df",
+   "status": "passed",
+   "scf_cycles": 11,
+   "candidate_energy": -77.07203644191381,
+   "reference_energy": -77.07203644191384
+  },
+  {
+   "case_id": "formaldehyde-631g-exact",
+   "status": "passed",
+   "scf_cycles": 14,
+   "candidate_energy": -113.80725641360944,
+   "reference_energy": -113.8072564136095
+  },
+  {
+   "case_id": "formaldehyde-631g-df",
+   "status": "passed",
+   "scf_cycles": 14,
+   "candidate_energy": -113.80634840547147,
+   "reference_energy": -113.80634840547147
+  },
+  {
+   "case_id": "water8-ccpvtz-df",
+   "status": "passed",
+   "scf_cycles": 18,
+   "candidate_energy": -608.443107377953,
+   "reference_energy": -608.4431073779535
+  }
+ ]
+}

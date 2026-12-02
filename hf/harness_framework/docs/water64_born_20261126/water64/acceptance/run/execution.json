@@ -1,0 +1,34 @@
+{
+ "returncode": 0,
+ "timed_out": false,
+ "elapsed_seconds": 2452.990265255794,
+ "status": "passed",
+ "input_sha256": "09384c9ff24c84b3d1d111e02835007fe9db98195f05bbbb19ef27757180d0f8",
+ "candidate_sha256": "cbc0dda0fd1a57ab396c10056d7e1ae07493e6820ecc4269241816d14fced2d0",
+ "threads": 48,
+ "memory_limit_mb": 262144.0,
+ "address_space_limit_bytes": 275951648768,
+ "stages": [
+  {
+   "name": "hf.jk0",
+   "elapsed_seconds": 324.62054681405425
+  },
+  {
+   "name": "hf.jk1",
+   "elapsed_seconds": 303.7002194561064
+  },
+  {
+   "name": "hf.jksum",
+   "elapsed_seconds": 305.94482535962015
+  },
+  {
+   "name": "hf.solve",
+   "elapsed_seconds": 1404.8100495757535
+  }
+ ],
+ "stdout": "{\"status\": \"passed\", \"error\": null}\n",
+ "stderr": "",
+ "error": null,
+ "output_path": "/tmp/zdr-esm-w64/water64/acceptance/run/hf-large-_x73rfua/candidate_output.npz",
+ "stage_dir": "/tmp/zdr-esm-w64/water64/acceptance/run/hf-large-_x73rfua"
+}

@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "reasons": [],
+  "switch_names": [
+    "k_algo",
+    "guess",
+    "accel",
+    "final_rebuild",
+    "precision"
+  ],
+  "template": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/make_variants.py",
+  "template_sha256": "d8c0a0a41976cd5f0c3a48c2a95d73152194119db7cae9fb787515e0f5617469",
+  "variants": [
+    {
+      "name": "R0-densK",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "core",
+        "k_algo": "density",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R1-occK",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "core",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R2-occK-SADfull",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_full",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R3-occK-SADblock",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R4-occK-SADblock-ADIIS",
+      "switches": {
+        "accel": "adiis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R5-occK-SADblock-noRebuild",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": false,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "name": "R6-occK-SADblock-mixed",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "mixed"
+      }
+    },
+    {
+      "name": "R7-occK-SADblock-noRebuild-mixed",
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": false,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "mixed"
+      }
+    }
+  ]
+}

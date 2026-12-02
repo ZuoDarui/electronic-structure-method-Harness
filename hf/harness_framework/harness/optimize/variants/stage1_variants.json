@@ -1,0 +1,148 @@
+[
+ {
+  "name": "A0-generated",
+  "role": "implementation_reference",
+  "path": "outputs/single_gpt6astra_20261123_02/accepted/solution.py",
+  "algorithm": "harness-generated program; same algorithm as R0 (K from density, core guess, DIIS, final rebuild, fp64)",
+  "provenance": "harness-generated (gpt-6-astra, run single_gpt6astra_20261123_02); M1/M2 program",
+  "jk_functions": [
+   "_jk"
+  ]
+ },
+ {
+  "name": "R0-densK",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R0-densK/solution.py",
+  "algorithm": "A0's algorithm: K from the density, core guess, DIIS, final rebuild, float64.",
+  "switches": {
+   "k_algo": "density",
+   "guess": "core",
+   "accel": "diis",
+   "final_rebuild": true,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R1-occK",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R1-occK/solution.py",
+  "algorithm": "R0 with K from occupied orbitals.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "core",
+   "accel": "diis",
+   "final_rebuild": true,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R2-occK-SADfull",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R2-occK-SADfull/solution.py",
+  "algorithm": "R1 + SAD guess on the full DF tensor.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_full",
+   "accel": "diis",
+   "final_rebuild": true,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R3-occK-SADblock",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R3-occK-SADblock/solution.py",
+  "algorithm": "R1 + SAD guess on atomic DF blocks.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_block",
+   "accel": "diis",
+   "final_rebuild": true,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R4-occK-SADblock-ADIIS",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R4-occK-SADblock-ADIIS/solution.py",
+  "algorithm": "R3 + ADIIS/DIIS.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_block",
+   "accel": "adiis",
+   "final_rebuild": true,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R5-occK-SADblock-noRebuild",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R5-occK-SADblock-noRebuild/solution.py",
+  "algorithm": "R3 without the final Fock rebuild.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_block",
+   "accel": "diis",
+   "final_rebuild": false,
+   "precision": "fp64"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R6-occK-SADblock-mixed",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R6-occK-SADblock-mixed/solution.py",
+  "algorithm": "R3 + mixed float32/float64 SCF.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_block",
+   "accel": "diis",
+   "final_rebuild": true,
+   "precision": "mixed"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ },
+ {
+  "name": "R7-occK-SADblock-noRebuild-mixed",
+  "role": "algorithm",
+  "path": "harness/optimize/variants/R7-occK-SADblock-noRebuild-mixed/solution.py",
+  "algorithm": "R3 without the final rebuild + mixed float32/float64 SCF.",
+  "switches": {
+   "k_algo": "occupied",
+   "guess": "sad_block",
+   "accel": "diis",
+   "final_rebuild": false,
+   "precision": "mixed"
+  },
+  "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+  "jk_functions": [
+   "fock_matrix"
+  ]
+ }
+]

@@ -1,0 +1,99 @@
+{
+  "schema": "hf.subblock-bench/1",
+  "function": "_sad_atomic_blocks",
+  "replacement_function": "_sad_atomic_blocks",
+  "original": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/stage2/v2/solution.py",
+  "replacement": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/stage2/subblocks/sad_gemm.py",
+  "tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-12
+  },
+  "compared_outputs": [
+    0
+  ],
+  "repeat": 5,
+  "threads": "1",
+  "snapshots": 5,
+  "passed": true,
+  "total_original_s": 0.3490547677502036,
+  "total_replacement_s": 0.32144290767610073,
+  "aggregate_speedup": 1.085899733404371,
+  "max_peak_ratio": 0.9707880434782609,
+  "rows": [
+    {
+      "snapshot": "formaldehyde-631g-df/_sad_atomic_blocks.call0001.json",
+      "problem": "formaldehyde-631g-df.npz",
+      "nao": 22,
+      "call": 1,
+      "original_s": 0.0026532504707574844,
+      "original_peak_bytes": 411695,
+      "replacement_s": 0.0020707352086901665,
+      "replacement_peak_bytes": 333192,
+      "max_abs_diff": 5.212318906954777e-15,
+      "reference_scale": 2.0918057834087147,
+      "passed": true,
+      "speedup": 1.2813084259265506,
+      "reasons": []
+    },
+    {
+      "snapshot": "h2-stretched-631g-df/_sad_atomic_blocks.call0001.json",
+      "problem": "h2-stretched-631g-df.npz",
+      "nao": 4,
+      "call": 1,
+      "original_s": 0.0009149136021733284,
+      "original_peak_bytes": 11776,
+      "replacement_s": 0.0006529353559017181,
+      "replacement_peak_bytes": 11432,
+      "max_abs_diff": 0.0,
+      "reference_scale": 0.5905688156126249,
+      "passed": true,
+      "speedup": 1.4012315214724627,
+      "reasons": []
+    },
+    {
+      "snapshot": "n2-ccpvdz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "n2-ccpvdz-df.npz",
+      "nao": 28,
+      "call": 1,
+      "original_s": 0.002297542989253998,
+      "original_peak_bytes": 793303,
+      "replacement_s": 0.0018879557028412819,
+      "replacement_peak_bytes": 638816,
+      "max_abs_diff": 5.218048215738236e-15,
+      "reference_scale": 2.0237995215038835,
+      "passed": true,
+      "speedup": 1.2169475087769839,
+      "reasons": []
+    },
+    {
+      "snapshot": "water-ccpvdz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "water-ccpvdz-df.npz",
+      "nao": 24,
+      "call": 1,
+      "original_s": 0.002138175070285797,
+      "original_peak_bytes": 488935,
+      "replacement_s": 0.0016528284177184105,
+      "replacement_peak_bytes": 376728,
+      "max_abs_diff": 3.219646771412954e-15,
+      "reference_scale": 2.001745559519477,
+      "passed": true,
+      "speedup": 1.293646120410591,
+      "reasons": []
+    },
+    {
+      "snapshot": "water8-ccpvtz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "water8-ccpvtz-df.npz",
+      "nao": 464,
+      "call": 1,
+      "original_s": 0.341050885617733,
+      "original_peak_bytes": 59532023,
+      "replacement_s": 0.31517845299094915,
+      "replacement_peak_bytes": 55441656,
+      "max_abs_diff": 0.0,
+      "reference_scale": 1.914302821580237,
+      "passed": true,
+      "speedup": 1.0820882023541336,
+      "reasons": []
+    }
+  ]
+}

@@ -20,7 +20,7 @@ DEFAULT_TOLERANCES = {
     "jk_max_abs": 1e-9,
     "jk_symmetry_max_abs": 1e-11,
     "jk_linearity_max_abs": 1e-9,
-    "density_max_abs": 1e-6,
+    "density_max_abs": 1e-8,
     "density_symmetry_max_abs": 1e-11,
     "electron_count_abs": 1e-9,
     "idempotency_max_abs": 1e-8,
@@ -71,6 +71,11 @@ def validate_spec(raw: dict) -> dict:
             raise ValueError(f"{name}: charge must be an integer")
         if case.get("unit", "Angstrom") not in {"Angstrom", "Bohr"}:
             raise ValueError(f"{name}: unit must be Angstrom or Bohr")
+        if "integral_modes" in case:
+            own = case["integral_modes"]
+            if (not isinstance(own, list) or not own or any(not isinstance(mode, str) for mode in own)
+                    or len(set(own)) != len(own) or any(mode not in modes for mode in own)):
+                raise ValueError(f"{name}: integral_modes must be a distinct nonempty subset of the campaign modes")
         if "anchor_energy" in case:
             anchor = case["anchor_energy"]
             if isinstance(anchor, bool) or not isinstance(anchor, (int, float)) or not math.isfinite(anchor):
@@ -133,11 +138,13 @@ def load_spec(path: str | Path) -> dict:
 
 
 def expand_cases(spec: dict) -> list[dict]:
-    """Expand six geometries × two modes into twelve required executions."""
+    """Expand every geometry × its integral modes into the required executions."""
     spec = validate_spec(spec)
     expanded = []
     for case in spec["cases"]:
-        for mode in spec["integral_modes"]:
+        # A case may restrict itself to a subset of the campaign modes (e.g. DF only
+        # for systems whose dense four-index ERI cannot be materialized).
+        for mode in case.get("integral_modes", spec["integral_modes"]):
             record = copy.deepcopy(case)
             record["base_id"] = record["id"]
             record["id"] += "-" + mode

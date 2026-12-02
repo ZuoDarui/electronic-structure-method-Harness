@@ -9,7 +9,10 @@ One run = one generated RHF program = one accuracy verdict.
 * Acceptance is accuracy only. Every case runs on CPU (NumPy backend) and the
   trusted verifier recomputes energy, J/K, density and SCF-consistency errors
   against independent PySCF references. There is no GPU stage, no external
-  CUDA trace, no timing/speedup gate, no large-molecule run and no holdout.
+  CUDA trace, no timing/speedup gate and no holdout.
+* Larger systems (water clusters, linear alkanes; cc-pVTZ, DF only) live in an
+  optional catalog and are assessed only when the operator names them with
+  ``--large-systems``. The default run stays small-molecule only.
 * The candidate never sees references; the model sees only the public task,
   contract, and (optionally) the previous run's public diagnostics.
 """
@@ -35,6 +38,9 @@ SINGLE_SCHEMA = "rhf-single-shot-accuracy/1"
 DEFAULT_TASK = Path(__file__).resolve().parents[2] / "harness/generation/rhf_small_accuracy.json"
 DEFAULT_MAX_ATOMS = 8
 DEFAULT_MAX_NAO = 40
+DEFAULT_LARGE_CATALOG = Path(__file__).resolve().parents[2] / "harness/generation/rhf_large_systems.json"
+LARGE_CATALOG_SCHEMA = "rhf-large-system-catalog/1"
+LARGE_TIER = "large"
 _WORKER = Path(__file__).with_name("worker.py")
 
 ACCURACY_CONTRACT = """Implement only solution.py with these real-valued float64 interfaces:
@@ -42,8 +48,7 @@ build_jk(problem, density, backend) -> (J, K)
 solve(problem, options, backend) -> dict(energy, density, mo_coeff, mo_energy,
     occupations, converged, history).
 This run is a CPU correctness gate: backend is always the string 'numpy'.
-Speed, GPU use and large molecules are NOT assessed; prefer clear, numerically
-robust NumPy/SciPy code over performance tricks.
+{scale_note}
 problem is a dictionary: overlap=S[n,n], hcore=H[n,n], enuc=float,
 nelectron=int, metadata=dict, plus eri[n,n,n,n] for exact mode or
 df_factors[P,n,n] for DF mode. Arrays are read-only NumPy arrays. S is full
@@ -66,10 +71,30 @@ residual_norm (finite). Return a nonempty history.
 Only NumPy, SciPy and approved standard mathematical helpers may be imported.
 No PySCF, other QC solver, filesystem, process or network access. Do not read
 reference files or hard-code molecular answers.
-Acceptance (all small molecules, exact and DF): |E-E_ref|<=1e-8 Eh, trial J/K
-within 1e-9, density within 1e-6, FDS-SDF within 1e-7, S-orthonormality within
+Acceptance (every listed case, in its listed modes): |E-E_ref|<=1e-8 Eh, trial J/K
+within 1e-9, density within 1e-8, FDS-SDF within 1e-7, S-orthonormality within
 1e-10, and the other listed tolerances.
 """
+
+
+SMALL_ONLY_NOTE = """Speed, GPU use and large molecules are NOT assessed; prefer clear, numerically
+robust NumPy/SciPy code over performance tricks."""
+
+
+def accuracy_contract(spec: dict) -> str:
+    """The public contract; it states the scale actually assessed in this run."""
+    large = [case for case in spec["cases"] if case.get("tier") == LARGE_TIER]
+    if not large:
+        return ACCURACY_CONTRACT.format(scale_note=SMALL_ONLY_NOTE)
+    nao = max(int(case.get("nao", 0)) for case in large)
+    naux = max(int(case.get("naux", 0)) for case in large)
+    note = (f"Speed and GPU use are NOT scored, but this run also includes larger systems in DF mode only "
+            f"(up to nao={nao}, naux={naux}); every case must finish within "
+            f"{spec.get('execution', {}).get('timeout_s', 300):g} s "
+            f"wall time and memory_limit_mb={spec['memory_limit_mb']:g} on one CPU thread. Never form an "
+            f"nao^4 array; contract df_factors in blocks (df_block_size) and keep memory near the size of "
+            f"df_factors itself.")
+    return ACCURACY_CONTRACT.format(scale_note=note)
 
 
 class SingleShotError(RuntimeError):
@@ -103,18 +128,133 @@ def validate_accuracy_spec(raw: dict) -> dict:
     if limits.get("backend", "numpy") != "numpy":
         raise ValueError("the single-shot accuracy gate runs the NumPy backend only")
     for case in spec["cases"]:
+        if case.get("tier") == LARGE_TIER:
+            # Operator-selected catalog systems: bounded by the memory check, not the small limits.
+            if case.get("integral_modes", spec["integral_modes"]) != ["df"]:
+                raise ValueError(f"{case['id']}: large systems are assessed in DF mode only")
+            for key in ("nao", "naux"):
+                if isinstance(case.get(key), bool) or not isinstance(case.get(key), int) or case[key] < 1:
+                    raise ValueError(f"{case['id']}: large systems must record a positive integer {key}")
+            continue
         count = _count_atoms(case["atom"])
         if count > max_atoms:
             raise ValueError(f"{case['id']}: {count} atoms exceeds the small-molecule limit {max_atoms}")
+    reference = spec.get("reference", {})
+    if not isinstance(reference, dict) or set(reference) - {"timeout_s", "threads"}:
+        raise ValueError("reference may only set timeout_s and threads")
+    timeout = reference.get("timeout_s", 300)
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("reference.timeout_s must be finite and positive")
+    threads = reference.get("threads", 1)
+    if isinstance(threads, bool) or not isinstance(threads, int) or threads < 1:
+        raise ValueError("reference.threads must be a positive integer")
     spec["accuracy_only"] = {"max_atoms": max_atoms, "max_nao": max_nao, "backend": "numpy"}
     return spec
+
+
+def load_large_catalog(path=DEFAULT_LARGE_CATALOG) -> dict:
+    path = Path(path).resolve()
+    catalog = load_json(path)
+    if not isinstance(catalog, dict) or catalog.get("schema") != LARGE_CATALOG_SCHEMA:
+        raise ValueError(f"{path}: not a {LARGE_CATALOG_SCHEMA} catalog")
+    systems = catalog.get("systems")
+    if not isinstance(systems, list) or not systems:
+        raise ValueError(f"{path}: systems must be a nonempty list")
+    ids = [system.get("id") for system in systems]
+    if len(set(ids)) != len(ids):
+        raise ValueError(f"{path}: duplicate system ids")
+    catalog["_path"] = str(path)
+    return catalog
+
+
+def _read_xyz(path: Path, expected_sha256: str, expected_atoms: int) -> str:
+    if digest(path) != expected_sha256:
+        raise ValueError(f"{path}: sha256 differs from the catalog pin")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    natm = int(lines[0].split()[0])
+    atoms = [line.split() for line in lines[2:2 + natm]]
+    if natm != expected_atoms or len(atoms) != natm or any(len(atom) != 4 for atom in atoms):
+        raise ValueError(f"{path}: expected {expected_atoms} atoms in 'El x y z' format")
+    return "\n".join(" ".join(atom) for atom in atoms)
+
+
+def large_system_cases(catalog: dict, ids) -> list[dict]:
+    """Turn operator-chosen catalog ids into task cases (geometry read from the pinned xyz)."""
+    by_id = {system["id"]: system for system in catalog["systems"]}
+    aliases = {system["id"].removesuffix("-ccpvtz"): system["id"] for system in catalog["systems"]}
+    chosen = []
+    for raw in ids:
+        key = aliases.get(raw, raw)
+        if key not in by_id:
+            raise ValueError(f"unknown large system {raw!r}; choose from: {', '.join(by_id)}")
+        if key not in chosen:
+            chosen.append(key)
+    base = Path(catalog["_path"]).parent
+    cases = []
+    for key in chosen:
+        system = by_id[key]
+        atom = _read_xyz((base / system["xyz"]).resolve(), system["xyz_sha256"], int(system["natm"]))
+        cases.append({"id": key, "atom": atom, "basis": system["basis"], "charge": int(system.get("charge", 0)),
+                      "integral_modes": list(system.get("integral_modes", ["df"])), "tier": LARGE_TIER,
+                      "family": system.get("family"), "nao": int(system["nao"]), "naux": int(system["naux"]),
+                      "natm": int(system["natm"]), "xyz_sha256": system["xyz_sha256"]})
+    return cases
+
+
+def with_large_systems(raw_task: dict, ids, catalog_path=DEFAULT_LARGE_CATALOG) -> dict:
+    """Small-molecule task plus the large systems the operator named (none by default)."""
+    task = copy.deepcopy(raw_task)
+    ids = [i for i in (ids or []) if i]
+    if not ids:
+        return task
+    catalog = load_large_catalog(catalog_path)
+    if catalog.get("auxbasis", task.get("auxbasis")) != task.get("auxbasis"):
+        raise ValueError("catalog auxbasis differs from the task auxbasis")
+    known = {case["id"] for case in task["cases"]}
+    for case in large_system_cases(catalog, ids):
+        if case["id"] in known:
+            raise ValueError(f"{case['id']}: already present in the task")
+        task["cases"].append(case)
+    task["large_systems"] = {"catalog": catalog["name"], "catalog_sha256": digest(Path(catalog["_path"])),
+                             "selected": [case["id"] for case in task["cases"] if case.get("tier") == LARGE_TIER]}
+    return task
+
+
+def df_working_set_bytes(nao: int, naux: int) -> int:
+    """Same estimate the trusted PySCF worker enforces for DF preparation."""
+    return 4 * 8 * naux * nao**2 + 3 * 8 * naux**2 + 8 * 64 * nao**2
+
+
+def check_large_feasibility(spec: dict, candidate_memory_mb: float) -> list[str]:
+    """Reasons a selected large system cannot run under the configured memory limits."""
+    reasons = []
+    for case in spec["cases"]:
+        if case.get("tier") != LARGE_TIER:
+            continue
+        factors = 8 * case["naux"] * case["nao"] ** 2
+        trusted = df_working_set_bytes(case["nao"], case["naux"])
+        if trusted > spec["memory_limit_mb"] * 1e6:
+            reasons.append(f"{case['id']}: trusted DF reference needs ~{trusted / 1e9:.1f} GB "
+                           f"> memory_limit_mb={spec['memory_limit_mb']:g}")
+        if factors > candidate_memory_mb * 1e6:
+            reasons.append(f"{case['id']}: dense df_factors alone are {factors / 1e9:.1f} GB "
+                           f"> candidate memory limit {candidate_memory_mb:g} MB")
+    return reasons
 
 
 def _public_prompt(spec: dict) -> dict:
     return {key: copy.deepcopy(spec[key]) for key in (
         "schema_version", "name", "method", "description", "dependency_boundary", "integral_modes",
-        "auxbasis", "cases", "tolerances", "solver", "memory_limit_mb", "accuracy_only",
-    ) if key in spec}
+        "auxbasis", "cases", "tolerances", "solver", "memory_limit_mb", "accuracy_only", "execution",
+    ) if key in spec} | {"cases": [_public_case(case) for case in spec["cases"]]}
+
+
+def _public_case(case: dict) -> dict:
+    # Large geometries are hundreds of lines; the model needs the scale, not the coordinates.
+    if case.get("tier") != LARGE_TIER:
+        return copy.deepcopy(case)
+    return {key: case[key] for key in ("id", "family", "basis", "charge", "integral_modes", "natm", "nao", "naux", "tier")
+            if key in case}
 
 
 def public_feedback(result: dict) -> dict:
@@ -302,17 +442,50 @@ class SingleShotRun:
         return result
 
     # -- stages ------------------------------------------------------------
+    def _reuse(self, spec, reference_run):
+        """Reuse trusted references prepared by an earlier run for identical case definitions."""
+        from .spec import expand_cases
+        source = Path(reference_run).resolve()
+        old_spec = load_json(source / "spec.json")
+        records = {record["id"]: record for record in load_json(source / "prepared.json")}
+        old_cases = {case["id"]: case for case in old_spec["cases"]}
+        for key in ("auxbasis", "seed"):
+            if old_spec.get(key) != spec.get(key):
+                raise InvalidTask(f"reference run {source.name} has a different {key}")
+        prepared = []
+        for case in expand_cases(spec):
+            base = case["base_id"]
+            current = next(c for c in spec["cases"] if c["id"] == base)
+            if old_cases.get(base) != current or case["id"] not in records:
+                raise InvalidTask(f"{case['id']}: not prepared identically in reference run {source.name}")
+            record = records[case["id"]]
+            for key in ("problem_path",):
+                if not Path(record[key]).is_file():
+                    raise InvalidTask(f"{case['id']}: reference file missing: {record[key]}")
+            prepared.append(record)
+        event(self.root, "reused_pyscf_references", source=str(source), cases=len(prepared))
+        atomic_json(self.root / "prepared.json", prepared)
+        atomic_json(self.root / "reference_source.json", {"run": str(source), "cases": [r["id"] for r in prepared]})
+        return prepared
+
     def _prepare(self, spec):
         from .spec import expand_cases
         prepared = []
         limit = spec["accuracy_only"]["max_nao"]
+        reference = spec.get("reference", {})
         for index, case in enumerate(expand_cases(spec)):
             event(self.root, "preparing_pyscf_reference", case_id=case["id"])
+            extra = {}
+            if case.get("tier") == LARGE_TIER:
+                extra = {"timeout_s": reference.get("timeout_s", 300), "threads": reference.get("threads", 1)}
             record = self.science.prepare_case(
                 case, case["mode"], self.root / "inputs", self.root / "private/references",
-                seed=spec["seed"] + index, memory_limit_mb=spec["memory_limit_mb"])
+                seed=spec["seed"] + index, memory_limit_mb=spec["memory_limit_mb"], **extra)
             nao = record.get("identity", {}).get("nao")
-            if isinstance(nao, int) and nao > limit:
+            if case.get("tier") == LARGE_TIER:
+                if nao != case["nao"]:
+                    raise InvalidTask(f"{case['id']}: prepared nao={nao} differs from the catalog nao={case['nao']}")
+            elif isinstance(nao, int) and nao > limit:
                 raise InvalidTask(f"{case['id']}: nao={nao} exceeds the small-molecule limit {limit}")
             prepared.append(record)
         atomic_json(self.root / "prepared.json", prepared)
@@ -327,7 +500,7 @@ class SingleShotRun:
                 from .claude_generator import ClaudeGenerator as factory
             else:
                 factory = ResponsesGenerator
-        context = {"public_prompt": _public_prompt(spec), "contract": ACCURACY_CONTRACT,
+        context = {"public_prompt": _public_prompt(spec), "contract": accuracy_contract(spec),
                    "current_source": previous_source or initial_source(), "round": 1}
         if feedback:
             context["dev_feedback"] = feedback
@@ -400,11 +573,12 @@ class SingleShotRun:
 
     # -- entry point -------------------------------------------------------
     def run(self, task_path, *, execution_config, generation_config=None, candidate_source=None,
-            previous_run=None):
+            previous_run=None, reference_run=None):
         if self.root.exists() and any(self.root.iterdir()):
             raise ValueError("A single-shot run requires a new, empty output directory")
         self.root.mkdir(parents=True, exist_ok=True)
-        spec = validate_accuracy_spec(load_json(task_path))
+        # task_path may also be an already-assembled task dict (small task + selected large systems).
+        spec = validate_accuracy_spec(copy.deepcopy(task_path) if isinstance(task_path, dict) else load_json(task_path))
         execution = dict(execution_config or {})
         execution.setdefault("timeout_s", spec.get("execution", {}).get("timeout_s", 300))
         execution.setdefault("memory_mb", spec["memory_limit_mb"])
@@ -435,12 +609,21 @@ class SingleShotRun:
         atomic_json(self.root / "generation_config.json",
                     {k: v for k, v in generation.items() if k not in {"transport", "sleep"}})
         self._status(status="active", phase="preflight", previous_run=str(previous_run) if previous_run else None)
-        base = {"task": spec["name"], "model": generation.get("model"),
+        large = [case["id"] for case in spec["cases"] if case.get("tier") == LARGE_TIER]
+        scope = ("Accuracy only: one program, CPU/NumPy, small molecules, PySCF references. "
+                 "No speed, GPU or large-system assessment.")
+        if large:
+            scope = ("Accuracy only: one program, CPU/NumPy, small molecules plus operator-selected large systems "
+                     f"(DF only: {', '.join(large)}), PySCF references. No speed or GPU assessment.")
+        base = {"task": spec["name"], "model": generation.get("model"), "large_systems": large,
                 "reasoning_effort": generation.get("reasoning_effort"),
                 "mode": "supplied_candidate" if candidate_source else "generated",
                 "previous_run": str(previous_run) if previous_run else None,
-                "scope": ("Accuracy only: one program, CPU/NumPy, small molecules, PySCF references. "
-                          "No speed, GPU or large-system assessment.")}
+                "scope": scope}
+        infeasible = check_large_feasibility(spec, float(execution["memory_mb"]))
+        if infeasible:
+            # Refuse before any preflight, reference preparation or model request.
+            return self._finish({**base, "status": "invalid_task", "reasons": infeasible})
         try:
             executor = self.executor_factory(execution)
             runtime = executor.preflight("numpy")
@@ -449,7 +632,7 @@ class SingleShotRun:
                 return self._finish({**base, "status": "environment_unavailable",
                                      "reasons": list(map(str, runtime.get("reasons", [runtime])))})
             self._status(phase="preparing_references")
-            prepared = self._prepare(spec)
+            prepared = self._reuse(spec, reference_run) if reference_run else self._prepare(spec)
             self._status(phase="generating")
             if candidate_source is not None:
                 candidate_dir, failure = self._use_supplied(candidate_source)
@@ -516,8 +699,40 @@ def render_report(result: dict) -> str:
         lines += ["", "Reasons:", ""] + [f"- {reason}" for reason in result["reasons"][:40]]
     if result.get("status") == "accepted":
         lines += ["", "Accepted source: `accepted/solution.py`."]
-    lines += ["", "Correctness is limited to the listed small molecules, exact/DF modes and CPU float64. "
-              "References are PySCF RHF/DF-RHF from the same integrals; no speed claim is made.", ""]
+    if result.get("large_systems"):
+        lines += ["", "Correctness is limited to the listed cases: small molecules in exact/DF modes and the selected "
+                  f"large systems ({', '.join(result['large_systems'])}) in DF mode only, CPU float64. "
+                  "References are PySCF RHF/DF-RHF from the same integrals; no speed claim is made.", ""]
+    else:
+        lines += ["", "Correctness is limited to the listed small molecules, exact/DF modes and CPU float64. "
+                  "References are PySCF RHF/DF-RHF from the same integrals; no speed claim is made.", ""]
+    return "\n".join(lines)
+
+
+def apply_overrides(task: dict, *, memory_limit_mb=None, timeout_s=None, reference_timeout_s=None,
+                    reference_threads=None) -> dict:
+    if memory_limit_mb is not None:
+        task["memory_limit_mb"] = memory_limit_mb
+        task.setdefault("execution", {})["memory_limit_mb"] = memory_limit_mb
+    if timeout_s is not None:
+        task.setdefault("execution", {})["timeout_s"] = timeout_s
+    if reference_timeout_s is not None:
+        task.setdefault("reference", {})["timeout_s"] = reference_timeout_s
+    if reference_threads is not None:
+        task.setdefault("reference", {})["threads"] = reference_threads
+    return task
+
+
+def format_large_catalog(catalog: dict) -> str:
+    lines = [f"{catalog['name']}  (auxbasis {catalog.get('auxbasis')}, DF only; none run unless named)", "",
+             f"{'id':<18}{'natm':>6}{'nelec':>7}{'nao':>7}{'naux':>7}{'df_factors':>13}{'trusted ref':>13}"]
+    for system in catalog["systems"]:
+        factors = 8 * system["naux"] * system["nao"] ** 2 / 1e9
+        trusted = df_working_set_bytes(system["nao"], system["naux"]) / 1e9
+        lines.append(f"{system['id']:<18}{system['natm']:>6}{system['nelectron']:>7}{system['nao']:>7}"
+                     f"{system['naux']:>7}{factors:>10.1f} GB{trusted:>10.1f} GB")
+    lines += ["", "df_factors: dense B[P,n,n] handed to the candidate; trusted ref: memory the PySCF reference "
+              "worker requires (compare with --memory-limit-mb)."]
     return "\n".join(lines)
 
 
@@ -527,7 +742,7 @@ def main(argv=None):
         prog="generate single",
         description="Generate ONE RHF program and accept it only on small-molecule accuracy vs PySCF (CPU, no speed gate)")
     parser.add_argument("--task", type=Path, default=DEFAULT_TASK)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=None, help="New, empty run directory (required)")
     parser.add_argument("--executor-config", type=Path, default=None,
                         help="JSON executor config (docker/namespace/subprocess). Required unless --local-subprocess")
     parser.add_argument("--local-subprocess", action="store_true",
@@ -535,6 +750,8 @@ def main(argv=None):
     parser.add_argument("--python", default=None, help="Interpreter for --local-subprocess (needs numpy/scipy)")
     parser.add_argument("--candidate", type=Path, default=None,
                         help="Assess an existing solution.py instead of calling the model")
+    parser.add_argument("--reuse-references", type=Path, default=None,
+                        help="Reuse PySCF references from an earlier run with identical case definitions")
     parser.add_argument("--previous-run", type=Path, default=None,
                         help="Show the previous run's public diagnostics and source to the model")
     parser.add_argument("--provider", choices=("anthropic", "openai"), default="anthropic",
@@ -550,10 +767,32 @@ def main(argv=None):
     parser.add_argument("--no-refusal-fallback", action="store_true",
                         help="anthropic: do not send fallbacks=default (some proxies reject the beta)")
     parser.add_argument("--stream", action="store_true", help="openai only; anthropic always streams")
+    large = parser.add_argument_group("optional large systems (none run unless named)")
+    large.add_argument("--large-systems", default="",
+                       help="Comma-separated catalog ids to add, e.g. water8,c21h44 (DF only). Default: none")
+    large.add_argument("--large-catalog", type=Path, default=DEFAULT_LARGE_CATALOG)
+    large.add_argument("--list-large-systems", action="store_true", help="Print the catalog with sizes and exit")
+    large.add_argument("--memory-limit-mb", type=float, default=None,
+                       help="Override the task memory limit (candidate and trusted reference)")
+    large.add_argument("--timeout-s", type=float, default=None, help="Override the per-case candidate wall-time limit")
+    large.add_argument("--reference-timeout-s", type=float, default=None,
+                       help="Wall-time limit for each large-system PySCF reference (default 300)")
+    large.add_argument("--reference-threads", type=int, default=None,
+                       help="Threads for large-system PySCF references (default 1)")
     args = parser.parse_args(argv)
+    if args.list_large_systems:
+        print(format_large_catalog(load_large_catalog(args.large_catalog)))
+        return 0
+    if args.output is None:
+        parser.error("--output is required")
     if args.executor_config is None and not args.local_subprocess:
         parser.error("give --executor-config or explicitly choose --local-subprocess")
     execution = load_json(args.executor_config) if args.executor_config else {}
+    # Explicit CLI limits win over an executor config file.
+    if args.timeout_s is not None:
+        execution["timeout_s"] = args.timeout_s
+    if args.memory_limit_mb is not None:
+        execution["memory_mb"] = args.memory_limit_mb
     if args.local_subprocess:
         execution.update(cpu_executor="subprocess", allow_unisolated_host_execution=True)
         if args.python:
@@ -576,8 +815,15 @@ def main(argv=None):
                           "budget_profile": args.budget_profile, "max_output_tokens": args.max_output_tokens or 16384,
                           "max_retries": 2, "streaming": args.stream, "output_schema": "flat"}
     try:
-        result = SingleShotRun(args.output).run(args.task, execution_config=execution, generation_config=generation,
-                                                candidate_source=args.candidate, previous_run=args.previous_run)
+        task = args.task
+        overrides = {"memory_limit_mb": args.memory_limit_mb, "timeout_s": args.timeout_s,
+                     "reference_timeout_s": args.reference_timeout_s, "reference_threads": args.reference_threads}
+        if args.large_systems or any(value is not None for value in overrides.values()):
+            task = with_large_systems(load_json(args.task), args.large_systems.split(","), args.large_catalog)
+            apply_overrides(task, **overrides)  # the merged task is recorded in the run's spec.json
+        result = SingleShotRun(args.output).run(task, execution_config=execution, generation_config=generation,
+                                                candidate_source=args.candidate, previous_run=args.previous_run,
+                                                reference_run=args.reuse_references)
     except (ValueError, OSError, KeyError) as exc:
         print(json.dumps({"status": "error", "reason": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2

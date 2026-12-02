@@ -1,0 +1,185 @@
+{
+ "case_id": "water16-ccpvtz-df",
+ "status": "passed",
+ "metrics": {
+  "energy_max_abs": 9.094947017729282e-13,
+  "jk_max_abs": 8.401774779076743e-12,
+  "jk_symmetry_max_abs": 0.0,
+  "jk_linearity_max_abs": 3.574918139293004e-14,
+  "density_max_abs": 9.302259351261916e-10,
+  "density_symmetry_max_abs": 1.801063096405764e-16,
+  "electron_count_abs": 8.526512829121202e-14,
+  "idempotency_max_abs": 1.509903313490213e-14,
+  "residual_max_abs": 3.519819852249029e-11,
+  "orthogonality_max_abs": 3.6637359812630166e-14,
+  "orbital_equation_max_abs": 1.0637986151695866e-11,
+  "density_reconstruction_max_abs": 0.0,
+  "energy_reconstruction_abs": 4.547473508864641e-13,
+  "occupation_max_abs": 0.0,
+  "orbital_order_error": 0.0,
+  "anchor_energy_abs": 0.0
+ },
+ "reasons": [],
+ "details": {
+  "identity": {
+   "case_id": "water16-ccpvtz-df",
+   "nao": 928,
+   "nelectron": 160,
+   "naux": 1136,
+   "scientific_input_sha256": "048a674d6c616dea74e37614966bfb90b2d26331816b2428052788a989733718",
+   "panel_tau": 1e-12
+  },
+  "output_path": "/tmp/zdr-esm-w64/water16/acceptance/run/hf-large-chi14u98/candidate_output.npz",
+  "candidate_energy": -1216.9072661386163,
+  "reference_energy": -1216.9072661386153,
+  "recomputed_energy": -1216.9072661386158,
+  "candidate_converged": true,
+  "reference_converged": true,
+  "output_sha256": "0c43d87040df0b5e31f1d6c7414158cfb7bf0bdfd81013d25294f4708d7e5259",
+  "input_sha256": "0eac23c3f59ec904e56675f03855dfa0704e38efd267e9e55ba6de367330c5a1",
+  "reference_sha256": "e282e26a97b5173ac2a4a11a594049dee059ec8a13fb1ad041ad775a36597a3a",
+  "reference_provenance": {
+   "conv_tol": 1e-12,
+   "conv_tol_grad": 1e-09,
+   "max_cycle": 150,
+   "numpy_version": "1.26.4",
+   "pyscf_version": "2.15.1",
+   "python": "3.12.11 (main, Jun  4 2025, 08:56:18) [GCC 11.4.0]",
+   "timings": {
+    "cycles": 32,
+    "jk0_seconds": 7.325114481151104,
+    "jk1_seconds": 7.261788370087743,
+    "jksum_seconds": 7.043317968957126,
+    "scf_seconds": 178.0225516539067
+   }
+  },
+  "reference_boundary": "Independent SCF algorithm (PySCF DF-RHF on the unscreened factor); shared PySCF integrals."
+ },
+ "timing": {
+  "verifier_jk_seconds": 5.089612720534205
+ },
+ "tolerances": {
+  "energy_max_abs": 1e-08,
+  "jk_max_abs": 1e-09,
+  "jk_symmetry_max_abs": 1e-11,
+  "jk_linearity_max_abs": 1e-09,
+  "density_max_abs": 1e-08,
+  "density_symmetry_max_abs": 1e-11,
+  "electron_count_abs": 1e-09,
+  "idempotency_max_abs": 1e-08,
+  "residual_max_abs": 1e-07,
+  "orthogonality_max_abs": 1e-10,
+  "orbital_equation_max_abs": 1e-07,
+  "density_reconstruction_max_abs": 1e-10,
+  "energy_reconstruction_abs": 1e-09,
+  "occupation_max_abs": 1e-12,
+  "orbital_order_error": 1e-12,
+  "anchor_energy_abs": 1e-09
+ },
+ "verify_seconds": 5.861262489110231,
+ "execution": {
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 41.449484722688794,
+  "status": "passed",
+  "input_sha256": "0eac23c3f59ec904e56675f03855dfa0704e38efd267e9e55ba6de367330c5a1",
+  "candidate_sha256": "cbc0dda0fd1a57ab396c10056d7e1ae07493e6820ecc4269241816d14fced2d0",
+  "threads": 40,
+  "memory_limit_mb": 262144.0,
+  "address_space_limit_bytes": 275951648768,
+  "stages": [
+   {
+    "name": "hf.jk0",
+    "elapsed_seconds": 7.329046490602195
+   },
+   {
+    "name": "hf.jk1",
+    "elapsed_seconds": 6.407688739709556
+   },
+   {
+    "name": "hf.jksum",
+    "elapsed_seconds": 6.585095000453293
+   },
+   {
+    "name": "hf.solve",
+    "elapsed_seconds": 14.294157455675304
+   }
+  ],
+  "error": null,
+  "output_path": "/tmp/zdr-esm-w64/water16/acceptance/run/hf-large-chi14u98/candidate_output.npz",
+  "stage_dir": "/tmp/zdr-esm-w64/water16/acceptance/run/hf-large-chi14u98"
+ },
+ "candidate": "harness/optimize/large/v3-panels/solution.py",
+ "prepared": {
+  "id": "water16-ccpvtz-df",
+  "problem_path": "/dev/shm/zdr-esm-w64/water16/header.npz",
+  "input_sha256": "0eac23c3f59ec904e56675f03855dfa0704e38efd267e9e55ba6de367330c5a1",
+  "panels": "/dev/shm/zdr-esm-w64/water16/panels",
+  "identity": {
+   "case_id": "water16-ccpvtz-df",
+   "nao": 928,
+   "nelectron": 160,
+   "naux": 1136,
+   "scientific_input_sha256": "048a674d6c616dea74e37614966bfb90b2d26331816b2428052788a989733718",
+   "panel_tau": 1e-12
+  },
+  "panel_index": {
+   "stored_bytes": 5224327680,
+   "stored_fraction": 0.6675228522592153,
+   "build_seconds": 14.613633485510945,
+   "widths": [
+    434,
+    593,
+    630,
+    639,
+    825,
+    862,
+    648,
+    776,
+    799,
+    457,
+    544,
+    567,
+    434,
+    630,
+    593,
+    639,
+    862,
+    825,
+    648,
+    799,
+    775,
+    457,
+    567,
+    543,
+    435,
+    593,
+    630,
+    640,
+    825,
+    862,
+    649,
+    776,
+    799,
+    457,
+    544,
+    567,
+    435,
+    630,
+    593,
+    640,
+    862,
+    825,
+    649,
+    799,
+    775,
+    457,
+    567,
+    543
+   ]
+  },
+  "hash_seconds": 3.699106083251536,
+  "reference_path": "/tmp/zdr-esm-w64/water16/acceptance/water16-ccpvtz-df.reference.npz",
+  "reference_sha256": "e282e26a97b5173ac2a4a11a594049dee059ec8a13fb1ad041ad775a36597a3a"
+ }
+}

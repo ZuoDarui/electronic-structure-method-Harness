@@ -186,5 +186,108 @@ class SpecLimitTests(unittest.TestCase):
             single.make_executor({"cpu_executor": "subprocess"})
 
 
+class LargeSystemTests(unittest.TestCase):
+    """Optional catalog systems: present, pinned, DF only, and never run unless named."""
+
+    def setUp(self):
+        Generator.calls = []
+        self.catalog = single.load_large_catalog()
+
+    def test_catalog_lists_water_clusters_and_alkanes_pinned_to_repo_xyz(self):
+        ids = [system["id"] for system in self.catalog["systems"]]
+        self.assertEqual(ids, ["water8-ccpvtz", "water16-ccpvtz", "water32-ccpvtz", "water64-ccpvtz",
+                               "water128-ccpvtz", "c21h44-ccpvtz", "c43h88-ccpvtz", "c86h174-ccpvtz",
+                               "c172h346-ccpvtz"])
+        cases = single.large_system_cases(self.catalog, ids)  # verifies every sha256 pin and atom count
+        self.assertEqual([case["natm"] for case in cases], [24, 48, 96, 192, 384, 65, 131, 260, 518])
+        self.assertTrue(all(case["integral_modes"] == ["df"] and case["basis"] == "cc-pvtz" for case in cases))
+
+    def test_default_task_has_no_large_systems(self):
+        task = single.with_large_systems(TASK, [])
+        self.assertEqual(task, TASK)
+        self.assertFalse(any(case.get("tier") == single.LARGE_TIER for case in task["cases"]))
+
+    def test_selection_adds_only_named_systems_in_df_mode(self):
+        from harness_engineering.generation.spec import expand_cases
+        task = single.with_large_systems(TASK, ["water8", "c21h44-ccpvtz", "water8"])
+        spec = single.validate_accuracy_spec(task)
+        self.assertEqual(task["large_systems"]["selected"], ["water8-ccpvtz", "c21h44-ccpvtz"])
+        ids = [case["id"] for case in expand_cases(spec)]
+        self.assertIn("water8-ccpvtz-df", ids)
+        self.assertNotIn("water8-ccpvtz-exact", ids)
+        self.assertEqual(len(ids), 2 * len(TASK["cases"]) + 2)
+
+    def test_unknown_system_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown large system"):
+            single.with_large_systems(TASK, ["water256"])
+
+    def test_large_system_cannot_request_exact_mode(self):
+        task = single.with_large_systems(TASK, ["water8"])
+        task["cases"][-1]["integral_modes"] = ["exact"]
+        with self.assertRaisesRegex(ValueError, "DF mode only"):
+            single.validate_accuracy_spec(task)
+
+    def test_case_modes_must_be_subset_of_campaign_modes(self):
+        from harness_engineering.generation.spec import validate_spec
+        spec = copy.deepcopy(TASK)
+        spec["integral_modes"] = ["exact"]
+        spec["cases"][0]["integral_modes"] = ["df"]
+        with self.assertRaisesRegex(ValueError, "subset"):
+            validate_spec(spec)
+
+    def test_infeasible_memory_is_invalid_task_before_any_work(self):
+        task = single.with_large_systems(TASK, ["water8"])  # default 2048 MB < ~4 GB trusted reference
+        with tempfile.TemporaryDirectory() as directory:
+            run = single.SingleShotRun(Path(directory) / "run", generator_factory=Generator(GOOD).factory)
+            result = run.run(task, execution_config=EXECUTION, generation_config={"model": "test"})
+            self.assertFalse((Path(directory) / "run/prepared.json").exists())
+        self.assertEqual(result["status"], "invalid_task")
+        self.assertTrue(any("water8-ccpvtz" in reason and "GB" in reason for reason in result["reasons"]))
+        self.assertEqual(Generator.calls, [])
+
+    def test_reference_options_and_catalog_nao_are_enforced(self):
+        calls = []
+
+        class Science:
+            @staticmethod
+            def prepare_case(case, mode, *args, **kwargs):
+                calls.append((case["id"], kwargs))
+                return {"id": case["id"], "identity": {"nao": 1 if case.get("tier") else 2}}
+
+        task = single.apply_overrides(single.with_large_systems(copy.deepcopy(TASK), ["water8"]),
+                                      memory_limit_mb=8000, reference_timeout_s=3600, reference_threads=4)
+        task["cases"] = [case for case in task["cases"] if case["id"] in {"h2-sto3g", "water8-ccpvtz"}]
+        with tempfile.TemporaryDirectory() as directory:
+            run = single.SingleShotRun(Path(directory) / "run", science_module=Science,
+                                       generator_factory=Generator(GOOD).factory)
+            result = run.run(task, execution_config=EXECUTION, generation_config={"model": "test"})
+        self.assertEqual(result["status"], "invalid_task")
+        self.assertTrue(any("differs from the catalog nao=464" in reason for reason in result["reasons"]))
+        large = [kwargs for case_id, kwargs in calls if case_id == "water8-ccpvtz-df"]
+        self.assertEqual(large, [{"seed": large[0]["seed"], "memory_limit_mb": 8000, "timeout_s": 3600, "threads": 4}])
+        self.assertTrue(all("threads" not in kwargs for case_id, kwargs in calls if case_id.startswith("h2")))
+
+    def test_model_sees_scale_but_not_large_coordinates(self):
+        spec = single.validate_accuracy_spec(single.with_large_systems(TASK, ["c21h44"]))
+        prompt = single._public_prompt(spec)
+        large = [case for case in prompt["cases"] if case["id"] == "c21h44-ccpvtz"][0]
+        self.assertNotIn("atom", large)
+        self.assertEqual((large["nao"], large["naux"]), (1246, 1513))
+        contract = single.accuracy_contract(spec)
+        self.assertIn("nao=1246", contract)
+        self.assertNotIn("large molecules are NOT assessed", contract)
+        self.assertIn("large molecules are NOT assessed", single.accuracy_contract(single.validate_accuracy_spec(TASK)))
+
+    def test_catalog_sizes_match_pyscf(self):
+        try:
+            from pyscf import df, gto
+        except ImportError:
+            self.skipTest("PySCF not installed")
+        for case in single.large_system_cases(self.catalog, ["water8", "c21h44"]):
+            mol = gto.M(atom=case["atom"], basis=case["basis"], verbose=0)
+            self.assertEqual(mol.nao_nr(), case["nao"])
+            self.assertEqual(df.addons.make_auxmol(mol, self.catalog["auxbasis"]).nao_nr(), case["naux"])
+
+
 if __name__ == "__main__":
     unittest.main()

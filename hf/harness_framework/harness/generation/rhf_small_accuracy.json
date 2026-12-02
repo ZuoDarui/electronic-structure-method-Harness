@@ -40,7 +40,7 @@
     "jk_max_abs": 1e-09,
     "jk_symmetry_max_abs": 1e-11,
     "jk_linearity_max_abs": 1e-09,
-    "density_max_abs": 1e-06,
+    "density_max_abs": 1e-08,
     "density_symmetry_max_abs": 1e-11,
     "electron_count_abs": 1e-09,
     "idempotency_max_abs": 1e-08,
@@ -56,7 +56,7 @@
   "memory_limit_mb": 2048,
   "seed": 20261123,
   "solver": {
-    "conv_tol": 1e-11,
+    "conv_tol": 1e-08,
     "residual_tol": 1e-09,
     "max_cycle": 150,
     "diis_space": 8,

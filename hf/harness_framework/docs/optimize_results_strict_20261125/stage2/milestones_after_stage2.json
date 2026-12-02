@@ -1,0 +1,147 @@
+{
+  "M1": {
+    "met": true,
+    "evidence": [
+      "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/outputs/single_gpt6astra_20261123_02"
+    ],
+    "definition": "A harness-generated program (mode=generated) is accepted on all 30 small-molecule cases (15 molecules x exact/DF) of rhf-small-accuracy-v1."
+  },
+  "M2": {
+    "met": true,
+    "evidence": [
+      "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/outputs/single_gpt6astra_20261123_02"
+    ],
+    "definition": "The same M1 program passes the medium system water8/cc-pVTZ (DF) against PySCF DF-RHF with the unchanged tolerances."
+  },
+  "S1": {
+    "met": true,
+    "evidence": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/optimize/stage1/result.json",
+    "winner": {
+      "name": "R7-occK-SADblock-noRebuild-mixed",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R7-occK-SADblock-noRebuild-mixed/solution.py",
+      "sha256": "d1052edfe01cf88508e9c628d9c718521b0b9fcb2d713269080342379f28759e"
+    },
+    "boundary": {
+      "passed": true,
+      "reasons": [],
+      "switch_names": [
+        "k_algo",
+        "guess",
+        "accel",
+        "final_rebuild",
+        "precision"
+      ],
+      "template": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/make_variants.py",
+      "template_sha256": "d8c0a0a41976cd5f0c3a48c2a95d73152194119db7cae9fb787515e0f5617469",
+      "variants": [
+        {
+          "name": "R0-densK",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": true,
+            "guess": "core",
+            "k_algo": "density",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R1-occK",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": true,
+            "guess": "core",
+            "k_algo": "occupied",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R2-occK-SADfull",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": true,
+            "guess": "sad_full",
+            "k_algo": "occupied",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R3-occK-SADblock",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": true,
+            "guess": "sad_block",
+            "k_algo": "occupied",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R4-occK-SADblock-ADIIS",
+          "switches": {
+            "accel": "adiis",
+            "final_rebuild": true,
+            "guess": "sad_block",
+            "k_algo": "occupied",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R5-occK-SADblock-noRebuild",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": false,
+            "guess": "sad_block",
+            "k_algo": "occupied",
+            "precision": "fp64"
+          }
+        },
+        {
+          "name": "R6-occK-SADblock-mixed",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": true,
+            "guess": "sad_block",
+            "k_algo": "occupied",
+            "precision": "mixed"
+          }
+        },
+        {
+          "name": "R7-occK-SADblock-noRebuild-mixed",
+          "switches": {
+            "accel": "diis",
+            "final_rebuild": false,
+            "guess": "sad_block",
+            "k_algo": "occupied",
+            "precision": "mixed"
+          }
+        }
+      ]
+    },
+    "definition": "Stage 1 (algorithm level): variants rendered from ONE template that differ only in algorithm switches (K_ALGO, GUESS, ACCEL, FINAL_REBUILD, PRECISION) with identical reference operator code (verified byte for byte); single thread, NumPy/SciPy only, no GPU/threads/processes; all pass the M1+M2 gate; fastest accepted algorithm variant wins. Implementation references (the generated A0) are measured but never win."
+  },
+  "S2": {
+    "met": true,
+    "evidence": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/optimize/stage2/ledger.json",
+    "accepted_iterations": 3,
+    "reasons": [],
+    "definition": "Stage 2 (operator level): iteration 0 is the byte-identical S1 winner; every later iteration only replaces operator implementations, each with a passing snapshot bench against the previous program at FP64 rounding tolerance (float32 operators: FP32 rounding), and must reproduce the previous SCF trajectory (identical cycles on all 31 cases, final energies within 1e-10 Eh, identical Fock-build counts); every iteration passes the M1+M2 gate."
+  },
+  "tolerances": {
+    "energy_max_abs": 1e-08,
+    "jk_max_abs": 1e-09,
+    "jk_symmetry_max_abs": 1e-11,
+    "jk_linearity_max_abs": 1e-09,
+    "density_max_abs": 1e-08,
+    "density_symmetry_max_abs": 1e-11,
+    "electron_count_abs": 1e-09,
+    "idempotency_max_abs": 1e-08,
+    "residual_max_abs": 1e-07,
+    "orthogonality_max_abs": 1e-10,
+    "orbital_equation_max_abs": 1e-07,
+    "density_reconstruction_max_abs": 1e-10,
+    "energy_reconstruction_abs": 1e-09,
+    "occupation_max_abs": 1e-12,
+    "orbital_order_error": 1e-12,
+    "anchor_energy_abs": 1e-09
+  },
+  "checked_at": "2026-11-25T20:14:06.250186+00:00"
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "rhf-large-system-catalog/1",
+  "name": "rhf-large-systems-v1",
+  "description": "Optional larger closed-shell systems for the single-shot accuracy gate. Nothing here runs by default: the operator names the systems to assess with --large-systems. Geometries are the repository xyz files (pinned by sha256); references are PySCF DF-RHF from the same integrals.",
+  "auxbasis": "weigend",
+  "notes": [
+    "DF only: the dense four-index ERI is 0.37 TB already for water8/cc-pVTZ, so exact mode is not offered.",
+    "The candidate interface hands over dense df_factors[P,n,n] (8*naux*nao^2 bytes); nao/naux are recorded so the controller can refuse an infeasible selection before computing anything.",
+    "nao/naux were computed with PySCF 2.15.1 (cc-pVTZ, auxbasis weigend)."
+  ],
+  "systems": [
+    {
+      "id": "water8-ccpvtz",
+      "family": "water-cluster",
+      "xyz": "../../../water8.xyz",
+      "xyz_sha256": "83ad4d1b39b132a8a89236b26ef446fb97823102c8b65184a5d88fee5fb44ad8",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 24,
+      "nelectron": 80,
+      "nao": 464,
+      "naux": 568
+    },
+    {
+      "id": "water16-ccpvtz",
+      "family": "water-cluster",
+      "xyz": "../../../water16.xyz",
+      "xyz_sha256": "a210ec03847b4aac886e1b9f67237b71f61e42e5d89156e34aaddf7a831c137a",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 48,
+      "nelectron": 160,
+      "nao": 928,
+      "naux": 1136
+    },
+    {
+      "id": "water32-ccpvtz",
+      "family": "water-cluster",
+      "xyz": "../../../water32.xyz",
+      "xyz_sha256": "120d6a24360ff1dfc4ad4fed76d9311865048e8164dd46c0f2370c098c635520",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 96,
+      "nelectron": 320,
+      "nao": 1856,
+      "naux": 2272
+    },
+    {
+      "id": "water64-ccpvtz",
+      "family": "water-cluster",
+      "xyz": "../../../water64.xyz",
+      "xyz_sha256": "0162fc74e1366b3d1788453bb93689068aa415b0737c875f8f4117a16ce668ab",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 192,
+      "nelectron": 640,
+      "nao": 3712,
+      "naux": 4544
+    },
+    {
+      "id": "water128-ccpvtz",
+      "family": "water-cluster",
+      "xyz": "../../../water128.xyz",
+      "xyz_sha256": "d5ab3b5f13a1882b92f54f3839d4db2122fc97e26c3fa588e234640dfd2f2f5b",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 384,
+      "nelectron": 1280,
+      "nao": 7424,
+      "naux": 9088
+    },
+    {
+      "id": "c21h44-ccpvtz",
+      "family": "linear-alkane",
+      "xyz": "../../../c21h44.xyz",
+      "xyz_sha256": "d8b719d170ba79799212d7a155adcbb7b9185270d1d8314bc4aff8f8028a4b75",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 65,
+      "nelectron": 170,
+      "nao": 1246,
+      "naux": 1513
+    },
+    {
+      "id": "c43h88-ccpvtz",
+      "family": "linear-alkane",
+      "xyz": "../../../c43h88.xyz",
+      "xyz_sha256": "f985cf056a29a8582743c34e6f580a12c01d4968a43159555ad10d200cd55afe",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 131,
+      "nelectron": 346,
+      "nao": 2522,
+      "naux": 3075
+    },
+    {
+      "id": "c86h174-ccpvtz",
+      "family": "linear-alkane",
+      "xyz": "../../../c86h174.xyz",
+      "xyz_sha256": "c07351cf70855e37e1f571900010362121126f932b495e95d26a9d9b1173180d",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 260,
+      "nelectron": 690,
+      "nao": 5016,
+      "naux": 6128
+    },
+    {
+      "id": "c172h346-ccpvtz",
+      "family": "linear-alkane",
+      "xyz": "../../../c172h346.xyz",
+      "xyz_sha256": "a2a5f7a7843ce319c97b422add8b344bcd171a8f38c0650adaa04b8196845be5",
+      "basis": "cc-pvtz",
+      "charge": 0,
+      "integral_modes": [
+        "df"
+      ],
+      "natm": 518,
+      "nelectron": 1378,
+      "nao": 10004,
+      "naux": 12234
+    }
+  ]
+}

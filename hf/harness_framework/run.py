@@ -20,7 +20,7 @@ CPU_TEST_MODULES = (
     'test_generation_executor', 'test_generation_namespace',
     'test_generation_campaign', 'test_generation_campaign_review',
     'test_generation_single', 'test_generation_claude',
-    'test_harness_engineering', 'test_framework_layout',
+    'test_harness_engineering', 'test_framework_layout', 'test_optimize_pipeline',
 )
 
 
@@ -69,6 +69,8 @@ def main(argv=None):
     subparsers = parser.add_subparsers(dest='operation', required=True)
     subparsers.add_parser('generate', add_help=False, help='Generate, resume or evaluate a method campaign')
     subparsers.add_parser('optimize', add_help=False, help='Run an existing optimization or correctness task')
+    subparsers.add_parser('pipeline', add_help=False,
+                          help='Milestone pipeline: M1/M2 accuracy, Stage 1 algorithms, Stage 2 sub-block loop')
     subparsers.add_parser('loop', add_help=False, help='Run the legacy oracle/budget decision workflow once')
     subparsers.add_parser('test', add_help=False, help='Run explicit offline CPU regression tests')
     args, remainder = parser.parse_known_args(argv)
@@ -82,6 +84,8 @@ def main(argv=None):
         from harness_engineering.generation.__main__ import main as operation
     elif args.operation == 'optimize':
         from harness_engineering.cli import main as operation
+    elif args.operation == 'pipeline':
+        from harness_engineering.optimize.pipeline import main as operation
     elif args.operation == 'loop':
         from harness_engineering.loop import main as operation
     else:

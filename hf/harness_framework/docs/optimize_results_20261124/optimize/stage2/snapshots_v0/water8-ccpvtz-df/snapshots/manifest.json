@@ -1,0 +1,139 @@
+{
+  "schema": "hf.subblock-snapshot/1",
+  "problem_path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/m2_water8_gpt6astra02/inputs/water8-ccpvtz-df.npz",
+  "problem_sha256": "862a515d45bffef804bc884b29bedbcc57d9e54aa89c3946b7f2fce37b572027",
+  "snapshots": [
+    {
+      "name": "coulomb",
+      "call": 1,
+      "file": "coulomb.call0001.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 1,
+      "file": "exchange_occupied.call0001.json",
+      "bytes": 1900544
+    },
+    {
+      "name": "fock_matrix",
+      "call": 1,
+      "file": "fock_matrix.call0001.json",
+      "bytes": 5345280
+    },
+    {
+      "name": "coulomb",
+      "call": 2,
+      "file": "coulomb.call0002.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 2,
+      "file": "exchange_occupied.call0002.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 2,
+      "file": "fock_matrix.call0002.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "coulomb",
+      "call": 3,
+      "file": "coulomb.call0003.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 3,
+      "file": "exchange_occupied.call0003.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 3,
+      "file": "fock_matrix.call0003.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "coulomb",
+      "call": 4,
+      "file": "coulomb.call0004.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 4,
+      "file": "exchange_occupied.call0004.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 4,
+      "file": "fock_matrix.call0004.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "coulomb",
+      "call": 8,
+      "file": "coulomb.call0008.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 8,
+      "file": "exchange_occupied.call0008.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 8,
+      "file": "fock_matrix.call0008.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "coulomb",
+      "call": 16,
+      "file": "coulomb.call0016.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 16,
+      "file": "exchange_occupied.call0016.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 16,
+      "file": "fock_matrix.call0016.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "coulomb",
+      "call": 21,
+      "file": "coulomb.call0021.json",
+      "bytes": 3444736
+    },
+    {
+      "name": "exchange_occupied",
+      "call": 21,
+      "file": "exchange_occupied.call0021.json",
+      "bytes": 1870848
+    },
+    {
+      "name": "fock_matrix",
+      "call": 21,
+      "file": "fock_matrix.call0021.json",
+      "bytes": 5315584
+    }
+  ],
+  "calls_seen": {
+    "fock_matrix": 21,
+    "coulomb": 21,
+    "exchange_occupied": 21
+  },
+  "skipped": {}
+}

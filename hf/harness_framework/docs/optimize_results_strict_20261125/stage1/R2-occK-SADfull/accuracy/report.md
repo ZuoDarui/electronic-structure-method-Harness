@@ -1,0 +1,65 @@
+# RHF single-shot accuracy gate
+
+Status: **accepted**  
+Task: `rhf-small-accuracy-v1`  
+Candidate: supplied_candidate; model `None`, reasoning `None`  
+Scope: Accuracy only: one program, CPU/NumPy, small molecules plus operator-selected large systems (DF only: water8-ccpvtz), PySCF references. No speed or GPU assessment.
+
+Cases passed: 31 / 31
+
+| case | nao | E candidate (Eh) | E PySCF (Eh) | abs dE | max dD | max dJ/K | FDS-SDF | cycles | result |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| h2-sto3g-exact | 2 | -1.1167593074 | -1.1167593074 | 0.00e+00 | 0.00e+00 | 1.11e-16 | 1.11e-16 | 1 | passed |
+| h2-sto3g-df | 2 | -1.1167936337 | -1.1167936337 | 6.66e-16 | 2.22e-16 | 5.55e-17 | 2.22e-16 | 1 | passed |
+| h2-stretched-631g-exact | 4 | -0.9974972943 | -0.9974972943 | 1.78e-15 | 9.97e-12 | 1.11e-16 | 9.84e-12 | 9 | passed |
+| h2-stretched-631g-df | 4 | -0.9975855761 | -0.9975855761 | 1.78e-15 | 1.00e-11 | 8.33e-17 | 9.90e-12 | 9 | passed |
+| heh-cation-631g-exact | 4 | -2.9098416314 | -2.9098416314 | 8.88e-16 | 1.89e-13 | 2.22e-16 | 2.62e-13 | 10 | passed |
+| heh-cation-631g-df | 4 | -2.9098864626 | -2.9098864626 | 3.55e-15 | 2.99e-12 | 2.22e-16 | 2.73e-13 | 10 | passed |
+| he-ccpvdz-exact | 5 | -2.8551604772 | -2.8551604772 | 1.33e-15 | 1.00e-12 | 1.67e-16 | 3.31e-14 | 2 | passed |
+| he-ccpvdz-df | 5 | -2.8551621890 | -2.8551621890 | 1.78e-15 | 1.00e-12 | 1.11e-16 | 3.35e-14 | 2 | passed |
+| be-631g-exact | 9 | -14.5667640335 | -14.5667640335 | 1.78e-14 | 1.09e-10 | 1.67e-16 | 1.03e-11 | 3 | passed |
+| be-631g-df | 9 | -14.5667340869 | -14.5667340869 | 8.88e-15 | 1.09e-10 | 1.11e-16 | 1.03e-11 | 3 | passed |
+| lih-631g-exact | 11 | -7.9793215650 | -7.9793215650 | 3.55e-15 | 5.13e-10 | 4.44e-16 | 1.12e-10 | 10 | passed |
+| lih-631g-df | 11 | -7.9793201450 | -7.9793201450 | 0.00e+00 | 5.28e-10 | 2.78e-16 | 1.14e-10 | 10 | passed |
+| hf-631g-exact | 11 | -99.9834089333 | -99.9834089333 | 1.42e-14 | 1.40e-10 | 4.44e-16 | 1.59e-10 | 12 | passed |
+| hf-631g-df | 11 | -99.9786560600 | -99.9786560600 | 8.53e-14 | 1.46e-10 | 1.11e-15 | 1.66e-10 | 12 | passed |
+| water-631gs-exact | 18 | -76.0091080324 | -76.0091080324 | 5.68e-14 | 2.55e-10 | 1.33e-15 | 4.71e-11 | 13 | passed |
+| water-631gs-df | 18 | -76.0083061218 | -76.0083061218 | 0.00e+00 | 1.98e-10 | 1.22e-15 | 4.93e-11 | 13 | passed |
+| water-ccpvdz-exact | 24 | -76.0267656731 | -76.0267656731 | 2.84e-14 | 2.35e-10 | 1.05e-15 | 1.57e-10 | 12 | passed |
+| water-ccpvdz-df | 24 | -76.0259362997 | -76.0259362997 | 0.00e+00 | 2.40e-10 | 1.44e-15 | 1.62e-10 | 12 | passed |
+| ammonia-sto3g-exact | 8 | -55.4540856696 | -55.4540856696 | 7.11e-14 | 4.07e-10 | 4.44e-16 | 6.22e-12 | 12 | passed |
+| ammonia-sto3g-df | 8 | -55.4524391342 | -55.4524391342 | 4.26e-14 | 4.36e-10 | 8.88e-16 | 6.00e-12 | 12 | passed |
+| methane-631g-exact | 17 | -40.1804877661 | -40.1804877661 | 2.84e-14 | 9.18e-11 | 1.33e-15 | 1.05e-10 | 10 | passed |
+| methane-631g-df | 17 | -40.1803495068 | -40.1803495068 | 6.39e-14 | 1.15e-10 | 2.22e-15 | 1.05e-10 | 10 | passed |
+| n2-ccpvdz-exact | 28 | -108.9541280137 | -108.9541280137 | 1.36e-12 | 2.71e-10 | 1.15e-15 | 3.19e-11 | 11 | passed |
+| n2-ccpvdz-df | 28 | -108.9508991106 | -108.9508991106 | 1.51e-12 | 2.68e-10 | 6.66e-16 | 3.14e-11 | 11 | passed |
+| co-631g-exact | 18 | -112.6672045589 | -112.6672045589 | 8.53e-14 | 5.89e-10 | 6.94e-16 | 2.02e-11 | 13 | passed |
+| co-631g-df | 18 | -112.6662414054 | -112.6662414054 | 5.68e-14 | 5.82e-10 | 9.99e-16 | 2.01e-11 | 13 | passed |
+| ethylene-sto3g-exact | 14 | -77.0720877977 | -77.0720877977 | 0.00e+00 | 1.08e-10 | 4.44e-16 | 1.75e-11 | 11 | passed |
+| ethylene-sto3g-df | 14 | -77.0720364419 | -77.0720364419 | 1.71e-13 | 9.35e-11 | 1.55e-15 | 1.75e-11 | 11 | passed |
+| formaldehyde-631g-exact | 22 | -113.8072564136 | -113.8072564136 | 8.53e-14 | 3.92e-10 | 2.66e-15 | 5.84e-11 | 14 | passed |
+| formaldehyde-631g-df | 22 | -113.8063484055 | -113.8063484055 | 3.13e-13 | 3.91e-10 | 1.44e-15 | 5.80e-11 | 14 | passed |
+| water8-ccpvtz-df | 464 | -608.4431073780 | -608.4431073780 | 2.27e-13 | 6.35e-11 | 2.66e-14 | 1.72e-11 | 18 | passed |
+
+Worst-case metrics vs tolerance:
+
+- `energy_max_abs`: 1.506e-12 (tol 1e-08) ok
+- `jk_max_abs`: 2.665e-14 (tol 1e-09) ok
+- `jk_symmetry_max_abs`: 0.000e+00 (tol 1e-11) ok
+- `jk_linearity_max_abs`: 2.753e-14 (tol 1e-09) ok
+- `density_max_abs`: 5.894e-10 (tol 1e-08) ok
+- `density_symmetry_max_abs`: 0.000e+00 (tol 1e-11) ok
+- `electron_count_abs`: 2.487e-14 (tol 1e-09) ok
+- `idempotency_max_abs`: 1.865e-14 (tol 1e-08) ok
+- `residual_max_abs`: 1.661e-10 (tol 1e-07) ok
+- `orthogonality_max_abs`: 3.175e-14 (tol 1e-10) ok
+- `orbital_equation_max_abs`: 8.677e-11 (tol 1e-07) ok
+- `density_reconstruction_max_abs`: 0.000e+00 (tol 1e-10) ok
+- `energy_reconstruction_abs`: 9.095e-13 (tol 1e-09) ok
+- `occupation_max_abs`: 0.000e+00 (tol 1e-12) ok
+- `orbital_order_error`: 0.000e+00 (tol 1e-12) ok
+- `anchor_energy_abs`: 2.220e-16 (tol 1e-09) ok
+
+Accepted source: `accepted/solution.py`.
+
+Correctness is limited to the listed cases: small molecules in exact/DF modes and the selected large systems (water8-ccpvtz) in DF mode only, CPU float64. References are PySCF RHF/DF-RHF from the same integrals; no speed claim is made.

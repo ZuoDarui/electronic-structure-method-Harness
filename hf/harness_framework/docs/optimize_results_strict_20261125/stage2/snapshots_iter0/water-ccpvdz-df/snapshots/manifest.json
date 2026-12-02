@@ -1,0 +1,54 @@
+{
+  "schema": "hf.subblock-snapshot/1",
+  "problem_path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/m2_water8_gpt6astra02/inputs/water-ccpvdz-df.npz",
+  "problem_sha256": "e876aa8e7d12e16070bd186a82c457e20aaf37bc52060f99e2726c9b9cf01ee4",
+  "snapshots": [
+    {
+      "name": "_sad_atomic_blocks",
+      "call": 1,
+      "file": "_sad_atomic_blocks.call0001.json",
+      "bytes": 15168
+    },
+    {
+      "name": "jk_occupied",
+      "call": 1,
+      "file": "jk_occupied.call0001.json",
+      "bytes": 14976
+    },
+    {
+      "name": "jk_occupied",
+      "call": 2,
+      "file": "jk_occupied.call0002.json",
+      "bytes": 14784
+    },
+    {
+      "name": "jk_occupied",
+      "call": 3,
+      "file": "jk_occupied.call0003.json",
+      "bytes": 14784
+    },
+    {
+      "name": "jk_occupied",
+      "call": 4,
+      "file": "jk_occupied.call0004.json",
+      "bytes": 14784
+    },
+    {
+      "name": "jk_occupied",
+      "call": 8,
+      "file": "jk_occupied.call0008.json",
+      "bytes": 14784
+    },
+    {
+      "name": "jk_occupied",
+      "call": 14,
+      "file": "jk_occupied.call0014.json",
+      "bytes": 14784
+    }
+  ],
+  "calls_seen": {
+    "_sad_atomic_blocks": 1,
+    "jk_occupied": 14
+  },
+  "skipped": {}
+}

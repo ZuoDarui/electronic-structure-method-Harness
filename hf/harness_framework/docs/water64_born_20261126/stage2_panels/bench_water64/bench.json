@@ -1,0 +1,111 @@
+{
+ "schema": "hf.panel-bench/1",
+ "original": "/tmp/zdr-esm-w64/src/harness_framework/harness/optimize/large/v3-panels/solution.py",
+ "replacement": "/tmp/zdr-esm-w64/src/harness_framework/harness/optimize/large/v4-panels-rowgemm/solution.py",
+ "tolerance": {
+  "atol": 1e-10,
+  "rtol": 1e-12
+ },
+ "rows": [
+  {
+   "problem": "/dev/shm/zdr-esm-w64/water64",
+   "function": "panel_jk_density",
+   "call": "trial0",
+   "original_s": 636.2846506303176,
+   "replacement_s": 272.106270538643,
+   "speedup": 2.3383682021394505,
+   "errors": {
+    "j": {
+     "max_abs_diff": 0.0,
+     "bound": 1.0561257495515601e-10
+    },
+    "k": {
+     "max_abs_diff": 1.0480505352461478e-13,
+     "bound": 1.0326902000072829e-10
+    }
+   },
+   "passed": true
+  },
+  {
+   "problem": "/dev/shm/zdr-esm-w64/water64",
+   "function": "panel_jk_density",
+   "call": "trial1",
+   "original_s": 677.4837070172653,
+   "replacement_s": 234.23310025315732,
+   "speedup": 2.8923482901649944,
+   "errors": {
+    "j": {
+     "max_abs_diff": 0.0,
+     "bound": 1.0624175321363137e-10
+    },
+    "k": {
+     "max_abs_diff": 1.1457501614131615e-13,
+     "bound": 1.0283980604702207e-10
+    }
+   },
+   "passed": true
+  },
+  {
+   "problem": "/dev/shm/zdr-esm-w64/water64",
+   "function": "panel_jk_density",
+   "call": "trialsum",
+   "original_s": 518.4372355286032,
+   "replacement_s": 230.74369840044528,
+   "speedup": 2.2468099416040337,
+   "errors": {
+    "j": {
+     "max_abs_diff": 0.0,
+     "bound": 1.0720788311649315e-10
+    },
+    "k": {
+     "max_abs_diff": 1.9095836023552692e-13,
+     "bound": 1.0362360701366294e-10
+    }
+   },
+   "passed": true
+  },
+  {
+   "problem": "/dev/shm/zdr-esm-w64/water64",
+   "function": "panel_jk_occupied",
+   "call": "sad",
+   "original_s": 266.10766029078513,
+   "replacement_s": 252.22344589512795,
+   "speedup": 1.0550472789965375,
+   "errors": {
+    "j": {
+     "max_abs_diff": 1.1368683772161603e-13,
+     "bound": 1.6270320254214874e-10
+    },
+    "k": {
+     "max_abs_diff": 0.0,
+     "bound": 1.099834363287144e-10
+    }
+   },
+   "passed": true
+  },
+  {
+   "problem": "/dev/shm/zdr-esm-w64/water64",
+   "function": "panel_jk_occupied",
+   "call": "converged",
+   "original_s": 85.13481127563864,
+   "replacement_s": 76.47996920812875,
+   "speedup": 1.1131648215489867,
+   "errors": {
+    "j": {
+     "max_abs_diff": 1.5631940186722204e-13,
+     "bound": 1.6280860581728145e-10
+    },
+    "k": {
+     "max_abs_diff": 7.105427357601002e-15,
+     "bound": 1.0987980644119821e-10
+    }
+   },
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "aggregate_speedup": {
+  "panel_jk_occupied": 1.0685695840917466,
+  "panel_jk_density": 2.4857518368778475
+ }
+}

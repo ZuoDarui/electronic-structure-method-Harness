@@ -160,7 +160,8 @@ def _array_identity(arrays: Mapping[str, np.ndarray], metadata: dict) -> str:
 
 
 def prepare_case(case: dict, mode: str, input_dir: Path, reference_dir: Path,
-                 seed: int = 20261111, memory_limit_mb: float = 2048) -> dict:
+                 seed: int = 20261111, memory_limit_mb: float = 2048,
+                 timeout_s: float = 300, threads: int = 1) -> dict:
     """Prepare a public problem and private oracle in a fresh trusted process.
 
     ``case['id']`` is the exact suite identity, normally from ``expand_cases``.
@@ -172,6 +173,10 @@ def prepare_case(case: dict, mode: str, input_dir: Path, reference_dir: Path,
         raise ValueError("case id must be a safe identifier")
     if mode not in {"exact", "df"}:
         raise ValueError("mode must be exact or df")
+    if isinstance(threads, bool) or not isinstance(threads, int) or threads < 1:
+        raise ValueError("threads must be a positive integer")
+    if isinstance(timeout_s, bool) or not isinstance(timeout_s, (int, float)) or not math.isfinite(timeout_s) or timeout_s <= 0:
+        raise ValueError("timeout_s must be finite and positive")
     input_dir, reference_dir = Path(input_dir).resolve(), Path(reference_dir).resolve()
     if input_dir == reference_dir or input_dir in reference_dir.parents or reference_dir in input_dir.parents:
         raise ValueError("public inputs and private references must be disjoint directories")
@@ -180,16 +185,16 @@ def prepare_case(case: dict, mode: str, input_dir: Path, reference_dir: Path,
     request_path = reference_dir / f"{case_id}.request.json"
     manifest_path = reference_dir / f"{case_id}.manifest.json"
     request_path.write_text(_json({"case": case, "mode": mode, "seed": seed,
-                                  "memory_limit_mb": memory_limit_mb,
+                                  "memory_limit_mb": memory_limit_mb, "threads": threads,
                                   "input_dir": str(input_dir), "reference_dir": str(reference_dir)}) + "\n")
     command = [sys.executable, "-m", "harness_engineering.generation.science",
                "--prepare-request", str(request_path), "--manifest", str(manifest_path)]
     env = {key: os.environ[key] for key in ("PATH", "SYSTEMROOT", "TMPDIR", "LD_LIBRARY_PATH", "DYLD_LIBRARY_PATH")
            if key in os.environ}
-    env.update({"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"})
+    env.update({"OMP_NUM_THREADS": str(threads), "OPENBLAS_NUM_THREADS": str(threads), "MKL_NUM_THREADS": str(threads)})
     started = time.perf_counter()
     result = subprocess.run(command, cwd=Path(__file__).resolve().parents[2], env=env,
-                            capture_output=True, text=True, timeout=300, check=False)
+                            capture_output=True, text=True, timeout=timeout_s, check=False)
     log_path = reference_dir / f"{case_id}.reference.log"
     log_path.write_text("STDOUT\n" + result.stdout + "\nSTDERR\n" + result.stderr)
     if result.returncode != 0 or not manifest_path.is_file():
@@ -208,7 +213,7 @@ def _prepare_worker(request: dict) -> dict:
     from pyscf.gto import moleintor
     import pyscf
     import scipy
-    lib.num_threads(1)
+    lib.num_threads(int(request.get("threads", 1)))
     case, mode = request["case"], request["mode"]
     case_id = case.get("id", case.get("name"))
     memory = float(request["memory_limit_mb"])
@@ -297,7 +302,9 @@ def _prepare_worker(request: dict) -> dict:
     reference = scf.RHF(mol)
     if mode == "df":
         reference = reference.density_fit(auxbasis=auxbasis)
-    reference.conv_tol, reference.conv_tol_grad, reference.max_cycle = 1e-12, 1e-9, 150
+    # Convergence (user requirement 2026-11-27): |dE| <= 1e-8 is one of the criteria, together
+    # with the orbital gradient < 1e-9 (PySCF requires both).
+    reference.conv_tol, reference.conv_tol_grad, reference.max_cycle = 1e-8, 1e-9, 150
     energy = reference.kernel()
     if not reference.converged or not np.isfinite(energy):
         raise RuntimeError("trusted PySCF reference SCF did not converge")
@@ -452,7 +459,7 @@ def _invalid(case_id: str, reasons: list[str], details: dict | None = None) -> d
 
 
 def verify_case(prepared: dict, output_path: Path, tolerances: dict,
-                execution_record: dict) -> dict:
+                execution_record: dict, jk_function=None) -> dict:
     """Validate raw candidate tensors and recompute all scientific metrics.
 
     Runtime metadata is trusted executor evidence, never a candidate field.
@@ -520,7 +527,9 @@ def verify_case(prepared: dict, output_path: Path, tolerances: dict,
                     raise ValueError(f"history {key} must be finite and numerical")
         dm, coeff, eps, occ = (output[key] for key in ("density", "mo_coeff", "mo_energy", "occupations"))
         overlap, hcore = problem["overlap"], problem["hcore"]
-        j, k = _reconstruct_jk(problem, dm)
+        # jk_function: trusted J/K of the candidate density from the factors the candidate received
+        # (DF panels for large problems); the default is the dense reconstruction.
+        j, k = (jk_function or _reconstruct_jk)(problem, dm)
         fock = hcore + j - 0.5 * k
         reconstructed_energy = float(0.5 * np.einsum("pq,qp", dm, hcore + fock) + problem["enuc"])
         nocc = int(problem["nelectron"]) // 2

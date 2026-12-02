@@ -1,0 +1,17 @@
+{
+  "schema": "hf.subblock-snapshot/1",
+  "problem_path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/m2_water8_gpt6astra02/inputs/n2-ccpvdz-df.npz",
+  "problem_sha256": "0a84b6eb590b7c2c0ac742c74871052ffa7ff59fe3ff639db039c3a233c06ae1",
+  "snapshots": [
+    {
+      "name": "_sad_atomic_blocks",
+      "call": 1,
+      "file": "_sad_atomic_blocks.call0001.json",
+      "bytes": 21280
+    }
+  ],
+  "calls_seen": {
+    "_sad_atomic_blocks": 1
+  },
+  "skipped": {}
+}

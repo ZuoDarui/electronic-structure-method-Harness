@@ -1,0 +1,91 @@
+{
+  "schema": "hf.subblock-snapshot/1",
+  "problem_path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/m2_water8_gpt6astra02/inputs/water8-ccpvtz-df.npz",
+  "problem_sha256": "862a515d45bffef804bc884b29bedbcc57d9e54aa89c3946b7f2fce37b572027",
+  "snapshots": [
+    {
+      "name": "_sad_atomic_blocks",
+      "call": 1,
+      "file": "_sad_atomic_blocks.call0001.json",
+      "bytes": 5348992
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 1,
+      "file": "jk_occupied32.call0001.json",
+      "bytes": 5345280
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 2,
+      "file": "jk_occupied32.call0002.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 3,
+      "file": "jk_occupied32.call0003.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 4,
+      "file": "jk_occupied32.call0004.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 8,
+      "file": "jk_occupied32.call0008.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 1,
+      "file": "jk_occupied.call0001.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 2,
+      "file": "jk_occupied.call0002.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 3,
+      "file": "jk_occupied.call0003.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 4,
+      "file": "jk_occupied.call0004.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 8,
+      "file": "jk_occupied.call0008.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied32",
+      "call": 7,
+      "file": "jk_occupied32.call0007.json",
+      "bytes": 5315584
+    },
+    {
+      "name": "jk_occupied",
+      "call": 12,
+      "file": "jk_occupied.call0012.json",
+      "bytes": 5315584
+    }
+  ],
+  "calls_seen": {
+    "_sad_atomic_blocks": 1,
+    "jk_occupied32": 8,
+    "jk_occupied": 12
+  },
+  "skipped": {}
+}

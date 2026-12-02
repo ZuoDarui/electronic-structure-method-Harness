@@ -26,7 +26,11 @@ STAGES = ("hf.jk0", "hf.jk1", "hf.jksum", "hf.solve")
 
 
 def _digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 24), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def load_problem(path):
@@ -40,12 +44,13 @@ def load_problem(path):
     for key in ("overlap", "hcore", "enuc", "nelectron", "trial_densities"):
         if key not in problem:
             raise ValueError(f"problem is missing {key}")
-    if ("eri" in problem) == ("df_factors" in problem):
-        raise ValueError("problem must contain exactly one of eri and df_factors")
     metadata = problem.pop("metadata_json", np.asarray("{}"))
     if metadata.shape != ():
         raise ValueError("metadata_json must be a scalar JSON string")
     problem["metadata"] = json.loads(str(metadata.item()))
+    panels = problem["metadata"].get("df_storage") == "panels" and "eri" not in problem and "df_factors" not in problem
+    if not panels and ("eri" in problem) == ("df_factors" in problem):
+        raise ValueError("problem must contain exactly one of eri and df_factors")
     problem["enuc"] = float(problem["enuc"].item())
     problem["nelectron"] = int(problem["nelectron"].item())
     nao = problem["overlap"].shape[0]
@@ -58,7 +63,53 @@ def load_problem(path):
             if value.dtype != np.dtype("float64") or not np.isfinite(value).all():
                 raise ValueError("problem arrays must be finite float64")
             value.flags.writeable = False
+    if panels:
+        problem["df_panels"] = load_panels(Path(path).parent / "panels", problem["metadata"], nao)
     return problem
+
+
+def load_panels(directory, metadata, nao):
+    """DF panels of a large problem: every file must match the sha256 the trusted header commits to;
+    blocks are read-only memory maps (float64, finite), indices are integer arrays."""
+    expected = metadata.get("panel_files_sha256")
+    if not isinstance(expected, dict) or not expected:
+        raise ValueError("panel problem header lists no panel file hashes")
+    directory = Path(directory)
+    present = {p.name for p in directory.iterdir()}
+    if set(expected) != present:
+        raise ValueError("panel directory contents differ from the header")
+    for name, digest in expected.items():
+        if _digest(directory / name) != digest:
+            raise ValueError(f"panel file hash mismatch: {name}")
+    index = json.loads((directory / "panel_index.json").read_text())
+    with np.load(directory / "panel_index.npz", allow_pickle=False) as archive:
+        atom_rows = archive["atom_rows"].copy()
+        cols = archive["cols"].copy()
+        offsets = archive["offsets"].copy()
+    naux = int(metadata["naux"])
+    if int(index["nao"]) != nao or int(index["naux"]) != naux:
+        raise ValueError("panel index dimensions differ from the header")
+    if atom_rows.dtype.kind != "i" or cols.dtype.kind != "i" or offsets.dtype.kind != "i":
+        raise ValueError("panel indices must be integer arrays")
+    if atom_rows.shape != (len(index["files"]), 2) or offsets.shape != (len(index["files"]) + 1,):
+        raise ValueError("panel index shapes are inconsistent")
+    blocks, col_list = [], []
+    for a, name in enumerate(index["files"]):
+        block = np.load(directory / name, mmap_mode="r", allow_pickle=False)
+        a0, a1 = int(atom_rows[a, 0]), int(atom_rows[a, 1])
+        c = cols[offsets[a]:offsets[a + 1]]
+        if (block.dtype != np.dtype("float64") or block.shape != (naux, a1 - a0, c.size)
+                or not (0 <= a0 < a1 <= nao) or (c.size and (c.min() < 0 or c.max() >= nao))
+                or np.any(np.diff(c) <= 0)):
+            raise ValueError(f"panel {name} has an invalid shape, range or column index")
+        for p0 in range(0, naux, 256):
+            if not np.isfinite(block[p0:p0 + 256]).all():
+                raise ValueError(f"panel {name} contains non-finite values")
+        c.flags.writeable = False
+        blocks.append(block)
+        col_list.append(c)
+    atom_rows.flags.writeable = False
+    return {"naux": naux, "atom_rows": atom_rows, "cols": col_list, "blocks": blocks}
 
 
 class GPUObserver:

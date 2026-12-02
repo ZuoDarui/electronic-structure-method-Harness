@@ -1,0 +1,101 @@
+{
+  "schema": "hf.subblock-bench/1",
+  "function": "_sad_atomic_blocks",
+  "replacement_function": "_sad_atomic_blocks",
+  "original": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/stage2/v1/solution.py",
+  "replacement": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/stage2/operators/sad_atomic_blocks_gemm.py",
+  "tolerance": {
+    "atol": 1e-10,
+    "rtol": 1e-12
+  },
+  "original_sha256": "d0b46f32ee769b12feae11400cab20545a87f1658c16df11eece05eaea5c2e5f",
+  "replacement_sha256": "6044ec5b49db6e3d559c587796d8dc0323e15b097d58dcea85e7b4b394542ddd",
+  "compared_outputs": [
+    0
+  ],
+  "repeat": 5,
+  "threads": "1",
+  "snapshots": 5,
+  "passed": true,
+  "total_original_s": 0.7873848909512162,
+  "total_replacement_s": 0.7463191384449601,
+  "aggregate_speedup": 1.055024386205372,
+  "max_peak_ratio": 0.9566982408660352,
+  "rows": [
+    {
+      "snapshot": "formaldehyde-631g-df/_sad_atomic_blocks.call0001.json",
+      "problem": "formaldehyde-631g-df.npz",
+      "nao": 22,
+      "call": 1,
+      "original_s": 0.003569863736629486,
+      "original_peak_bytes": 412397,
+      "replacement_s": 0.002550981007516384,
+      "replacement_peak_bytes": 333040,
+      "max_abs_diff": 4.3298697960381105e-15,
+      "reference_scale": 2.0918057834087147,
+      "passed": true,
+      "speedup": 1.399408198693364,
+      "reasons": []
+    },
+    {
+      "snapshot": "h2-stretched-631g-df/_sad_atomic_blocks.call0001.json",
+      "problem": "h2-stretched-631g-df.npz",
+      "nao": 4,
+      "call": 1,
+      "original_s": 0.001173931173980236,
+      "original_peak_bytes": 11824,
+      "replacement_s": 0.000720445066690445,
+      "replacement_peak_bytes": 11312,
+      "max_abs_diff": 0.0,
+      "reference_scale": 0.5905688156126249,
+      "passed": true,
+      "speedup": 1.6294527206258758,
+      "reasons": []
+    },
+    {
+      "snapshot": "n2-ccpvdz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "n2-ccpvdz-df.npz",
+      "nao": 28,
+      "call": 1,
+      "original_s": 0.004067420959472656,
+      "original_peak_bytes": 793949,
+      "replacement_s": 0.003398096188902855,
+      "replacement_peak_bytes": 638720,
+      "max_abs_diff": 5.10702591327572e-15,
+      "reference_scale": 2.0237995215038813,
+      "passed": true,
+      "speedup": 1.1969705191853048,
+      "reasons": []
+    },
+    {
+      "snapshot": "water-ccpvdz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "water-ccpvdz-df.npz",
+      "nao": 24,
+      "call": 1,
+      "original_s": 0.003069557249546051,
+      "original_peak_bytes": 489469,
+      "replacement_s": 0.002305942587554455,
+      "replacement_peak_bytes": 376576,
+      "max_abs_diff": 2.4424906541753444e-15,
+      "reference_scale": 2.001745559519476,
+      "passed": true,
+      "speedup": 1.3311507693699522,
+      "reasons": []
+    },
+    {
+      "snapshot": "water8-ccpvtz-df/_sad_atomic_blocks.call0001.json",
+      "problem": "water8-ccpvtz-df.npz",
+      "nao": 464,
+      "call": 1,
+      "original_s": 0.7755041178315878,
+      "original_peak_bytes": 59532677,
+      "replacement_s": 0.737343673594296,
+      "replacement_peak_bytes": 55441504,
+      "max_abs_diff": 0.0,
+      "reference_scale": 1.9143028215802382,
+      "passed": true,
+      "speedup": 1.0517539454177085,
+      "reasons": []
+    }
+  ]
+}

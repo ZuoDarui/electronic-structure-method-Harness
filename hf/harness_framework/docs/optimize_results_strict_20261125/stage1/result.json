@@ -1,0 +1,2422 @@
+{
+  "boundary": {
+    "passed": true,
+    "reasons": [],
+    "switch_names": [
+      "k_algo",
+      "guess",
+      "accel",
+      "final_rebuild",
+      "precision"
+    ],
+    "template": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/make_variants.py",
+    "template_sha256": "d8c0a0a41976cd5f0c3a48c2a95d73152194119db7cae9fb787515e0f5617469",
+    "variants": [
+      {
+        "name": "R0-densK",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": true,
+          "guess": "core",
+          "k_algo": "density",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R1-occK",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": true,
+          "guess": "core",
+          "k_algo": "occupied",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R2-occK-SADfull",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": true,
+          "guess": "sad_full",
+          "k_algo": "occupied",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R3-occK-SADblock",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": true,
+          "guess": "sad_block",
+          "k_algo": "occupied",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R4-occK-SADblock-ADIIS",
+        "switches": {
+          "accel": "adiis",
+          "final_rebuild": true,
+          "guess": "sad_block",
+          "k_algo": "occupied",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R5-occK-SADblock-noRebuild",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": false,
+          "guess": "sad_block",
+          "k_algo": "occupied",
+          "precision": "fp64"
+        }
+      },
+      {
+        "name": "R6-occK-SADblock-mixed",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": true,
+          "guess": "sad_block",
+          "k_algo": "occupied",
+          "precision": "mixed"
+        }
+      },
+      {
+        "name": "R7-occK-SADblock-noRebuild-mixed",
+        "switches": {
+          "accel": "diis",
+          "final_rebuild": false,
+          "guess": "sad_block",
+          "k_algo": "occupied",
+          "precision": "mixed"
+        }
+      }
+    ]
+  },
+  "finished_at": "2026-11-25T19:14:09.889318+00:00",
+  "primary_case": "water8-ccpvtz-df",
+  "rules": [
+    "algorithm variants = one template + switches (byte-verified)",
+    "one BLAS/OpenMP thread",
+    "NumPy/SciPy only (AST import guard)",
+    "no GPU, threads or processes",
+    "same accuracy gate and tolerances as M1/M2",
+    "efficiency = solve() wall time, best of repeats; SCF cycles, Fock builds and memory reported"
+  ],
+  "schema": "hf.optimize-stage1/1",
+  "variants": [
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "harness-generated program; same algorithm as R0 (K from density, core guess, DIIS, final rebuild, fp64)",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374538,
+          "jk_calls": 15,
+          "jk_seconds": 0.004078180529177189,
+          "peak_rss_mb": 47.3203125,
+          "rss_after_load_mb": 47.3203125,
+          "scf_cycles": 13,
+          "solve_seconds_all": [
+            0.006558483466506004,
+            0.006321434862911701,
+            0.006492192856967449
+          ],
+          "solve_seconds_best": 0.006321434862911701,
+          "top_blocks": [
+            {
+              "calls": 15,
+              "exclusive_s": 0.003989160060882568,
+              "exclusive_share": 0.6313335609084847,
+              "inclusive_s": 0.004078180529177189,
+              "inclusive_share": 0.64542214306223,
+              "kind": "candidate",
+              "name": "_jk",
+              "peak_extra_mb": 0.147339
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.001341559924185276,
+              "exclusive_share": 0.21231833047095675,
+              "inclusive_s": 0.006318625062704086,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.330139
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0007181763648986816,
+              "exclusive_share": 0.1136602279406866,
+              "inclusive_s": 0.00074810441583395,
+              "inclusive_share": 0.1183967094755572,
+              "kind": "candidate",
+              "name": "_pulay",
+              "peak_extra_mb": 0.072736
+            },
+            {
+              "calls": 77,
+              "exclusive_s": 0.00021917838603258133,
+              "exclusive_share": 0.034687670791908466,
+              "inclusive_s": 0.00021917838603258133,
+              "inclusive_share": 0.034687670791908466,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.014032
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 4.735030233860016e-05,
+              "exclusive_share": 0.007493766740186411,
+              "inclusive_s": 5.1439739763736725e-05,
+              "inclusive_share": 0.00814097042525306,
+              "kind": "candidate",
+              "name": "_canonicalize",
+              "peak_extra_mb": 0.017968
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 1.7499551177024841e-06,
+              "exclusive_share": 0.0002769518843635236,
+              "inclusive_s": 1.7499551177024841e-06,
+              "inclusive_share": 0.0002769518843635236,
+              "kind": "candidate",
+              "name": "_require_numpy",
+              "peak_extra_mb": 0.00048
+            }
+          ],
+          "traced_peak_mb": 0.330139
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970248,
+          "jk_calls": 16,
+          "jk_seconds": 0.003742634318768978,
+          "peak_rss_mb": 38.5625,
+          "rss_after_load_mb": 36.78515625,
+          "scf_cycles": 14,
+          "solve_seconds_all": [
+            0.005935576744377613,
+            0.005886416882276535,
+            0.006146546453237534
+          ],
+          "solve_seconds_best": 0.005886416882276535,
+          "top_blocks": [
+            {
+              "calls": 16,
+              "exclusive_s": 0.0036646444350481033,
+              "exclusive_share": 0.6227857797994523,
+              "inclusive_s": 0.003742634318768978,
+              "inclusive_share": 0.6360397233703613,
+              "kind": "candidate",
+              "name": "_jk",
+              "peak_extra_mb": 0.461733
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0012425696477293968,
+              "exclusive_share": 0.2111677464845577,
+              "inclusive_s": 0.005884277634322643,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.598917
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0007125837728381157,
+              "exclusive_share": 0.12109961784971815,
+              "inclusive_s": 0.0007424633949995041,
+              "inclusive_share": 0.12617749214767826,
+              "kind": "candidate",
+              "name": "_pulay",
+              "peak_extra_mb": 0.054376
+            },
+            {
+              "calls": 82,
+              "exclusive_s": 0.00021147169172763824,
+              "exclusive_share": 0.03593842861766691,
+              "inclusive_s": 0.00021147169172763824,
+              "inclusive_share": 0.03593842861766691,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 5.027838051319122e-05,
+              "exclusive_share": 0.008544528935874882,
+              "inclusive_s": 5.416944622993469e-05,
+              "inclusive_share": 0.009205793743308018,
+              "kind": "candidate",
+              "name": "_canonicalize",
+              "peak_extra_mb": 0.013936
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 1.4901161193847656e-06,
+              "exclusive_share": 0.00025323688173600214,
+              "inclusive_s": 1.4901161193847656e-06,
+              "inclusive_share": 0.00025323688173600214,
+              "kind": "candidate",
+              "name": "_require_numpy",
+              "peak_extra_mb": 0.00048
+            }
+          ],
+          "traced_peak_mb": 0.598917
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779529,
+          "jk_calls": 24,
+          "jk_seconds": 53.521900308318436,
+          "peak_rss_mb": 1907.63671875,
+          "rss_after_load_mb": 1907.63671875,
+          "scf_cycles": 22,
+          "solve_seconds_all": [
+            54.4864959390834,
+            54.265316429547966,
+            54.42522093094885
+          ],
+          "solve_seconds_best": 54.265316429547966,
+          "top_blocks": [
+            {
+              "calls": 24,
+              "exclusive_s": 53.51067451108247,
+              "exclusive_share": 0.9860935633507254,
+              "inclusive_s": 53.521900308318436,
+              "inclusive_share": 0.9863004321016616,
+              "kind": "candidate",
+              "name": "_jk",
+              "peak_extra_mb": 170.523029
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.6701877284795046,
+              "exclusive_share": 0.012350205100730179,
+              "inclusive_s": 54.265311629511416,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 217.055317
+            },
+            {
+              "calls": 22,
+              "exclusive_s": 0.04683345463126898,
+              "exclusive_share": 0.000863045898474105,
+              "inclusive_s": 0.050574809312820435,
+              "inclusive_share": 0.0009319915023820861,
+              "kind": "candidate",
+              "name": "_pulay",
+              "peak_extra_mb": 17.292904
+            },
+            {
+              "calls": 122,
+              "exclusive_s": 0.024471108801662922,
+              "exclusive_share": 0.0004509530686700168,
+              "inclusive_s": 0.024471108801662922,
+              "inclusive_share": 0.0004509530686700168,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 1.789392
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.013139016926288605,
+              "exclusive_share": 0.00024212552239621043,
+              "inclusive_s": 0.013256765902042389,
+              "inclusive_share": 0.00024429539799846806,
+              "kind": "candidate",
+              "name": "_canonicalize",
+              "peak_extra_mb": 4.891848
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 3.069639205932617e-06,
+              "exclusive_share": 5.6567245515701374e-08,
+              "inclusive_s": 3.069639205932617e-06,
+              "inclusive_share": 5.6567245515701374e-08,
+              "kind": "candidate",
+              "name": "_integrals",
+              "peak_extra_mb": 0.000344
+            }
+          ],
+          "traced_peak_mb": 217.055317
+        }
+      },
+      "max_energy_error": 1.4495071809506044e-12,
+      "name": "A0-generated",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/outputs/single_gpt6astra_20261123_02/accepted/solution.py",
+      "provenance": "harness-generated (gpt-6-astra, run single_gpt6astra_20261123_02); M1/M2 program",
+      "role": "implementation_reference",
+      "sha256": "0e4bd2b1918997106fda430cb240b48f6708d00ea7b6c733bc68a9395f99a54a",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 1.0053213298565957,
+        "water-ccpvdz-df": 0.70997004663561,
+        "water8-ccpvtz-df": 0.9939314165467971
+      },
+      "speedup_vs_baseline": 0.9939314165467971,
+      "switches": null
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "A0's algorithm: K from the density, core guess, DIIS, final rebuild, float64.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.9541280137454,
+          "jk_calls": 15,
+          "jk_seconds": 0.004143791273236275,
+          "peak_rss_mb": 79.4296875,
+          "rss_after_load_mb": 47.15625,
+          "scf_cycles": 13,
+          "solve_seconds_all": [
+            0.006464673206210136,
+            0.00636251550167799,
+            0.006355073302984238
+          ],
+          "solve_seconds_best": 0.006355073302984238,
+          "top_blocks": [
+            {
+              "calls": 15,
+              "exclusive_s": 0.0027694692835211754,
+              "exclusive_share": 0.4359518931840565,
+              "inclusive_s": 0.0027694692835211754,
+              "inclusive_share": 0.4359518931840565,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139635
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.0012357197701931,
+              "exclusive_share": 0.19451899194769684,
+              "inclusive_s": 0.0012357197701931,
+              "inclusive_share": 0.19451899194769684,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008557
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0007192455232143402,
+              "exclusive_share": 0.11321896558852065,
+              "inclusive_s": 0.0007482841610908508,
+              "inclusive_share": 0.11779003963259002,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.00064033642411232,
+              "exclusive_share": 0.10079760697383464,
+              "inclusive_s": 0.00064033642411232,
+              "inclusive_share": 0.10079760697383464,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013872
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0002848077565431595,
+              "exclusive_share": 0.04483258991073944,
+              "inclusive_s": 0.00635269470512867,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.380387
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0002033887431025505,
+              "exclusive_share": 0.03201613685895378,
+              "inclusive_s": 0.0002033887431025505,
+              "inclusive_share": 0.03201613685895378,
+              "kind": "candidate",
+              "name": "orthogonalizer",
+              "peak_extra_mb": 0.021328
+            }
+          ],
+          "traced_peak_mb": 0.380387
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.0259362997025,
+          "jk_calls": 16,
+          "jk_seconds": 0.002065865322947502,
+          "peak_rss_mb": 74.16796875,
+          "rss_after_load_mb": 36.6953125,
+          "scf_cycles": 14,
+          "solve_seconds_all": [
+            0.004179179668426514,
+            0.004188649356365204,
+            0.00423021987080574
+          ],
+          "solve_seconds_best": 0.004179179668426514,
+          "top_blocks": [
+            {
+              "calls": 16,
+              "exclusive_s": 0.0017970651388168335,
+              "exclusive_share": 0.43101598520559314,
+              "inclusive_s": 0.0017970651388168335,
+              "inclusive_share": 0.43101598520559314,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.897053
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0007199123501777649,
+              "exclusive_share": 0.17266693575606115,
+              "inclusive_s": 0.0007492750883102417,
+              "inclusive_share": 0.17970942366099918,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.05448
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.000585055910050869,
+              "exclusive_share": 0.14032237564685882,
+              "inclusive_s": 0.000585055910050869,
+              "inclusive_share": 0.14032237564685882,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.010512
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00027289800345897675,
+              "exclusive_share": 0.06545305413856733,
+              "inclusive_s": 0.004169370047748089,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 1.078173
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00019225850701332092,
+              "exclusive_share": 0.04611212360897573,
+              "inclusive_s": 0.00019225850701332092,
+              "inclusive_share": 0.04611212360897573,
+              "kind": "candidate",
+              "name": "orthogonalizer",
+              "peak_extra_mb": 0.016272
+            },
+            {
+              "calls": 16,
+              "exclusive_s": 0.00015248917043209076,
+              "exclusive_share": 0.03657367148652382,
+              "inclusive_s": 0.00015248917043209076,
+              "inclusive_share": 0.03657367148652382,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.006272
+            }
+          ],
+          "traced_peak_mb": 1.078173
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779539,
+          "jk_calls": 24,
+          "jk_seconds": 53.2009167727083,
+          "peak_rss_mb": 1907.3125,
+          "rss_after_load_mb": 1907.3125,
+          "scf_cycles": 22,
+          "solve_seconds_all": [
+            53.99751712754369,
+            53.95737513434142,
+            53.93600282818079
+          ],
+          "solve_seconds_best": 53.93600282818079,
+          "top_blocks": [
+            {
+              "calls": 24,
+              "exclusive_s": 52.249227712862194,
+              "exclusive_share": 0.9687264469370578,
+              "inclusive_s": 52.249227712862194,
+              "inclusive_share": 0.9687264469370578,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 334.143925
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.941627724096179,
+              "exclusive_share": 0.01745824234023211,
+              "inclusive_s": 0.941627724096179,
+              "inclusive_share": 0.01745824234023211,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 23,
+              "exclusive_s": 0.2771651428192854,
+              "exclusive_share": 0.005138778423552327,
+              "inclusive_s": 0.2771651428192854,
+              "inclusive_share": 0.005138778423552327,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.449552
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.16872652247548103,
+              "exclusive_share": 0.0031282729291227766,
+              "inclusive_s": 53.935998008586466,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 396.175773
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.16409369837492704,
+              "exclusive_share": 0.003042378085760159,
+              "inclusive_s": 0.16409369837492704,
+              "inclusive_share": 0.003042378085760159,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            },
+            {
+              "calls": 22,
+              "exclusive_s": 0.04757660534232855,
+              "exclusive_share": 0.0008820937240236935,
+              "inclusive_s": 0.05125973001122475,
+              "inclusive_share": 0.000950380671607566,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 17.293008
+            }
+          ],
+          "traced_peak_mb": 396.175773
+        }
+      },
+      "max_energy_error": 1.4495071809506044e-12,
+      "name": "R0-densK",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R0-densK/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "143c121c1277e0f204f896e31b6fa278715a5e8ae777f977ce30788055531a5e",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 1.0,
+        "water-ccpvdz-df": 1.0,
+        "water8-ccpvtz-df": 1.0
+      },
+      "speedup_vs_baseline": 1.0,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "core",
+        "k_algo": "density",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R0 with K from occupied orbitals.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.9541280137454,
+          "jk_calls": 15,
+          "jk_seconds": 0.004135061055421829,
+          "peak_rss_mb": 79.21484375,
+          "rss_after_load_mb": 47.1015625,
+          "scf_cycles": 13,
+          "solve_seconds_all": [
+            0.006383904255926609,
+            0.0063608549535274506,
+            0.006392774172127247
+          ],
+          "solve_seconds_best": 0.0063608549535274506,
+          "top_blocks": [
+            {
+              "calls": 15,
+              "exclusive_s": 0.0027450034394860268,
+              "exclusive_share": 0.43171462958821066,
+              "inclusive_s": 0.0027450034394860268,
+              "inclusive_share": 0.43171462958821066,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139635
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.001255999319255352,
+              "exclusive_share": 0.19753464533978746,
+              "inclusive_s": 0.001255999319255352,
+              "inclusive_share": 0.19753464533978746,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008557
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0007245456799864769,
+              "exclusive_share": 0.11395139450669252,
+              "inclusive_s": 0.0007530255243182182,
+              "inclusive_share": 0.11843050198959962,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.000635562464594841,
+              "exclusive_share": 0.09995674687901561,
+              "inclusive_s": 0.000635562464594841,
+              "inclusive_share": 0.09995674687901561,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013872
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00028558261692523956,
+              "exclusive_share": 0.04491440408023549,
+              "inclusive_s": 0.0063583748415112495,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.380387
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00021236855536699295,
+              "exclusive_share": 0.033399816880962226,
+              "inclusive_s": 0.00021236855536699295,
+              "inclusive_share": 0.033399816880962226,
+              "kind": "candidate",
+              "name": "orthogonalizer",
+              "peak_extra_mb": 0.021328
+            }
+          ],
+          "traced_peak_mb": 0.380387
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970251,
+          "jk_calls": 16,
+          "jk_seconds": 0.0007251258939504623,
+          "peak_rss_mb": 74.03515625,
+          "rss_after_load_mb": 36.625,
+          "scf_cycles": 14,
+          "solve_seconds_all": [
+            0.002759089693427086,
+            0.0027414504438638687,
+            0.0027991589158773422
+          ],
+          "solve_seconds_best": 0.0027414504438638687,
+          "top_blocks": [
+            {
+              "calls": 14,
+              "exclusive_s": 0.0006807781755924225,
+              "exclusive_share": 0.2485470987537623,
+              "inclusive_s": 0.0007082577794790268,
+              "inclusive_share": 0.2585796997768115,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054568
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.000553792342543602,
+              "exclusive_share": 0.20218550621350745,
+              "inclusive_s": 0.000553792342543602,
+              "inclusive_share": 0.20218550621350745,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.010544
+            },
+            {
+              "calls": 16,
+              "exclusive_s": 0.0004539564251899719,
+              "exclusive_share": 0.16573614796539424,
+              "inclusive_s": 0.0004539564251899719,
+              "inclusive_share": 0.16573614796539424,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.135904
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0002620583400130272,
+              "exclusive_share": 0.09567557017788435,
+              "inclusive_s": 0.0027390308678150177,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.31728
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00019048899412155151,
+              "exclusive_share": 0.06954612901953477,
+              "inclusive_s": 0.00019048899412155151,
+              "inclusive_share": 0.06954612901953477,
+              "kind": "candidate",
+              "name": "orthogonalizer",
+              "peak_extra_mb": 0.016272
+            },
+            {
+              "calls": 16,
+              "exclusive_s": 0.00015143025666475296,
+              "exclusive_share": 0.05528607159712371,
+              "inclusive_s": 0.00015143025666475296,
+              "inclusive_share": 0.05528607159712371,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.006272
+            }
+          ],
+          "traced_peak_mb": 0.31728
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779538,
+          "jk_calls": 24,
+          "jk_seconds": 5.549446498043835,
+          "peak_rss_mb": 1907.4921875,
+          "rss_after_load_mb": 1907.4921875,
+          "scf_cycles": 22,
+          "solve_seconds_all": [
+            6.316636382602155,
+            6.29653771687299,
+            6.328469607047737
+          ],
+          "solve_seconds_best": 6.29653771687299,
+          "top_blocks": [
+            {
+              "calls": 24,
+              "exclusive_s": 4.614423046819866,
+              "exclusive_share": 0.7328514086113727,
+              "inclusive_s": 4.614423046819866,
+              "inclusive_share": 0.7328514086113727,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 30.232288
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.9229138558730483,
+              "exclusive_share": 0.14657492658148125,
+              "inclusive_s": 0.9229138558730483,
+              "inclusive_share": 0.14657492658148125,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 23,
+              "exclusive_s": 0.2766060596331954,
+              "exclusive_share": 0.0439298994426468,
+              "inclusive_s": 0.2766060596331954,
+              "inclusive_share": 0.0439298994426468,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.449584
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.1734588174149394,
+              "exclusive_share": 0.027548306123819432,
+              "inclusive_s": 6.296532956883311,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 92.265736
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.16534657310694456,
+              "exclusive_share": 0.026259939277565317,
+              "inclusive_s": 0.16534657310694456,
+              "inclusive_share": 0.026259939277565317,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            },
+            {
+              "calls": 22,
+              "exclusive_s": 0.052866377867758274,
+              "exclusive_share": 0.008396109133354927,
+              "inclusive_s": 0.056565036065876484,
+              "inclusive_share": 0.008983521003259439,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 17.293096
+            }
+          ],
+          "traced_peak_mb": 92.265736
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R1-occK",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R1-occK/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "ccf6ac4e9b3e1595759cf1f0d3607230971ba6231a3e03a17988e55ebe3e8b09",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.9990910576352623,
+        "water-ccpvdz-df": 1.524441077452516,
+        "water8-ccpvtz-df": 8.565977883948369
+      },
+      "speedup_vs_baseline": 8.565977883948369,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "core",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R1 + SAD guess on the full DF tensor.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374543,
+          "jk_calls": 14,
+          "jk_seconds": 0.0036177942529320717,
+          "peak_rss_mb": 79.43359375,
+          "rss_after_load_mb": 47.4140625,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.012085802853107452,
+            0.011734855361282825,
+            0.011809664778411388
+          ],
+          "solve_seconds_best": 0.011734855361282825,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.004900171421468258,
+              "exclusive_share": 0.41765240427685946,
+              "inclusive_s": 0.006275484338402748,
+              "inclusive_share": 0.5348733537061348,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611272
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.002538374625146389,
+              "exclusive_share": 0.2163512607953013,
+              "inclusive_s": 0.002538374625146389,
+              "inclusive_share": 0.2163512607953013,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 26,
+              "exclusive_s": 0.0019710352644324303,
+              "exclusive_share": 0.16799567735489934,
+              "inclusive_s": 0.0019710352644324303,
+              "inclusive_share": 0.16799567735489934,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 11,
+              "exclusive_s": 0.0005758050829172134,
+              "exclusive_share": 0.049077135591952974,
+              "inclusive_s": 0.0005999952554702759,
+              "inclusive_share": 0.05113891728440474,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.000492975115776062,
+              "exclusive_share": 0.04201735503588631,
+              "inclusive_s": 0.000492975115776062,
+              "inclusive_share": 0.04201735503588631,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00023631006479263306,
+              "exclusive_share": 0.02014122736259115,
+              "inclusive_s": 0.011732654646039009,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.632032
+            }
+          ],
+          "traced_peak_mb": 0.632032
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970252,
+          "jk_calls": 15,
+          "jk_seconds": 0.0006694970652461052,
+          "peak_rss_mb": 74.39453125,
+          "rss_after_load_mb": 36.69140625,
+          "scf_cycles": 12,
+          "solve_seconds_all": [
+            0.006418004631996155,
+            0.006341154687106609,
+            0.0064343037083745
+          ],
+          "solve_seconds_best": 0.006341154687106609,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0034605972468852997,
+              "exclusive_share": 0.5459272838024447,
+              "inclusive_s": 0.003963901661336422,
+              "inclusive_share": 0.6253261829821701,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.473378
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005586603656411171,
+              "exclusive_share": 0.08813158949861594,
+              "inclusive_s": 0.0005813390016555786,
+              "inclusive_share": 0.09170926273720578,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.00047287996858358383,
+              "exclusive_share": 0.07459928399520509,
+              "inclusive_s": 0.00047287996858358383,
+              "inclusive_share": 0.07459928399520509,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.00043912604451179504,
+              "exclusive_share": 0.06927442624044297,
+              "inclusive_s": 0.00043912604451179504,
+              "inclusive_share": 0.06927442624044297,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.16152
+            },
+            {
+              "calls": 27,
+              "exclusive_s": 0.00024760887026786804,
+              "exclusive_share": 0.03906159207414104,
+              "inclusive_s": 0.00024760887026786804,
+              "inclusive_share": 0.03906159207414104,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.006272
+            },
+            {
+              "calls": 117,
+              "exclusive_s": 0.0002383347600698471,
+              "exclusive_share": 0.03759855276939471,
+              "inclusive_s": 0.0002383347600698471,
+              "inclusive_share": 0.03759855276939471,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            }
+          ],
+          "traced_peak_mb": 0.48921
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779537,
+          "jk_calls": 21,
+          "jk_seconds": 4.862281972542405,
+          "peak_rss_mb": 1907.3046875,
+          "rss_after_load_mb": 1907.3046875,
+          "scf_cycles": 18,
+          "solve_seconds_all": [
+            8.821361943148077,
+            7.6285562086850405,
+            7.515912058763206
+          ],
+          "solve_seconds_best": 7.515912058763206,
+          "top_blocks": [
+            {
+              "calls": 21,
+              "exclusive_s": 4.038700882345438,
+              "exclusive_share": 0.5373536544203192,
+              "inclusive_s": 4.038700882345438,
+              "inclusive_share": 0.5373536544203192,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 35.933616
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 1.5821635276079178,
+              "exclusive_share": 0.2105086210189756,
+              "inclusive_s": 2.0516381477937102,
+              "inclusive_share": 0.2729727425678637,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 73.447293
+            },
+            {
+              "calls": 33,
+              "exclusive_s": 1.2765011880546808,
+              "exclusive_share": 0.169839906013221,
+              "inclusive_s": 1.2765011880546808,
+              "inclusive_share": 0.169839906013221,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.22315187565982342,
+              "exclusive_share": 0.029690605808597868,
+              "inclusive_s": 0.22315187565982342,
+              "inclusive_share": 0.029690605808597868,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.44952
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.13897067867219448,
+              "exclusive_share": 0.018490203710854664,
+              "inclusive_s": 7.515908469446003,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 95.890141
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.13782938569784164,
+              "exclusive_share": 0.018338353408393893,
+              "inclusive_s": 0.13782938569784164,
+              "inclusive_share": 0.018338353408393893,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 95.890141
+        }
+      },
+      "max_energy_error": 1.5063505998114124e-12,
+      "name": "R2-occK-SADfull",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R2-occK-SADfull/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "0fe6e390017f03ccdf71a7a8aa66a7019b7d2f9a2b6e6490cc4b8917c6c9b3a6",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5415553159650974,
+        "water-ccpvdz-df": 0.6590565716562612,
+        "water8-ccpvtz-df": 7.176241872773631
+      },
+      "speedup_vs_baseline": 7.176241872773631,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_full",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R1 + SAD guess on atomic DF blocks.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374543,
+          "jk_calls": 14,
+          "jk_seconds": 0.003631655126810074,
+          "peak_rss_mb": 79.76953125,
+          "rss_after_load_mb": 47.16015625,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.013789410702884197,
+            0.01189336460083723,
+            0.011922513134777546
+          ],
+          "solve_seconds_best": 0.01189336460083723,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.005034099332988262,
+              "exclusive_share": 0.4233671048613346,
+              "inclusive_s": 0.006410404108464718,
+              "inclusive_share": 0.5391141590328727,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611317
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.002554715611040592,
+              "exclusive_share": 0.21485125351078024,
+              "inclusive_s": 0.002554715611040592,
+              "inclusive_share": 0.21485125351078024,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 26,
+              "exclusive_s": 0.001960611902177334,
+              "exclusive_share": 0.1648872081927644,
+              "inclusive_s": 0.001960611902177334,
+              "inclusive_share": 0.1648872081927644,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 11,
+              "exclusive_s": 0.0005974462255835533,
+              "exclusive_share": 0.050245150543244264,
+              "inclusive_s": 0.0006218850612640381,
+              "inclusive_share": 0.052300453473090695,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0004950873553752899,
+              "exclusive_share": 0.041636782755788325,
+              "inclusive_s": 0.0004950873553752899,
+              "inclusive_share": 0.041636782755788325,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00023868493735790253,
+              "exclusive_share": 0.020073372458314146,
+              "inclusive_s": 0.011890624649822712,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.632077
+            }
+          ],
+          "traced_peak_mb": 0.632077
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970248,
+          "jk_calls": 15,
+          "jk_seconds": 0.0006846971809864044,
+          "peak_rss_mb": 74.46875,
+          "rss_after_load_mb": 36.8203125,
+          "scf_cycles": 12,
+          "solve_seconds_all": [
+            0.008684308268129826,
+            0.006096195429563522,
+            0.006067556329071522
+          ],
+          "solve_seconds_best": 0.006067556329071522,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0032550273463129997,
+              "exclusive_share": 0.5366668560451929,
+              "inclusive_s": 0.003586234524846077,
+              "inclusive_share": 0.5912740517126217,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 0.492829
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005545159801840782,
+              "exclusive_share": 0.09142483796619746,
+              "inclusive_s": 0.0005773259326815605,
+              "inclusive_share": 0.09518558839652178,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.00048786960542201996,
+              "exclusive_share": 0.08043663522471298,
+              "inclusive_s": 0.00048786960542201996,
+              "inclusive_share": 0.08043663522471298,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.00043720100075006485,
+              "exclusive_share": 0.07208273896626964,
+              "inclusive_s": 0.00043720100075006485,
+              "inclusive_share": 0.07208273896626964,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.161584
+            },
+            {
+              "calls": 117,
+              "exclusive_s": 0.0002464866265654564,
+              "exclusive_share": 0.04063904504086738,
+              "inclusive_s": 0.0002464866265654564,
+              "inclusive_share": 0.04063904504086738,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00022654514759778976,
+              "exclusive_share": 0.03735122909222683,
+              "inclusive_s": 0.006065266206860542,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.509957
+            }
+          ],
+          "traced_peak_mb": 0.509957
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779532,
+          "jk_calls": 21,
+          "jk_seconds": 4.8808169243857265,
+          "peak_rss_mb": 1907.6484375,
+          "rss_after_load_mb": 1907.6484375,
+          "scf_cycles": 18,
+          "solve_seconds_all": [
+            6.300737435929477,
+            6.318293119780719,
+            6.28004680480808
+          ],
+          "solve_seconds_best": 6.28004680480808,
+          "top_blocks": [
+            {
+              "calls": 21,
+              "exclusive_s": 4.064168713986874,
+              "exclusive_share": 0.6471563172887715,
+              "inclusive_s": 4.064168713986874,
+              "inclusive_share": 0.6471563172887715,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 35.93368
+            },
+            {
+              "calls": 21,
+              "exclusive_s": 0.8059091130271554,
+              "exclusive_share": 0.1283286227417671,
+              "inclusive_s": 0.8059091130271554,
+              "inclusive_share": 0.1283286227417671,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.7692705392837524,
+              "exclusive_share": 0.12249449376653716,
+              "inclusive_s": 0.7725205244496465,
+              "inclusive_share": 0.12301200388464933,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 59.536069
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.22721887659281492,
+              "exclusive_share": 0.03618110903915907,
+              "inclusive_s": 0.22721887659281492,
+              "inclusive_share": 0.03618110903915907,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.44952
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.14545656088739634,
+              "exclusive_share": 0.02316171864258916,
+              "inclusive_s": 6.280041784979403,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 95.8902
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.1385980909690261,
+              "exclusive_share": 0.022069612864762278,
+              "inclusive_s": 0.1385980909690261,
+              "inclusive_share": 0.022069612864762278,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 95.8902
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R3-occK-SADblock",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R3-occK-SADblock/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "a977c5757b470c48a355d27a6ef805acfe859d28c2c60f1fcf2cdda1edd0d608",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5343377182380227,
+        "water-ccpvdz-df": 0.6887747623211643,
+        "water8-ccpvtz-df": 8.588471472360164
+      },
+      "speedup_vs_baseline": 8.588471472360164,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R3 + ADIIS/DIIS.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374543,
+          "jk_calls": 14,
+          "jk_seconds": 0.0036066342145204544,
+          "peak_rss_mb": 79.55859375,
+          "rss_after_load_mb": 47.13671875,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.011860555037856102,
+            0.011816315352916718,
+            0.011968274600803852
+          ],
+          "solve_seconds_best": 0.011816315352916718,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.004950065165758133,
+              "exclusive_share": 0.41900296521255576,
+              "inclusive_s": 0.006315514445304871,
+              "inclusive_share": 0.5345827157449523,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611317
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0025295233353972435,
+              "exclusive_share": 0.2141139040830127,
+              "inclusive_s": 0.0025295233353972435,
+              "inclusive_share": 0.2141139040830127,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 26,
+              "exclusive_s": 0.0019505545496940613,
+              "exclusive_share": 0.16510654158337337,
+              "inclusive_s": 0.0019505545496940613,
+              "inclusive_share": 0.16510654158337337,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 10,
+              "exclusive_s": 0.0005989726632833481,
+              "exclusive_share": 0.050700609707740436,
+              "inclusive_s": 0.0006238743662834167,
+              "inclusive_share": 0.05280843799817329,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0004979260265827179,
+              "exclusive_share": 0.04214742121737529,
+              "inclusive_s": 0.0004979260265827179,
+              "inclusive_share": 0.04214742121737529,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0002579977735877037,
+              "exclusive_share": 0.021838466470961902,
+              "inclusive_s": 0.011813914403319359,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.632077
+            }
+          ],
+          "traced_peak_mb": 0.632077
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.0259362997025,
+          "jk_calls": 16,
+          "jk_seconds": 0.0007524257525801659,
+          "peak_rss_mb": 74.546875,
+          "rss_after_load_mb": 36.76953125,
+          "scf_cycles": 13,
+          "solve_seconds_all": [
+            0.007781214080750942,
+            0.007667994126677513,
+            0.007661664858460426
+          ],
+          "solve_seconds_best": 0.007661664858460426,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0032792063429951668,
+              "exclusive_share": 0.4281370580021938,
+              "inclusive_s": 0.003612704575061798,
+              "inclusive_share": 0.4716789815627359,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 0.492829
+            },
+            {
+              "calls": 3,
+              "exclusive_s": 0.0014616390690207481,
+              "exclusive_share": 0.19083332532835703,
+              "inclusive_s": 0.0014677485451102257,
+              "inclusive_share": 0.1916309857514259,
+              "kind": "candidate",
+              "name": "adiis",
+              "peak_extra_mb": 0.05456
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0005337055772542953,
+              "exclusive_share": 0.0696812313055938,
+              "inclusive_s": 0.0005337055772542953,
+              "inclusive_share": 0.0696812313055938,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 10,
+              "exclusive_s": 0.0005102967843413353,
+              "exclusive_share": 0.0666249516205578,
+              "inclusive_s": 0.0005305754020810127,
+              "inclusive_share": 0.06927255193334769,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 16,
+              "exclusive_s": 0.0004785172641277313,
+              "exclusive_share": 0.06247577988025609,
+              "inclusive_s": 0.0004785172641277313,
+              "inclusive_share": 0.06247577988025609,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.161584
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.0002538934350013733,
+              "exclusive_share": 0.033148627118192726,
+              "inclusive_s": 0.007659244351089001,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.509957
+            }
+          ],
+          "traced_peak_mb": 0.509957
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779538,
+          "jk_calls": 20,
+          "jk_seconds": 4.636055147275329,
+          "peak_rss_mb": 1907.453125,
+          "rss_after_load_mb": 1907.453125,
+          "scf_cycles": 17,
+          "solve_seconds_all": [
+            5.996051753871143,
+            6.044510513544083,
+            6.030030177906156
+          ],
+          "solve_seconds_best": 5.996051753871143,
+          "top_blocks": [
+            {
+              "calls": 20,
+              "exclusive_s": 3.8605385050177574,
+              "exclusive_share": 0.6438472320694517,
+              "inclusive_s": 3.8605385050177574,
+              "inclusive_share": 0.6438472320694517,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 35.93368
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.7661400809884071,
+              "exclusive_share": 0.12777418743025398,
+              "inclusive_s": 0.7661400809884071,
+              "inclusive_share": 0.12777418743025398,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.7647431967779994,
+              "exclusive_share": 0.12754121992294287,
+              "inclusive_s": 0.767957697622478,
+              "inclusive_share": 0.1280773232330154,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 59.536069
+            },
+            {
+              "calls": 18,
+              "exclusive_s": 0.21518612932413816,
+              "exclusive_share": 0.035887996859766624,
+              "inclusive_s": 0.21518612932413816,
+              "inclusive_share": 0.035887996859766624,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.44952
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.13757978286594152,
+              "exclusive_share": 0.022945079364399497,
+              "inclusive_s": 5.9960473738610744,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 95.908694
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.13119833543896675,
+              "exclusive_share": 0.02188080367925501,
+              "inclusive_s": 0.13119833543896675,
+              "inclusive_share": 0.02188080367925501,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 95.908694
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R4-occK-SADblock-ADIIS",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R4-occK-SADblock-ADIIS/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "11490f344ad6cd452d5b75f80c65ec87cdde82fe9b6af127e5192f9790cecbd5",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5378219109069023,
+        "water-ccpvdz-df": 0.5454662590483368,
+        "water8-ccpvtz-df": 8.99525305020239
+      },
+      "speedup_vs_baseline": 8.99525305020239,
+      "switches": {
+        "accel": "adiis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R3 without the final Fock rebuild.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374546,
+          "jk_calls": 13,
+          "jk_seconds": 0.003396095708012581,
+          "peak_rss_mb": 79.4453125,
+          "rss_after_load_mb": 47.24609375,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.01168159581720829,
+            0.011921454221010208,
+            0.011755265295505524
+          ],
+          "solve_seconds_best": 0.01168159581720829,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.005019084550440311,
+              "exclusive_share": 0.4297464861421297,
+              "inclusive_s": 0.00643538311123848,
+              "inclusive_share": 0.5510134868699363,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611272
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0023774122819304466,
+              "exclusive_share": 0.20355994484713788,
+              "inclusive_s": 0.0023774122819304466,
+              "inclusive_share": 0.20355994484713788,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 25,
+              "exclusive_s": 0.0019449461251497269,
+              "exclusive_share": 0.1665311182983599,
+              "inclusive_s": 0.0019449461251497269,
+              "inclusive_share": 0.1665311182983599,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 11,
+              "exclusive_s": 0.0005873776972293854,
+              "exclusive_share": 0.05029273742767287,
+              "inclusive_s": 0.0006119776517152786,
+              "inclusive_share": 0.05239904663472568,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005002841353416443,
+              "exclusive_share": 0.04283557032663741,
+              "inclusive_s": 0.0005002841353416443,
+              "inclusive_share": 0.04283557032663741,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.00024750642478466034,
+              "exclusive_share": 0.021192114872716772,
+              "inclusive_s": 0.00024750642478466034,
+              "inclusive_share": 0.021192114872716772,
+              "kind": "candidate",
+              "name": "_fractional_occupations",
+              "peak_extra_mb": 0.00624
+            }
+          ],
+          "traced_peak_mb": 0.632032
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970247,
+          "jk_calls": 14,
+          "jk_seconds": 0.0006359638646245003,
+          "peak_rss_mb": 74.046875,
+          "rss_after_load_mb": 36.63671875,
+          "scf_cycles": 12,
+          "solve_seconds_all": [
+            0.006092725321650505,
+            0.0061098262667655945,
+            0.006002907641232014
+          ],
+          "solve_seconds_best": 0.006002907641232014,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0032740384340286255,
+              "exclusive_share": 0.5456187805482212,
+              "inclusive_s": 0.0036083944141864777,
+              "inclusive_share": 0.6013392327782996,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 0.492829
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005533536896109581,
+              "exclusive_share": 0.09221643893956503,
+              "inclusive_s": 0.000575982965528965,
+              "inclusive_share": 0.09598760967560295,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.00048581790179014206,
+              "exclusive_share": 0.08096159421594477,
+              "inclusive_s": 0.00048581790179014206,
+              "inclusive_share": 0.08096159421594477,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.00041246693581342697,
+              "exclusive_share": 0.06873764956328421,
+              "inclusive_s": 0.00041246693581342697,
+              "inclusive_share": 0.06873764956328421,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.161584
+            },
+            {
+              "calls": 115,
+              "exclusive_s": 0.00023869704455137253,
+              "exclusive_share": 0.03977888256135408,
+              "inclusive_s": 0.00023869704455137253,
+              "inclusive_share": 0.03977888256135408,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.000215066596865654,
+              "exclusive_share": 0.03584086646597627,
+              "inclusive_s": 0.006000597029924393,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.509957
+            }
+          ],
+          "traced_peak_mb": 0.509957
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779532,
+          "jk_calls": 20,
+          "jk_seconds": 4.659473180770874,
+          "peak_rss_mb": 1907.5625,
+          "rss_after_load_mb": 1907.5625,
+          "scf_cycles": 18,
+          "solve_seconds_all": [
+            6.062812810763717,
+            6.0648198472335935,
+            6.048905362375081
+          ],
+          "solve_seconds_best": 6.048905362375081,
+          "top_blocks": [
+            {
+              "calls": 20,
+              "exclusive_s": 3.876984621398151,
+              "exclusive_share": 0.6409402989768647,
+              "inclusive_s": 3.876984621398151,
+              "inclusive_share": 0.6409402989768647,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 35.93368
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.7752089640125632,
+              "exclusive_share": 0.12815698633970207,
+              "inclusive_s": 0.7785318316891789,
+              "inclusive_share": 0.1287063204253613,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 59.536069
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.7721316954120994,
+              "exclusive_share": 0.12764825451602457,
+              "inclusive_s": 0.7721316954120994,
+              "inclusive_share": 0.12764825451602457,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728104
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.22588601242750883,
+              "exclusive_share": 0.037343312516872375,
+              "inclusive_s": 0.22588601242750883,
+              "inclusive_share": 0.037343312516872375,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.44952
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.1408908450976014,
+              "exclusive_share": 0.023291972808340437,
+              "inclusive_s": 6.048901321366429,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 92.440896
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.13159431796520948,
+              "exclusive_share": 0.021755077653586637,
+              "inclusive_s": 0.13159431796520948,
+              "inclusive_share": 0.021755077653586637,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 92.440896
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R5-occK-SADblock-noRebuild",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R5-occK-SADblock-noRebuild/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "f2afafe574a4aaa6e737f7e5168ef2a855d5262f35528d8166fee15aabe7181b",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5440244126254143,
+        "water-ccpvdz-df": 0.6961925650364987,
+        "water8-ccpvtz-df": 8.916655096584783
+      },
+      "speedup_vs_baseline": 8.916655096584783,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": false,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "fp64"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R3 + mixed float32/float64 SCF.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374543,
+          "jk_calls": 14,
+          "jk_seconds": 0.0036149239167571068,
+          "peak_rss_mb": 79.31640625,
+          "rss_after_load_mb": 47.31640625,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.011986583471298218,
+            0.011955383233726025,
+            0.011871283873915672
+          ],
+          "solve_seconds_best": 0.011871283873915672,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.004980637691915035,
+              "exclusive_share": 0.4196361131691308,
+              "inclusive_s": 0.006408212706446648,
+              "inclusive_share": 0.5399142918705964,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611317
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0025211405009031296,
+              "exclusive_share": 0.21241488861348654,
+              "inclusive_s": 0.0025211405009031296,
+              "inclusive_share": 0.21241488861348654,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 26,
+              "exclusive_s": 0.002038111910223961,
+              "exclusive_share": 0.17171804357470727,
+              "inclusive_s": 0.002038111910223961,
+              "inclusive_share": 0.17171804357470727,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 11,
+              "exclusive_s": 0.0005821883678436279,
+              "exclusive_share": 0.04905140243602924,
+              "inclusive_s": 0.0006063170731067657,
+              "inclusive_share": 0.051084330088820136,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005025751888751984,
+              "exclusive_share": 0.042343714174828954,
+              "inclusive_s": 0.0005025751888751984,
+              "inclusive_share": 0.042343714174828954,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.00023887399584054947,
+              "exclusive_share": 0.02012596806919424,
+              "inclusive_s": 0.00023887399584054947,
+              "inclusive_share": 0.02012596806919424,
+              "kind": "candidate",
+              "name": "_fractional_occupations",
+              "peak_extra_mb": 0.00624
+            }
+          ],
+          "traced_peak_mb": 0.632077
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970248,
+          "jk_calls": 15,
+          "jk_seconds": 0.0006854282692074776,
+          "peak_rss_mb": 74.265625,
+          "rss_after_load_mb": 36.5078125,
+          "scf_cycles": 12,
+          "solve_seconds_all": [
+            0.00619063526391983,
+            0.006126245483756065,
+            0.0060307858511805534
+          ],
+          "solve_seconds_best": 0.0060307858511805534,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0032586967572569847,
+              "exclusive_share": 0.5405524945523756,
+              "inclusive_s": 0.003583913668990135,
+              "inclusive_share": 0.5944994635412765,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 0.492829
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005502123385667801,
+              "exclusive_share": 0.09126920186219538,
+              "inclusive_s": 0.0005733491852879524,
+              "inclusive_share": 0.09510714111915564,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0004868609830737114,
+              "exclusive_share": 0.08076048141473705,
+              "inclusive_s": 0.0004868609830737114,
+              "inclusive_share": 0.08076048141473705,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 15,
+              "exclusive_s": 0.0004450427368283272,
+              "exclusive_share": 0.07382367231293657,
+              "inclusive_s": 0.0004450427368283272,
+              "inclusive_share": 0.07382367231293657,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.161584
+            },
+            {
+              "calls": 117,
+              "exclusive_s": 0.00023869425058364868,
+              "exclusive_share": 0.03959459323760757,
+              "inclusive_s": 0.00023869425058364868,
+              "inclusive_share": 0.03959459323760757,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.00021927990019321442,
+              "exclusive_share": 0.036374141530865496,
+              "inclusive_s": 0.0060284556820988655,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 0.509957
+            }
+          ],
+          "traced_peak_mb": 0.509957
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.443107377954,
+          "jk_calls": 21,
+          "jk_seconds": 3.949595995247364,
+          "peak_rss_mb": 1907.60546875,
+          "rss_after_load_mb": 1907.60546875,
+          "scf_cycles": 18,
+          "solve_seconds_all": [
+            5.389085663482547,
+            5.333763203583658,
+            5.4148094691336155
+          ],
+          "solve_seconds_best": 5.333763203583658,
+          "top_blocks": [
+            {
+              "calls": 21,
+              "exclusive_s": 3.2287449203431606,
+              "exclusive_share": 0.6053413617628214,
+              "inclusive_s": 3.2287449203431606,
+              "inclusive_share": 0.6053413617628214,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 30.232016
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.7616227669641376,
+              "exclusive_share": 0.14279287285867046,
+              "inclusive_s": 0.7648080503568053,
+              "inclusive_share": 0.14339006583429673,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 59.536069
+            },
+            {
+              "calls": 21,
+              "exclusive_s": 0.6674293018877506,
+              "exclusive_share": 0.12513300754715534,
+              "inclusive_s": 0.6674293018877506,
+              "inclusive_share": 0.12513300754715534,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728072
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.22852286137640476,
+              "exclusive_share": 0.04284461718481828,
+              "inclusive_s": 0.22852286137640476,
+              "inclusive_share": 0.04284461718481828,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.449488
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.14225612953305244,
+              "exclusive_share": 0.026670895749018746,
+              "inclusive_s": 5.333758973516524,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 558.316152
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.13698038272559643,
+              "exclusive_share": 0.025681772162135377,
+              "inclusive_s": 0.13698038272559643,
+              "inclusive_share": 0.025681772162135377,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 558.316152
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R6-occK-SADblock-mixed",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R6-occK-SADblock-mixed/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "a2469439c698c8499d099e14c61810f80eab3e3415e01dc81b403e61126729c0",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5353315926466894,
+        "water-ccpvdz-df": 0.6929743107373677,
+        "water8-ccpvtz-df": 10.112185481339363
+      },
+      "speedup_vs_baseline": 10.112185481339363,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": true,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "mixed"
+      }
+    },
+    {
+      "accuracy_status": "accepted",
+      "algorithm": "R3 without the final rebuild + mixed float32/float64 SCF.",
+      "benchmarks": {
+        "n2-ccpvdz-exact": {
+          "energy": -108.95412801374546,
+          "jk_calls": 13,
+          "jk_seconds": 0.003403034992516041,
+          "peak_rss_mb": 79.50390625,
+          "rss_after_load_mb": 47.34375,
+          "scf_cycles": 11,
+          "solve_seconds_all": [
+            0.011750105768442154,
+            0.011506805196404457,
+            0.011638786643743515
+          ],
+          "solve_seconds_best": 0.011506805196404457,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.004943630658090115,
+              "exclusive_share": 0.42971625052629925,
+              "inclusive_s": 0.0062717534601688385,
+              "inclusive_share": 0.5451609490119741,
+              "kind": "candidate",
+              "name": "sad_guess",
+              "peak_extra_mb": 0.611317
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.002381701022386551,
+              "exclusive_share": 0.20702510037632876,
+              "inclusive_s": 0.002381701022386551,
+              "inclusive_share": 0.20702510037632876,
+              "kind": "candidate",
+              "name": "exchange_density",
+              "peak_extra_mb": 0.139499
+            },
+            {
+              "calls": 25,
+              "exclusive_s": 0.0018692193552851677,
+              "exclusive_share": 0.16247854832153746,
+              "inclusive_s": 0.0018692193552851677,
+              "inclusive_share": 0.16247854832153746,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 0.008781
+            },
+            {
+              "calls": 11,
+              "exclusive_s": 0.0005945265293121338,
+              "exclusive_share": 0.05167815491967263,
+              "inclusive_s": 0.0006191357970237732,
+              "inclusive_share": 0.053817271488168276,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.072784
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0004935571923851967,
+              "exclusive_share": 0.04290157594701687,
+              "inclusive_s": 0.0004935571923851967,
+              "inclusive_share": 0.04290157594701687,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.013808
+            },
+            {
+              "calls": 24,
+              "exclusive_s": 0.00023787841200828552,
+              "exclusive_share": 0.02067715538620793,
+              "inclusive_s": 0.00023787841200828552,
+              "inclusive_share": 0.02067715538620793,
+              "kind": "candidate",
+              "name": "_fractional_occupations",
+              "peak_extra_mb": 0.00624
+            }
+          ],
+          "traced_peak_mb": 0.632077
+        },
+        "water-ccpvdz-df": {
+          "energy": -76.02593629970247,
+          "jk_calls": 14,
+          "jk_seconds": 0.0006400663405656815,
+          "peak_rss_mb": 74.33203125,
+          "rss_after_load_mb": 36.76171875,
+          "scf_cycles": 12,
+          "solve_seconds_all": [
+            0.0061628557741642,
+            0.0061987945809960365,
+            0.005979927256703377
+          ],
+          "solve_seconds_best": 0.005979927256703377,
+          "top_blocks": [
+            {
+              "calls": 1,
+              "exclusive_s": 0.0032505635172128677,
+              "exclusive_share": 0.5437973575955456,
+              "inclusive_s": 0.0035891737788915634,
+              "inclusive_share": 0.6004445710957741,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 0.492829
+            },
+            {
+              "calls": 12,
+              "exclusive_s": 0.0005450425669550896,
+              "exclusive_share": 0.09118194618187529,
+              "inclusive_s": 0.0005684206262230873,
+              "inclusive_share": 0.09509293785711248,
+              "kind": "candidate",
+              "name": "pulay",
+              "peak_extra_mb": 0.054512
+            },
+            {
+              "calls": 13,
+              "exclusive_s": 0.0004761163145303726,
+              "exclusive_share": 0.07965104892697016,
+              "inclusive_s": 0.0004761163145303726,
+              "inclusive_share": 0.07965104892697016,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 0.01048
+            },
+            {
+              "calls": 14,
+              "exclusive_s": 0.0004155496135354042,
+              "exclusive_share": 0.06951864825707534,
+              "inclusive_s": 0.0004155496135354042,
+              "inclusive_share": 0.06951864825707534,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 0.161584
+            },
+            {
+              "calls": 115,
+              "exclusive_s": 0.00023840833455324173,
+              "exclusive_share": 0.03988410676250066,
+              "inclusive_s": 0.00023840833455324173,
+              "inclusive_share": 0.03988410676250066,
+              "kind": "candidate",
+              "name": "_sym",
+              "peak_extra_mb": 0.010704
+            },
+            {
+              "calls": 36,
+              "exclusive_s": 0.0002204403281211853,
+              "exclusive_share": 0.036878180446256896,
+              "inclusive_s": 0.0002204403281211853,
+              "inclusive_share": 0.036878180446256896,
+              "kind": "candidate",
+              "name": "_fractional_occupations",
+              "peak_extra_mb": 0.006272
+            }
+          ],
+          "traced_peak_mb": 0.509957
+        },
+        "water8-ccpvtz-df": {
+          "energy": -608.4431073779541,
+          "jk_calls": 20,
+          "jk_seconds": 3.702213505282998,
+          "peak_rss_mb": 1907.33984375,
+          "rss_after_load_mb": 1907.33984375,
+          "scf_cycles": 18,
+          "solve_seconds_all": [
+            5.0922400169074535,
+            5.138222555629909,
+            5.077855531126261
+          ],
+          "solve_seconds_best": 5.077855531126261,
+          "top_blocks": [
+            {
+              "calls": 20,
+              "exclusive_s": 3.0313059045001864,
+              "exclusive_share": 0.5969661574134926,
+              "inclusive_s": 3.0313059045001864,
+              "inclusive_share": 0.5969661574134926,
+              "kind": "candidate",
+              "name": "exchange_occupied",
+              "peak_extra_mb": 30.231984
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.76394631434232,
+              "exclusive_share": 0.15044674147406123,
+              "inclusive_s": 0.7672262126579881,
+              "inclusive_share": 0.15109266384412115,
+              "kind": "candidate",
+              "name": "_sad_atomic_blocks",
+              "peak_extra_mb": 59.536069
+            },
+            {
+              "calls": 20,
+              "exclusive_s": 0.6182775292545557,
+              "exclusive_share": 0.12175965490855253,
+              "inclusive_s": 0.6182775292545557,
+              "inclusive_share": 0.12175965490855253,
+              "kind": "candidate",
+              "name": "coulomb",
+              "peak_extra_mb": 1.728072
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.22904480434954166,
+              "exclusive_share": 0.04510663094908464,
+              "inclusive_s": 0.22904480434954166,
+              "inclusive_share": 0.04510663094908464,
+              "kind": "candidate",
+              "name": "diagonalize",
+              "peak_extra_mb": 3.449488
+            },
+            {
+              "calls": 1,
+              "exclusive_s": 0.13818006590008736,
+              "exclusive_share": 0.027212305709251542,
+              "inclusive_s": 5.07785218115896,
+              "inclusive_share": 1.0,
+              "kind": "candidate",
+              "name": "solve",
+              "peak_extra_mb": 558.316152
+            },
+            {
+              "calls": 19,
+              "exclusive_s": 0.13014934491366148,
+              "exclusive_share": 0.025630786456638528,
+              "inclusive_s": 0.13014934491366148,
+              "inclusive_share": 0.025630786456638528,
+              "kind": "candidate",
+              "name": "commutator",
+              "peak_extra_mb": 5.168088
+            }
+          ],
+          "traced_peak_mb": 558.316152
+        }
+      },
+      "max_energy_error": 1.5347723092418164e-12,
+      "name": "R7-occK-SADblock-noRebuild-mixed",
+      "passed": "31/31",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R7-occK-SADblock-noRebuild-mixed/solution.py",
+      "provenance": "Claude (claude-opus-5-5) in-session generator; no model API key available",
+      "role": "algorithm",
+      "sha256": "d1052edfe01cf88508e9c628d9c718521b0b9fcb2d713269080342379f28759e",
+      "speedup_by_case": {
+        "n2-ccpvdz-exact": 0.5522882498236794,
+        "water-ccpvdz-df": 0.6988679776567078,
+        "water8-ccpvtz-df": 10.621807276233765
+      },
+      "speedup_vs_baseline": 10.621807276233765,
+      "switches": {
+        "accel": "diis",
+        "final_rebuild": false,
+        "guess": "sad_block",
+        "k_algo": "occupied",
+        "precision": "mixed"
+      }
+    }
+  ],
+  "winner": {
+    "name": "R7-occK-SADblock-noRebuild-mixed",
+    "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/R7-occK-SADblock-noRebuild-mixed/solution.py",
+    "sha256": "d1052edfe01cf88508e9c628d9c718521b0b9fcb2d713269080342379f28759e"
+  }
+}

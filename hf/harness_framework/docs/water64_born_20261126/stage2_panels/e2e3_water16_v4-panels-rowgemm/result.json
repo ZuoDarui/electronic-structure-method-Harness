@@ -1,0 +1,219 @@
+{
+ "case_id": "water16-ccpvtz-df",
+ "status": "passed",
+ "metrics": {
+  "energy_max_abs": 0.0,
+  "jk_max_abs": 8.401774779076743e-12,
+  "jk_symmetry_max_abs": 0.0,
+  "jk_linearity_max_abs": 7.993605777301127e-14,
+  "density_max_abs": 9.302293167527675e-10,
+  "density_symmetry_max_abs": 0.0,
+  "electron_count_abs": 0.0,
+  "idempotency_max_abs": 5.773159728050814e-15,
+  "residual_max_abs": 3.51979817362659e-11,
+  "orthogonality_max_abs": 4.1113813742388317e-14,
+  "orbital_equation_max_abs": 1.0637339099839327e-11,
+  "density_reconstruction_max_abs": 0.0,
+  "energy_reconstruction_abs": 2.2737367544323206e-12,
+  "occupation_max_abs": 0.0,
+  "orbital_order_error": 0.0,
+  "anchor_energy_abs": 0.0
+ },
+ "reasons": [],
+ "details": {
+  "identity": {
+   "case_id": "water16-ccpvtz-df",
+   "nao": 928,
+   "nelectron": 160,
+   "naux": 1136,
+   "scientific_input_sha256": "c7f316e4cc45fbe7a165f2827a482e67006ac395303265c2af900f175a1d8d01",
+   "panel_tau": 1e-12
+  },
+  "execution": {
+   "returncode": 0,
+   "timed_out": false,
+   "elapsed_seconds": 25.588390775956213,
+   "status": "passed",
+   "input_sha256": "2325338db77d74fc32b93295afb9e7c30d5c0d0d6eacca6b7facdec7e3ab2039",
+   "candidate_sha256": "97d30eb62583eadcb20d5076905589d256935668962f0fd3c4b241d6603106d6",
+   "threads": 48,
+   "memory_limit_mb": 262144.0,
+   "address_space_limit_bytes": 275951648768,
+   "stages": [
+    {
+     "name": "hf.jk0",
+     "elapsed_seconds": 2.7807600824162364
+    },
+    {
+     "name": "hf.jk1",
+     "elapsed_seconds": 2.6213525598868728
+    },
+    {
+     "name": "hf.jksum",
+     "elapsed_seconds": 2.599773849360645
+    },
+    {
+     "name": "hf.solve",
+     "elapsed_seconds": 12.287403082475066
+    }
+   ],
+   "stdout": "{\"status\": \"passed\", \"error\": null}\n",
+   "stderr": "",
+   "error": null,
+   "output_path": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/run/hf-large-jhx15s5l/candidate_output.npz",
+   "stage_dir": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/run/hf-large-jhx15s5l"
+  },
+  "output_path": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/run/hf-large-jhx15s5l/candidate_output.npz",
+  "candidate_energy": -1216.9072661386153,
+  "reference_energy": -1216.9072661386153,
+  "recomputed_energy": -1216.9072661386176,
+  "candidate_converged": true,
+  "reference_converged": true,
+  "output_sha256": "252eb70e00189c5eb07f260018c2cbe397d67dfbd85ca7ec7079c458cf23449e",
+  "input_sha256": "2325338db77d74fc32b93295afb9e7c30d5c0d0d6eacca6b7facdec7e3ab2039",
+  "reference_sha256": "66296602b41bfc417fea5789571e16e4b4b4ef45dd414c637df19871edb6eaf4",
+  "reference_provenance": {
+   "conv_tol": 1e-12,
+   "conv_tol_grad": 1e-09,
+   "max_cycle": 150,
+   "numpy_version": "1.26.4",
+   "pyscf_version": "2.15.1",
+   "python": "3.12.11 (main, Jun  4 2025, 08:56:18) [GCC 11.4.0]",
+   "timings": {
+    "cycles": 32,
+    "jk0_seconds": 7.325114481151104,
+    "jk1_seconds": 7.261788370087743,
+    "jksum_seconds": 7.043317968957126,
+    "scf_seconds": 178.0225516539067
+   }
+  },
+  "reference_boundary": "Independent SCF algorithm (PySCF DF-RHF on the unscreened factor); shared PySCF integrals."
+ },
+ "timing": {
+  "verifier_jk_seconds": 3.596619762480259
+ },
+ "tolerances": {
+  "energy_max_abs": 1e-08,
+  "jk_max_abs": 1e-09,
+  "jk_symmetry_max_abs": 1e-11,
+  "jk_linearity_max_abs": 1e-09,
+  "density_max_abs": 1e-08,
+  "density_symmetry_max_abs": 1e-11,
+  "electron_count_abs": 1e-09,
+  "idempotency_max_abs": 1e-08,
+  "residual_max_abs": 1e-07,
+  "orthogonality_max_abs": 1e-10,
+  "orbital_equation_max_abs": 1e-07,
+  "density_reconstruction_max_abs": 1e-10,
+  "energy_reconstruction_abs": 1e-09,
+  "occupation_max_abs": 1e-12,
+  "orbital_order_error": 1e-12,
+  "anchor_energy_abs": 1e-09
+ },
+ "verify_seconds": 4.151358159258962,
+ "execution": {
+  "returncode": 0,
+  "timed_out": false,
+  "elapsed_seconds": 25.588390775956213,
+  "status": "passed",
+  "input_sha256": "2325338db77d74fc32b93295afb9e7c30d5c0d0d6eacca6b7facdec7e3ab2039",
+  "candidate_sha256": "97d30eb62583eadcb20d5076905589d256935668962f0fd3c4b241d6603106d6",
+  "threads": 48,
+  "memory_limit_mb": 262144.0,
+  "address_space_limit_bytes": 275951648768,
+  "stages": [
+   {
+    "name": "hf.jk0",
+    "elapsed_seconds": 2.7807600824162364
+   },
+   {
+    "name": "hf.jk1",
+    "elapsed_seconds": 2.6213525598868728
+   },
+   {
+    "name": "hf.jksum",
+    "elapsed_seconds": 2.599773849360645
+   },
+   {
+    "name": "hf.solve",
+    "elapsed_seconds": 12.287403082475066
+   }
+  ],
+  "error": null,
+  "output_path": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/run/hf-large-jhx15s5l/candidate_output.npz",
+  "stage_dir": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/run/hf-large-jhx15s5l"
+ },
+ "candidate": "harness/optimize/large/v4-panels-rowgemm/solution.py",
+ "prepared": {
+  "id": "water16-ccpvtz-df",
+  "problem_path": "/dev/shm/zdr-esm-w64/water16/header.npz",
+  "input_sha256": "2325338db77d74fc32b93295afb9e7c30d5c0d0d6eacca6b7facdec7e3ab2039",
+  "panels": "/dev/shm/zdr-esm-w64/water16/panels",
+  "identity": {
+   "case_id": "water16-ccpvtz-df",
+   "nao": 928,
+   "nelectron": 160,
+   "naux": 1136,
+   "scientific_input_sha256": "c7f316e4cc45fbe7a165f2827a482e67006ac395303265c2af900f175a1d8d01",
+   "panel_tau": 1e-12
+  },
+  "panel_index": {
+   "stored_bytes": 5224327680,
+   "stored_fraction": 0.6675228522592153,
+   "build_seconds": 10.051993642002344,
+   "widths": [
+    434,
+    593,
+    630,
+    639,
+    825,
+    862,
+    648,
+    776,
+    799,
+    457,
+    544,
+    567,
+    434,
+    630,
+    593,
+    639,
+    862,
+    825,
+    648,
+    799,
+    775,
+    457,
+    567,
+    543,
+    435,
+    593,
+    630,
+    640,
+    825,
+    862,
+    649,
+    776,
+    799,
+    457,
+    544,
+    567,
+    435,
+    630,
+    593,
+    640,
+    862,
+    825,
+    649,
+    799,
+    775,
+    457,
+    567,
+    543
+   ]
+  },
+  "hash_seconds": 3.0771967377513647,
+  "reference_path": "/dev/shm/zdr-esm-w64/work/stage2/e2e3_water16_v4-panels-rowgemm/water16-ccpvtz-df.reference.npz",
+  "reference_sha256": "66296602b41bfc417fea5789571e16e4b4b4ef45dd414c637df19871edb6eaf4"
+ }
+}

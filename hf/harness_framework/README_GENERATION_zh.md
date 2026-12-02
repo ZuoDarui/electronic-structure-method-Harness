@@ -47,7 +47,7 @@ CPU 也支持显式选择非特权 Linux 命名空间容器：执行配置设置
 
 流程：冻结任务 → 可信进程用 PySCF 为每个小分子准备积分和参考解（exact 与 DF）→ 模型请求 **一次**，得到一个 `solution.py`（同一请求的网络重试不算新程序）→ 逐个用例在 CPU/NumPy 上运行 → 可信验证器重新计算全部误差 → 给出 `accepted`、`rejected`、`generation_failed`、`invalid_task` 或 `environment_unavailable` 之一。没有自动修复轮次。想再试一次时，新开一个输出目录，并用 `--previous-run` 把上一次的公开诊断（指标与原因，不含参考值）和源码交给模型。
 
-测试集在 `harness/generation/rhf_small_accuracy.json`：15 个闭壳层小分子（H2、拉伸 H2、HeH+、He、Be、LiH、HF、H2O（6-31G* 和 cc-pVDZ）、NH3、CH4、N2、CO、C2H4、H2CO），每个分子跑 exact 和 DF 两种模式，共 30 个用例，nao 不超过 28。任务里的 `accuracy_only.max_atoms`（默认 8）和 `max_nao`（默认 40）是硬上限，超出的任务直接判为 `invalid_task`。验收门槛沿用完整的 RHF 指标协议：能量 1e-8 Eh、试探 J/K 1e-9、密度 1e-6、FDS-SDF 1e-7、正交性 1e-10 等。
+测试集在 `harness/generation/rhf_small_accuracy.json`：15 个闭壳层小分子（H2、拉伸 H2、HeH+、He、Be、LiH、HF、H2O（6-31G* 和 cc-pVDZ）、NH3、CH4、N2、CO、C2H4、H2CO），每个分子跑 exact 和 DF 两种模式，共 30 个用例，nao 不超过 28。任务里的 `accuracy_only.max_atoms`（默认 8）和 `max_nao`（默认 40）是硬上限，超出的任务直接判为 `invalid_task`。验收门槛沿用完整的 RHF 指标协议：能量 1e-8 Eh、试探 J/K 1e-9、密度 1e-8（2026-11-25 由 1e-6 收紧）、FDS-SDF 1e-7、正交性 1e-10 等。
 
 ```bash
 cd hf/harness_framework
@@ -65,6 +65,33 @@ PYTHON=/Users/darui/workspace/fieldquantum/.pyscf-env/bin/python   # 集群上�
 # 不调用模型，只验收已有的 solution.py
 "$PYTHON" run.py generate single --output outputs/check_ref \
   --candidate tests/fixtures/rhf_numpy_solution.py --local-subprocess --python "$PYTHON"
+```
+
+### 可选大体系（默认不跑，由操作者指定）
+
+大体系目录在 `harness/generation/rhf_large_systems.json`：水团簇 (H2O)8/16/32/64/128 和直链烷烃 C21H44、C43H88、C86H174、C172H346，基组 cc-pVTZ，辅助基 `weigend`。几何直接读取 `hf/*.xyz`，并用 sha256 固定。**默认运行不包含任何大体系**，验收时算哪些、算多大，用 `--large-systems` 显式指定（可写 `water8` 或 `water8-ccpvtz`）。小分子 30 个用例照常全部运行。
+
+大体系只跑 DF：仅 water8/cc-pVTZ 的稠密四指标 ERI 就有 0.37 TB。现有候选接口会把稠密的 `df_factors[P,n,n]` 交给候选，所以内存需求随体系增长很快。用 `--list-large-systems` 可以查看：
+
+| 体系 | 原子 | nao | naux | 稠密 df_factors | 可信参考所需内存 |
+|---|---:|---:|---:|---:|---:|
+| water8 | 24 | 464 | 568 | 1.0 GB | 4.0 GB |
+| water16 | 48 | 928 | 1136 | 7.8 GB | 31.8 GB |
+| water32 | 96 | 1856 | 2272 | 62.6 GB | 252 GB |
+| water64 | 192 | 3712 | 4544 | 501 GB | 2.0 TB |
+| water128 | 384 | 7424 | 9088 | 4.0 TB | 16 TB |
+| C21H44 | 65 | 1246 | 1513 | 18.8 GB | 76 GB |
+| C43H88 | 131 | 2522 | 3075 | 156 GB | 629 GB |
+| C86H174 | 260 | 5016 | 6128 | 1.2 TB | 4.9 TB |
+| C172H346 | 518 | 10004 | 12234 | 9.8 TB | 39 TB |
+
+控制器会在准备参考和请求模型之前先核对内存；超出 `--memory-limit-mb` 时直接判为 `invalid_task`，并在原因中列出需要多少内存。每个用例的候选时限用 `--timeout-s` 设置；大体系 PySCF 参考的时限和线程数分别用 `--reference-timeout-s` 和 `--reference-threads` 设置（默认 300 秒、1 线程）。选中大体系时，交给模型的公开任务只包含体系规模（nao/naux/原子数），不含坐标，契约也会写明本次的规模、时限和内存要求。
+
+```bash
+"$PYTHON" run.py generate single --list-large-systems
+"$PYTHON" run.py generate single --output outputs/single_large_01 \
+  --large-systems water8,water16 --memory-limit-mb 64000 --timeout-s 3600 \
+  --reference-timeout-s 7200 --reference-threads 16 --executor-config /absolute/path/executor.json
 ```
 
 执行器：`--executor-config` 可以沿用原来的 docker 或 namespace 配置（只用 CPU 部分，GPU 预检被强制关闭）。`--local-subprocess` 会在宿主机上用独立的 Python 子进程运行候选，**不是安全沙箱**：候选以当前用户身份运行，防护只有 AST 导入守卫、清空的环境变量、私有工作目录、超时，以及 CPU 时间、文件大小和地址空间（Linux）限制。它需要显式开启，适合在没有 Docker 或 namespace 运行时的机器上做开发验收。

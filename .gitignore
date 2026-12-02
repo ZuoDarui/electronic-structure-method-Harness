@@ -18,3 +18,5 @@ hf/harness_framework/outputs/single_*/*
 !hf/harness_framework/outputs/single_*/accepted/
 !hf/harness_framework/outputs/single_*/generation/
 hf/harness_framework/outputs/single_*/generation/attempt-*/request.json
+# Pipeline run directories (large npz problems/snapshots); summaries live in hf/harness_framework/docs/optimize_results_*/
+hf/harness_framework/runs/

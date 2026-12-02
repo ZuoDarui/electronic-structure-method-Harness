@@ -1,0 +1,33 @@
+{
+  "M1": {
+    "definition": "A harness-generated program (mode=generated) is accepted on all 30 small-molecule cases (15 molecules x exact/DF) of rhf-small-accuracy-v1.",
+    "evidence": [
+      "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/outputs/single_gpt6astra_20261123_02"
+    ],
+    "met": true
+  },
+  "M2": {
+    "definition": "The same M1 program passes the medium system water8/cc-pVTZ (DF) against PySCF DF-RHF with the unchanged tolerances.",
+    "evidence": [
+      "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/outputs/single_gpt6astra_20261123_02"
+    ],
+    "met": true
+  },
+  "S1": {
+    "definition": "Stage 1: pure-algorithm variants (single thread, NumPy/SciPy only, no GPU, no threads/processes) all pass the M1+M2 gate; single-thread solve time, SCF cycles, J/K builds and memory are compared; the fastest accepted variant is the winner.",
+    "evidence": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/optimize/stage1/result.json",
+    "met": true,
+    "winner": {
+      "name": "A4-occK-blockSAD",
+      "path": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/harness/optimize/variants/A4-occK-blockSAD/solution.py",
+      "sha256": "e9c24df0becfb6dcd5ae1baa542b2b7eeefce95e70657c3b12aa271d94445bb6"
+    }
+  },
+  "S2": {
+    "accepted_iterations": 4,
+    "definition": "Stage 2: starting from the S1 winner, iterate end-to-end profile -> snapshot dominant sub-blocks -> replay-bench replacements on many snapshots -> integrate -> end-to-end again; every iteration passes the M1+M2 gate.",
+    "evidence": "/home/tione/notebook/home/zuodarui/fieldquantum/esm-opt-20261124/hf/harness_framework/runs/optimize/stage2/ledger.json",
+    "met": true
+  },
+  "checked_at": "2026-11-24T09:48:27.735716+00:00"
+}
