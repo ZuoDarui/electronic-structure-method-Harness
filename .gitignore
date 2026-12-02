@@ -1,11 +1,17 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .DS_Store
+.pytest_cache/
+*.egg-info/
+.venv/
 .pyscf-env/
 .conda-env/
 .miniforge3/
 secrets/
 *.npz
+# esm_harness run directories and cluster job folders
+/runs/
+trajectories/**/jobs/
 hf/outputs/
 # Keep only the human-readable evidence of single-shot runs.
 hf/harness_framework/outputs/*
