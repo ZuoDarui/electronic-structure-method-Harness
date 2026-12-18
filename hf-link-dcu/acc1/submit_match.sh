@@ -1,0 +1,2 @@
+/tmp/zdr_link/submit_cpu.sh link-matchA 48 256 bash /home/tione/notebook/home/zuodarui/fieldquantum/hf-link-torch-20261126/acc1/run_link_job.sh matchA acc_seq.sh 43 1e-12 0.2 129 1e-12 0.2 258 1e-12 0.2 344 1e-12 0.2
+/tmp/zdr_link/submit_cpu.sh link-matchB 48 256 bash /home/tione/notebook/home/zuodarui/fieldquantum/hf-link-torch-20261126/acc1/run_link_job.sh matchB acc_seq.sh 431 1e-12 0.2 516 1e-12 0.2

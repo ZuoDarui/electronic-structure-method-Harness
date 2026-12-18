@@ -1,0 +1,1 @@
+/tmp/zdr_link/submit_cpu.sh link-acc1b 48 256 bash /home/tione/notebook/home/zuodarui/fieldquantum/hf-link-torch-20261126/acc1/run_link_job.sh accA acc_seq.sh 86 1e-12 0.3 86 1e-10 0.2 86 1e-12 0.2 172 1e-12 0.3 172 1e-12 0.2

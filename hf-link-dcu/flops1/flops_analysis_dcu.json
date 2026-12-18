@@ -1,0 +1,1003 @@
+{
+  "peaks": {
+    "dcu_name": "BW1000_H (gfx936)",
+    "dcu_cus": 80,
+    "dcu_sclk_ghz": 1.6,
+    "dcu_fp64_vec_peak_tflops": 16.384,
+    "dcu_fp64_mfma_peak_tflops": 32.768,
+    "dcu_dgemm_8192_tflops": 24.927,
+    "dcu_dgemm_4096_tflops": 26.22,
+    "dcu_sgemm_8192_tflops": 58.669,
+    "dcu_hgemm_16384_tflops": 273.966,
+    "cpu_name": "AMD EPYC 9K84 (Zen 4, 48-core quota)",
+    "cpu_fp64_peak_tflops": 2.845,
+    "cpu_dgemm_48t_tflops": 1.709,
+    "gpu_eigh_limit": 5120
+  },
+  "rows": [
+    {
+      "nc": 43,
+      "nao": 2522,
+      "iters": 10,
+      "builds": 11,
+      "builds_matched": 11,
+      "gpu_dense": true,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 5.916,
+          "flops": 1423425951354.0,
+          "tflops": 0.2406061445831643,
+          "mfu_vec": 0.014685433629343523,
+          "mfu_mfma": 0.0073427168146717615,
+          "util_vs_dgemm": 0.009652430881500553
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 174.135,
+          "flops": 43779932598269.0,
+          "tflops": 0.2514137456471645,
+          "mfu_vec": 0.015345077248972444,
+          "mfu_mfma": 0.007672538624486222,
+          "util_vs_dgemm": 0.010086000948656658
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 0.264,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "dcu",
+          "time_s": 0.332,
+          "flops": 118298641916.0,
+          "tflops": 0.3563212105903614,
+          "mfu_vec": 0.021748120763571865,
+          "mfu_mfma": 0.010874060381785932,
+          "util_vs_dgemm": 0.014294588622391842
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 8.814,
+          "flops": 2475262901142.0,
+          "tflops": 0.2808330952055821,
+          "mfu_vec": 0.09872248723423371,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.164325977299931
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 6.497,
+          "flops": 2446509286728.0,
+          "tflops": 0.3765598409616746,
+          "mfu_vec": 0.13237372918975354,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.22033928669495298
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 0.203,
+          "flops": 74542880100.0,
+          "tflops": 0.36720630591133013,
+          "mfu_vec": 0.12908564007074635,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.21486618251101822
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 3.137,
+          "flops": 25361595168.0,
+          "tflops": 0.008084665338858784,
+          "mfu_vec": 0.002842037795168928,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.004730640923849494
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 1.081,
+          "flops": 629687916.0,
+          "tflops": 0.0005825050101757632,
+          "mfu_vec": 0.00020477053599703702,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0003408455296522898
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 0.937,
+          "flops": 22261694000.0,
+          "tflops": 0.02375847812166489,
+          "mfu_vec": 0.00835192181090294,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.013901976665690399
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 194.819,
+        "T_A_parts_s": 432.79400000000004,
+        "dcu_s": 180.38299999999998,
+        "cpu_s": 14.172,
+        "xfer_s": 0.264,
+        "dcu_flops": 45321657191539.0,
+        "cpu_flops": 2598058758326.0,
+        "dcu_tflops": 0.25125237517692356,
+        "cpu_tflops": 0.18332336708481511,
+        "dcu_mfu_vec": 0.015335227977107152,
+        "dcu_mfu_mfma": 0.007667613988553576,
+        "dcu_util_vs_dgemm": 0.010079527226578552,
+        "cpu_mfu": 0.06444446568350064,
+        "cpu_util_vs_dgemm": 0.10726937804845824,
+        "S_B_dcu_at_vec_peak": 11.325227970690252,
+        "S_B_dcu_at_mfma_peak": 12.315423200772434,
+        "S_B_dcu_at_dgemm": 11.985781849190833,
+        "S_B_dcu_free": 13.495358825159324,
+        "S_vs_A_measured": 2.221518435060236,
+        "S_vs_A_dcu_free": 29.980188417844282
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 86,
+      "nao": 5016,
+      "iters": 10,
+      "builds": 11,
+      "builds_matched": 11,
+      "gpu_dense": true,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 21.986,
+          "flops": 5803378908052.0,
+          "tflops": 0.2639579235901028,
+          "mfu_vec": 0.016110713109747484,
+          "mfu_mfma": 0.008055356554873742,
+          "util_vs_dgemm": 0.010589237517154201
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 469.638,
+          "flops": 118345713222547.0,
+          "tflops": 0.2519934784292306,
+          "mfu_vec": 0.015380461329909093,
+          "mfu_mfma": 0.0076902306649545464,
+          "util_vs_dgemm": 0.010109258171028626
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 0.874,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "dcu",
+          "time_s": 1.173,
+          "flops": 901693254528.0,
+          "tflops": 0.7687069518567775,
+          "mfu_vec": 0.04691814891703964,
+          "mfu_mfma": 0.02345907445851982,
+          "util_vs_dgemm": 0.030838325986150657
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 35.036,
+          "flops": 10864090918414.799,
+          "tflops": 0.3100836544815275,
+          "mfu_vec": 0.10900506437351214,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.18144157664220453
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 26.267,
+          "flops": 10656193672396.799,
+          "tflops": 0.4056875041838352,
+          "mfu_vec": 0.14261310414129827,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.23738297494665606
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 1.084,
+          "flops": 353732132160.0,
+          "tflops": 0.32632115512915133,
+          "mfu_vec": 0.11471310405176811,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.1909427472961681
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 12.335,
+          "flops": 200601878400.0,
+          "tflops": 0.0162628194892582,
+          "mfu_vec": 0.005716940121482618,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.009515985657845642
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 2.245,
+          "flops": 2490865344.0,
+          "tflops": 0.0011095168570155898,
+          "mfu_vec": 0.000390033317379153,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0006492199280372089
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 1.942,
+          "flops": 174612176640.0,
+          "tflops": 0.08991358220391349,
+          "mfu_vec": 0.03160771512635323,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.052611809364490045
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 546.313,
+        "T_A_parts_s": 932.226,
+        "dcu_s": 492.79699999999997,
+        "cpu_s": 52.642,
+        "xfer_s": 0.874,
+        "dcu_flops": 125050785385127.0,
+        "cpu_flops": 11595527970958.799,
+        "dcu_tflops": 0.25375719694950866,
+        "cpu_tflops": 0.22027141770751107,
+        "dcu_mfu_vec": 0.015488110165375282,
+        "dcu_mfu_mfma": 0.007744055082687641,
+        "dcu_util_vs_dgemm": 0.010180013517451304,
+        "cpu_mfu": 0.07743297564974488,
+        "cpu_util_vs_dgemm": 0.12888906828994212,
+        "S_B_dcu_at_vec_peak": 8.934202009755424,
+        "S_B_dcu_at_mfma_peak": 9.528895647979857,
+        "S_B_dcu_at_dgemm": 9.333469761973912,
+        "S_B_dcu_free": 10.208404963001717,
+        "S_vs_A_measured": 1.7063954180112866,
+        "S_vs_A_dcu_free": 17.419575454069808
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 129,
+      "nao": 7510,
+      "iters": 9,
+      "builds": 10,
+      "builds_matched": 10,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 44.598,
+          "flops": 11944878332180.0,
+          "tflops": 0.26783439464056685,
+          "mfu_vec": 0.016347314126011158,
+          "mfu_mfma": 0.008173657063005579,
+          "util_vs_dgemm": 0.010744750456956987
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 672.097,
+          "flops": 163599991951208.0,
+          "tflops": 0.24341723285657874,
+          "mfu_vec": 0.014857008841343918,
+          "mfu_mfma": 0.007428504420671959,
+          "util_vs_dgemm": 0.009765203709093702
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 2.067,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 7.245,
+          "flops": 989059010790.4761,
+          "tflops": 0.13651608154457917,
+          "mfu_vec": 0.04799009571035928,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.07988067966329969
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 71.605,
+          "flops": 27954464907780.426,
+          "tflops": 0.39039822509294636,
+          "mfu_vec": 0.13723839693748396,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.22843664429078195
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 58.826,
+          "flops": 27341608249371.426,
+          "tflops": 0.4647878191509099,
+          "mfu_vec": 0.16338889655851707,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.27196478592797535
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 3.464,
+          "flops": 934533154311.4287,
+          "tflops": 0.2697843978959089,
+          "mfu_vec": 0.094838490306056,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.15786097009707953
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 19.06,
+          "flops": 562055309200.0,
+          "tflops": 0.029488736054564535,
+          "mfu_vec": 0.010366304464825657,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.017254965508814824
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 3.286,
+          "flops": 5076009000.0,
+          "tflops": 0.0015447379793061475,
+          "mfu_vec": 0.000543028503569532,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0009038841306648025
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 3.77,
+          "flops": 526889734200.0,
+          "tflops": 0.1397585501856764,
+          "mfu_vec": 0.049129934904859465,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.08177796968149584
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 827.192,
+        "T_A_parts_s": 1559.521,
+        "dcu_s": 716.6949999999999,
+        "cpu_s": 108.43,
+        "xfer_s": 2.067,
+        "dcu_flops": 175544870283388.0,
+        "cpu_flops": 30972078125282.332,
+        "dcu_tflops": 0.24493664708612173,
+        "cpu_tflops": 0.2856412259087183,
+        "dcu_mfu_vec": 0.014949746526252547,
+        "dcu_mfu_mfma": 0.007474873263126273,
+        "dcu_util_vs_dgemm": 0.009826158265580365,
+        "cpu_mfu": 0.10041271046669645,
+        "cpu_util_vs_dgemm": 0.1671393949144051,
+        "S_B_dcu_at_vec_peak": 6.82437412158928,
+        "S_B_dcu_at_mfma_peak": 7.139939418216877,
+        "S_B_dcu_at_dgemm": 7.037574567101441,
+        "S_B_dcu_free": 7.486103695122944,
+        "S_vs_A_measured": 1.8853192487354808,
+        "S_vs_A_dcu_free": 14.113695394445095
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 172,
+      "nao": 10004,
+      "iters": 9,
+      "builds": 10,
+      "builds_matched": 10,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 78.943,
+          "flops": 21301261566720.0,
+          "tflops": 0.26983091048883373,
+          "mfu_vec": 0.01646917178276573,
+          "mfu_mfma": 0.008234585891382864,
+          "util_vs_dgemm": 0.010824844966856569
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 946.147,
+          "flops": 226118696643366.0,
+          "tflops": 0.2389889696245573,
+          "mfu_vec": 0.014586729103061358,
+          "mfu_mfma": 0.007293364551530679,
+          "util_vs_dgemm": 0.009587554443958651
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 3.645,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 25.17,
+          "flops": 2080570124625.0664,
+          "tflops": 0.0826607121424341,
+          "mfu_vec": 0.029058081966017207,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.04836788305584207
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 131.616,
+          "flops": 57047856674777.6,
+          "tflops": 0.4334416535586677,
+          "mfu_vec": 0.15236964175787848,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.25362296872947204
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 106.801,
+          "flops": 55599813176857.6,
+          "tflops": 0.5205926271931686,
+          "mfu_vec": 0.18300620500119824,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.3046182722019711
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 5.918,
+          "flops": 1970696839550.4,
+          "tflops": 0.33300047981588377,
+          "mfu_vec": 0.11706111629596797,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.1948510706939051
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 36.687,
+          "flops": 1329750487520.0,
+          "tflops": 0.03624582243083381,
+          "mfu_vec": 0.01274165261613072,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.021208790187731894
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 5.561,
+          "flops": 9007201440.0,
+          "tflops": 0.001619708944434454,
+          "mfu_vec": 0.0005693833751077291,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.000947752454320921
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 7.074,
+          "flops": 1244795239008.0,
+          "tflops": 0.17596766172010178,
+          "mfu_vec": 0.06185868237888297,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.10296527894681204
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 1240.7610000000002,
+        "T_A_parts_s": 1959.8689999999997,
+        "dcu_s": 1025.0900000000001,
+        "cpu_s": 212.026,
+        "xfer_s": 3.645,
+        "dcu_flops": 247419958210086.0,
+        "cpu_flops": 63682676566921.07,
+        "dcu_tflops": 0.24136413213482324,
+        "cpu_tflops": 0.30035314804279223,
+        "dcu_mfu_vec": 0.014731697517994583,
+        "dcu_mfu_mfma": 0.007365848758997292,
+        "dcu_util_vs_dgemm": 0.009682839175786226,
+        "cpu_mfu": 0.10558445685224596,
+        "cpu_util_vs_dgemm": 0.175747892359738,
+        "S_B_dcu_at_vec_peak": 5.37655912344539,
+        "S_B_dcu_at_mfma_peak": 5.558425699586932,
+        "S_B_dcu_at_dgemm": 5.499905588817647,
+        "S_B_dcu_free": 5.753026600701996,
+        "S_vs_A_measured": 1.5795701186610471,
+        "S_vs_A_dcu_free": 9.08730891033101
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 258,
+      "nao": 14992,
+      "iters": 9,
+      "builds": 10,
+      "builds_matched": 10,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 181.449,
+          "flops": 48075939764840.0,
+          "tflops": 0.26495566117663916,
+          "mfu_vec": 0.01617161017923823,
+          "mfu_mfma": 0.008085805089619116,
+          "util_vs_dgemm": 0.010629263897646695
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 1478.501,
+          "flops": 334539822208784.0,
+          "tflops": 0.22626959481852493,
+          "mfu_vec": 0.013810400074372859,
+          "mfu_mfma": 0.0069052000371864295,
+          "util_vs_dgemm": 0.009077289478016807
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 8.177,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 66.592,
+          "flops": 6328374329992.533,
+          "tflops": 0.09503205084683645,
+          "mfu_vec": 0.03340703281321589,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.05560681734747598
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 281.527,
+          "flops": 169215795334673.12,
+          "tflops": 0.6010641797577964,
+          "mfu_vec": 0.21129472211833084,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.3517051958793425
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 239.723,
+          "flops": 164352770031138.16,
+          "tflops": 0.685594498780418,
+          "mfu_vec": 0.24101003517467673,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.40116705604471503
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 11.893,
+          "flops": 6008865957388.801,
+          "tflops": 0.5052439214150173,
+          "mfu_vec": 0.1776106072738851,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.2956371687624443
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 62.47,
+          "flops": 4479383520640.0,
+          "tflops": 0.07170455451640788,
+          "mfu_vec": 0.025206615917901215,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.04195702429280742
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 9.814,
+          "flops": 20228405760.0,
+          "tflops": 0.002061178496026085,
+          "mfu_vec": 0.0007245750990012504,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.001206072847294374
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 13.078,
+          "flops": 4187279992320.0,
+          "tflops": 0.32017739656828265,
+          "mfu_vec": 0.1125533617120999,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.18734780372632104
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 2113.501,
+        "T_A_parts_s": 3222.621,
+        "dcu_s": 1659.95,
+        "cpu_s": 445.37399999999997,
+        "xfer_s": 8.177,
+        "dcu_flops": 382615761973624.0,
+        "cpu_flops": 190239927540774.47,
+        "dcu_tflops": 0.23049836559753245,
+        "cpu_tflops": 0.42714646014534857,
+        "dcu_mfu_vec": 0.014068503759615016,
+        "dcu_mfu_mfma": 0.007034251879807508,
+        "dcu_util_vs_dgemm": 0.009246935676075438,
+        "cpu_mfu": 0.15015666486166018,
+        "cpu_util_vs_dgemm": 0.2499394149475416,
+        "S_B_dcu_at_vec_peak": 4.431711504210893,
+        "S_B_dcu_at_mfma_peak": 4.5429407567036595,
+        "S_B_dcu_at_dgemm": 4.5073554441114405,
+        "S_B_dcu_free": 4.659897122925537,
+        "S_vs_A_measured": 1.5247785546351764,
+        "S_vs_A_dcu_free": 7.105311199843017
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 344,
+      "nao": 19980,
+      "iters": 9,
+      "builds": 10,
+      "builds_matched": 10,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 318.152,
+          "flops": 85599833601680.0,
+          "tflops": 0.26905326259674617,
+          "mfu_vec": 0.016421707922164686,
+          "mfu_mfma": 0.008210853961082343,
+          "util_vs_dgemm": 0.010793647955901079
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 2078.971,
+          "flops": 447856491513624.0,
+          "tflops": 0.21542219276441277,
+          "mfu_vec": 0.013148327195093554,
+          "mfu_mfma": 0.006574163597546777,
+          "util_vs_dgemm": 0.00864212270888646
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 13.352,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 146.782,
+          "flops": 14181993410400.0,
+          "tflops": 0.09661943160878037,
+          "mfu_vec": 0.03396505172082418,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.05653565336967839
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 451.926,
+          "flops": 361418861640240.0,
+          "tflops": 0.7997301806938303,
+          "mfu_vec": 0.28113265103809165,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.4679521244551377
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 393.499,
+          "flops": 350536913159040.0,
+          "tflops": 0.8908203404812719,
+          "mfu_vec": 0.31315397363255654,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.5212523934940151
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 18.19,
+          "flops": 13484709532260.0,
+          "tflops": 0.7413254278317757,
+          "mfu_vec": 0.26060137261229965,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.43377731295013205
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 91.602,
+          "flops": 10607704077600.0,
+          "tflops": 0.11580210123796424,
+          "mfu_vec": 0.04070841954290837,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0677601528601312
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 16.787,
+          "flops": 35928036000.0,
+          "tflops": 0.0021402297015547748,
+          "mfu_vec": 0.0007523643153076259,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0012523286726476154
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 23.193,
+          "flops": 9908952328800.0,
+          "tflops": 0.427238922467986,
+          "mfu_vec": 0.1501891685466676,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.24999351812053014
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 3158.955,
+        "T_A_parts_s": 4302.203000000001,
+        "dcu_s": 2397.123,
+        "cpu_s": 748.48,
+        "xfer_s": 13.352,
+        "dcu_flops": 533456325115304.0,
+        "cpu_flops": 409638149025300.0,
+        "dcu_tflops": 0.222540238909436,
+        "cpu_tflops": 0.5472933799504328,
+        "dcu_mfu_vec": 0.013582778253749756,
+        "dcu_mfu_mfma": 0.006791389126874878,
+        "dcu_util_vs_dgemm": 0.008927678377238978,
+        "cpu_mfu": 0.19239243749382454,
+        "cpu_util_vs_dgemm": 0.32024188411376997,
+        "S_B_dcu_at_vec_peak": 3.976571553809879,
+        "S_B_dcu_at_mfma_peak": 4.0597700998523125,
+        "S_B_dcu_at_dgemm": 4.033226429216669,
+        "S_B_dcu_free": 4.146524430583121,
+        "S_vs_A_measured": 1.3619070230503447,
+        "S_vs_A_dcu_free": 5.647180743260983
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 431,
+      "nao": 25026,
+      "iters": 10,
+      "builds": 11,
+      "builds_matched": 11,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 553.926,
+          "flops": 147947228478082.0,
+          "tflops": 0.2670884350582605,
+          "mfu_vec": 0.01630178436634891,
+          "mfu_mfma": 0.008150892183174455,
+          "util_vs_dgemm": 0.010714824690426467
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 3327.159,
+          "flops": 690791072441456.0,
+          "tflops": 0.2076218997773945,
+          "mfu_vec": 0.012672235093835114,
+          "mfu_mfma": 0.006336117546917557,
+          "util_vs_dgemm": 0.008329197247057187
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 20.735,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 219.471,
+          "flops": 27086564785986.0,
+          "tflops": 0.12341751204480773,
+          "mfu_vec": 0.04338549823839365,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.07221621535682138
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 742.717,
+          "flops": 746109125990784.0,
+          "tflops": 1.004567185066161,
+          "mfu_vec": 0.3531398998078376,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.587809938599275
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 656.61,
+          "flops": 722956406725728.0,
+          "tflops": 1.1010438566664045,
+          "mfu_vec": 0.3870547664779646,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.644262057733414
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 27.914,
+          "flops": 28637475469875.0,
+          "tflops": 1.0259180149700868,
+          "mfu_vec": 0.36064545050188096,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.600303109988348
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 144.619,
+          "flops": 25021245060000.0,
+          "tflops": 0.17301492238225957,
+          "mfu_vec": 0.06082069299457357,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.10123752041091842
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 24.801,
+          "flops": 62003766924.0,
+          "tflops": 0.0025000510835853397,
+          "mfu_vec": 0.0008788539007609101,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0014628736592073373
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 40.001,
+          "flops": 21632425349040.0,
+          "tflops": 0.5407971137981551,
+          "mfu_vec": 0.1901087766175345,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.3164406751305764
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 5101.343,
+        "T_A_parts_s": 7435.093,
+        "dcu_s": 3881.085,
+        "cpu_s": 1199.523,
+        "xfer_s": 20.735,
+        "dcu_flops": 838738300919538.0,
+        "cpu_flops": 848548840422609.0,
+        "dcu_tflops": 0.21610923257788428,
+        "cpu_tflops": 0.7074052272633448,
+        "dcu_mfu_vec": 0.013190260777458758,
+        "dcu_mfu_mfma": 0.006595130388729379,
+        "dcu_util_vs_dgemm": 0.008669684782680799,
+        "cpu_mfu": 0.24867725602928728,
+        "cpu_util_vs_dgemm": 0.413929331341922,
+        "S_B_dcu_at_vec_peak": 4.0122229742470426,
+        "S_B_dcu_at_mfma_peak": 4.094654693677609,
+        "S_B_dcu_at_dgemm": 4.068362285958313,
+        "S_B_dcu_free": 4.1805446061406695,
+        "S_vs_A_measured": 1.4574775701222207,
+        "S_vs_A_dcu_free": 6.093049994345459
+      },
+      "converged_B": true
+    },
+    {
+      "nc": 516,
+      "nao": 29956,
+      "iters": 10,
+      "builds": 11,
+      "builds_matched": 11,
+      "gpu_dense": false,
+      "parts": {
+        "J": {
+          "device": "dcu",
+          "time_s": 807.332,
+          "flops": 212184795010672.0,
+          "tflops": 0.262822228043323,
+          "mfu_vec": 0.01604139575459735,
+          "mfu_mfma": 0.008020697877298675,
+          "util_vs_dgemm": 0.010543676657573033
+        },
+        "K": {
+          "device": "dcu",
+          "time_s": 4281.545,
+          "flops": 860006904318814.0,
+          "tflops": 0.20086368456218817,
+          "mfu_vec": 0.012259746372203869,
+          "mfu_mfma": 0.006129873186101934,
+          "util_vs_dgemm": 0.008058076967231844
+        },
+        "xfer": {
+          "device": "pcie",
+          "time_s": 28.596,
+          "flops": 0.0,
+          "tflops": 0.0,
+          "mfu_vec": null,
+          "mfu_mfma": null,
+          "util_vs_dgemm": null
+        },
+        "eig0": {
+          "device": "cpu",
+          "time_s": 359.813,
+          "flops": 45296251903027.125,
+          "tflops": 0.12588831393814878,
+          "mfu_vec": 0.044254070043276965,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0736619742177582
+        },
+        "chefsi": {
+          "device": "cpu",
+          "time_s": 1101.246,
+          "flops": 1262362149033933.0,
+          "tflops": 1.1463035044249268,
+          "mfu_vec": 0.40296508856730295,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.6707451752047553
+        },
+        "chefsi_apply": {
+          "device": "cpu",
+          "time_s": 976.234,
+          "flops": 1222667396335713.0,
+          "tflops": 1.252432712173222,
+          "mfu_vec": 0.4402731535211166,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.7328453552798256
+        },
+        "grad": {
+          "device": "cpu",
+          "time_s": 43.677,
+          "flops": 47921465189958.62,
+          "tflops": 1.0971784964617217,
+          "mfu_vec": 0.3856959594855652,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.6420002904983743
+        },
+        "diis": {
+          "device": "cpu",
+          "time_s": 189.939,
+          "flops": 42920345697600.0,
+          "tflops": 0.22596910427874214,
+          "mfu_vec": 0.07943590835032727,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.13222299840768997
+        },
+        "fock": {
+          "device": "cpu",
+          "time_s": 27.896,
+          "flops": 88838831664.0,
+          "tflops": 0.0031846440946372238,
+          "mfu_vec": 0.0011195118785706133,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.0018634547072189723
+        },
+        "other": {
+          "device": "cpu",
+          "time_s": 63.553,
+          "flops": 37096942434240.0,
+          "tflops": 0.583716621311976,
+          "mfu_vec": 0.2051964589632745,
+          "mfu_mfma": null,
+          "util_vs_dgemm": 0.34155448877236744
+        }
+      },
+      "bounds": {
+        "T_B_parts_s": 6903.597,
+        "T_A_parts_s": 9146.163999999999,
+        "dcu_s": 5088.877,
+        "cpu_s": 1786.124,
+        "xfer_s": 28.596,
+        "dcu_flops": 1072191699329486.0,
+        "cpu_flops": 1435685993090422.8,
+        "dcu_tflops": 0.21069318423877917,
+        "cpu_tflops": 0.8037997323200532,
+        "dcu_mfu_vec": 0.012859691420823924,
+        "dcu_mfu_mfma": 0.006429845710411962,
+        "dcu_util_vs_dgemm": 0.008452408402085256,
+        "cpu_mfu": 0.2825632383347019,
+        "cpu_util_vs_dgemm": 0.4703333717495923,
+        "S_B_dcu_at_vec_peak": 3.671810858596669,
+        "S_B_dcu_at_mfma_peak": 3.7368436359611725,
+        "S_B_dcu_at_dgemm": 3.7161400528821598,
+        "S_B_dcu_free": 3.804221587903368,
+        "S_vs_A_measured": 1.3248403694479847,
+        "S_vs_A_dcu_free": 5.039986333979897
+      },
+      "converged_B": true
+    }
+  ]
+}

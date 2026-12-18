@@ -1,0 +1,13 @@
+version,carbons,nao,iterations,total_s,K_s,J_s,eigh_s,peak_rss_gib,gpu_peak_gib,total_s_rerun,energy,source
+cpu_link_48c,43,2522,10,345.9,326.9,151.0,4.8,3.92,,,-1680.2133609516568,scale1/results/seqA/c43/run.log
+cpu_link_48c,86,5016,10,687.0,626.1,353.7,21.6,9.05,,,-3359.268604393438,scale1/results/seqA/c86/run.log
+cpu_link_48c,172,10004,9,1350.7,1096.9,685.2,148.2,22.11,,,-6717.379094308733,scale1/results/seqA/c172/run.log
+cpu_link_48c,258,14992,9,2297.7,1658.3,1088.7,431.9,38.87,,,-10075.48958611175,scale1/results/seqA/c258/run.log
+cpu_link_48c,344,19980,10,4009.7,2581.2,1992.9,1029.9,55.17,,,-13433.60007898033,scale1/results/seqA/c344/run.log
+cpu_link_48c,516,29956,10,5462.8,2613.8,2236.0,2204.4,100.68,,,-20149.82106669371,scale1/results/seqB/c516/run.log
+cpu_link_48c,862,50024,10,21711.7,6784.9,7382.2,11791.2,234.27,,,-33660.3586396799,bench8/results/c862/task.log
+gpu_1gpu,43,2522,10,86.06,77.3,4.9,2.1,1.06,,,-1680.2133609549794,gpu1/results/gpuA/driver_c43.log
+gpu_1gpu,86,5016,10,234.48,193.1,17.5,12.5,0.99,,,-3359.2686043992453,gpu1/results/gpuA/driver_c86.log
+gpu_1gpu,172,10004,10,679.09,443.8,64.5,84.8,1.09,18.51,672.17,-6717.379094319766,gpu1/results/gpuA/driver_c172.log
+gpu_1gpu,258,14992,9,1225.11,603.6,128.4,231.3,13.75,33.24,1215.96,-10075.489586128688,gpu1/results/gpuA/driver_c258.log
+gpu_1gpu,344,19980,9,2199.95,842.9,225.2,524.2,23.85,58.18,2188.71,-13433.600079001171,gpu1/results/gpuA/driver_c344.log

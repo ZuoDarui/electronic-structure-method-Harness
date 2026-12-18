@@ -1,0 +1,12 @@
+# build products / caches
+*.so
+*.so.*
+*.npy
+__pycache__/
+# job-submission plumbing (cloud resource IDs, internal image names) - not part of the SCF code
+submit_training_task_vpc.py
+submit_one.sh
+submit_*.log
+setup.sh
+setup_*.sh
+setup*.log

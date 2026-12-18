@@ -1,0 +1,3 @@
+export B=/home/tione/notebook/home/zuodarui/fieldquantum/hf-link-torch-20261126/chefsi1 OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 MKL_NUM_THREADS=16 CUDA_VISIBLE_DEVICES=7 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+export CUDA_CACHE_PATH=/tmp/zdr_link/nvcache PYTHONPATH=/home/tione/notebook/home/zuodarui/fieldquantum/hf-link-torch-20261126/chefsi1:/home/tione/notebook/home/zuodarui/fieldquantum/pylibs/gpu4pyscf:/home/tione/notebook/home/zuodarui/fieldquantum/pylibs_pyscf214
+for nc in 86 129; do for eig in dense chefsi; do /usr/bin/python3 -u diag_diis.py $nc $eig > diag_c${nc}_$eig.log 2>&1; done; done

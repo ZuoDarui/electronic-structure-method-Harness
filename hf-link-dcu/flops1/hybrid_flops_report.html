@@ -1,0 +1,311 @@
+<title>混合版 HF 算力利用率</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~74ch) for text; tables and charts may run wider inside their own scroll boxes. */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --fg: #1b2230; --muted: #5d6677; --line: #dde1e8;
+  --accent: #2459c9; --gpu: #1f8a70; --cpu: #c26a1b; --pcie: #8a8f99; --bad: #b23a3a;
+  --c1: #2459c9; --c2: #1f8a70; --c3: #c26a1b; --c4: #8b4fc2; --c5: #b23a3a; --c6: #6b7486;
+  --f-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+  --f-body: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa3b2; --line: #2c3340;
+  --accent: #7aa2f7; --gpu: #4cc9a0; --cpu: #f0a259; --pcie: #8a92a0; --bad: #f07a7a;
+  --c1: #7aa2f7; --c2: #4cc9a0; --c3: #f0a259; --c4: #c39bf2; --c5: #f07a7a; --c6: #9aa3b2;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa3b2; --line: #2c3340;
+  --accent: #7aa2f7; --gpu: #4cc9a0; --cpu: #f0a259; --pcie: #8a92a0; --bad: #f07a7a;
+  --c1: #7aa2f7; --c2: #4cc9a0; --c3: #f0a259; --c4: #c39bf2; --c5: #f07a7a; --c6: #9aa3b2;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.65; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+.prose { max-width: 74ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: 30px; font-weight: 600; }
+h2 { font-size: 21px; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+section { display: grid; gap: 14px; min-width: 0; }
+.sub { color: var(--muted); font-size: 14px; }
+.mono, td.num, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+ul.findings { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 80ch; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; }
+.kpi .v { font-family: var(--f-mono); font-size: 22px; font-weight: 500; }
+.kpi .d { font-size: 12.5px; color: var(--muted); }
+.scroll { overflow-x: auto; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; color: var(--muted); background: var(--bg); position: sticky; top: 0; }
+th:first-child, td:first-child, td.l, th.l { text-align: left; }
+tr:last-child td { border-bottom: 0; }
+.dev { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; border: 1px solid currentColor; line-height: 17px; }
+.dev.gpu { color: var(--gpu); } .dev.cpu { color: var(--cpu); } .dev.pcie { color: var(--pcie); }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.charts2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); padding: 4px 4px 0; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--sw); }
+.note { font-size: 13.5px; color: var(--muted); max-width: 80ch; }
+code { font-family: var(--f-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; word-break: break-all; }
+.pill { font-family: var(--f-mono); font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.hi { color: var(--bad); font-weight: 500; }
+svg text { fill: var(--muted); font-family: var(--f-mono); font-size: 11px; }
+svg .ttl { fill: var(--fg); font-family: var(--f-body); font-size: 12.5px; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <div class="label">hf-link-torch · 混合版（GPU J/K + CPU CheFSI）· 2026-12-09</div>
+    <h1>混合版 HF 的 FLOPs、标度与硬件利用率</h1>
+    <p class="sub prose">按部件统计浮点运算数（乘法和加法），对 AO 数 N 拟合理论标度，与同节点 A/B 实测（ab1：A = CPU LinK，B = 混合版）对比，得出 CPU/GPU 的 MFU，并估计 GPU 能带来的最大加速。体系：直链烷烃 C43–C516，cc-pVTZ，N = 2522–29956，τ<sub>final</sub> = 1e-12。</p>
+  </header>
+
+  <section>
+    <h2>结论</h2>
+    <div class="kpis" id="kpis"></div>
+    <ul class="findings" id="findings"></ul>
+  </section>
+
+  <section>
+    <h2>FLOPs 怎么数的</h2>
+    <p class="prose">K 和 J 的计数针对 gpu4pyscf 实际执行的算法，CPU 部分用日志里记录的实际操作次数代入公式。为了拿到 K 在每次构建真实用到的 D 或 ΔD 上的屏蔽结果，计数作业（<code>flops1/</code>）用同一份代码、同样参数把混合版 SCF 重跑了一遍，逐次构建计数，再按顺序、类型和 τ 与 ab1 的构建一一对应（8 个体系共 84 次构建，全部对上）。</p>
+    <div class="scroll"><table>
+      <thead><tr><th class="l">部件</th><th class="l">设备</th><th class="l">计数方法</th><th class="l">FLOPs 公式 / 来源</th></tr></thead>
+      <tbody>
+        <tr><td>K</td><td class="l"><span class="dev gpu">GPU</span></td><td class="l">gpu4pyscf <code>RYS_build_k</code> 的筛选规则，精确计四中心壳层组</td><td class="l">每组：Rys 求积操作数 × 全部原始组（核内不筛原始函数）+ 每个笛卡尔积分 8 FLOPs（4 次 K 累加，ish=jsh 时为 4）</td></tr>
+        <tr><td>J</td><td class="l"><span class="dev gpu">GPU</span></td><td class="l">MD RI-J（<code>j_engine_3c2e</code>），没有密度和辅助基筛选</td><td class="l">原始轨道对数 × 辅助原始壳层数 × 每个三中心组的 MD 操作数（Boys + R<sub>tuv</sub> 递推 + Hermite 收缩），2 遍；外加 Hermite 变换和 2 次三角求解</td></tr>
+        <tr><td>eig0</td><td class="l"><span class="dev gpu">GPU</span> / <span class="dev cpu">CPU</span></td><td class="l">第 1 次迭代的稠密广义本征值（N ≤ 23150 在 GPU 上，以上在 CPU）</td><td class="l">GPU sygvd：7N³；CPU：6N²b + 4/3·N³ + 2N²m（b ≈ 1024 为分块大小）</td></tr>
+        <tr><td>CheFSI</td><td class="l"><span class="dev cpu">CPU</span></td><td class="l">日志中的向量作用次数、滤波轮数、m</td><td class="l">作用次数 × (2N² + 8Nb) + CholQR2 + Rayleigh–Ritz</td></tr>
+        <tr><td>grad</td><td class="l"><span class="dev cpu">CPU</span></td><td class="l">分解式残差 R = FC − SC(CᵀFC)</td><td class="l">2N²n<sub>occ</sub> + 4N n<sub>occ</sub>² + 9N b n<sub>occ</sub></td></tr>
+        <tr><td>DIIS / Fock / 其他</td><td class="l"><span class="dev cpu">CPU</span></td><td class="l">分解误差内积、F = H + J − K/2、D = 2CCᵀ</td><td class="l">8N n<sub>occ</sub>²·(历史数+1)；9N²；2N²n<sub>occ</sub>（主要受内存带宽限制）</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">核对：K 计数器在每个作业开头的 C2H6 上与暴力全组合枚举逐一比对（τ = 1e-6、1e-8、1e-12），组数和 FLOPs 完全一致。K 的每次构建计算速率在 τ 从 1e-8 到 1e-12 的所有构建里都稳定在 0.47–0.55 TFLOP/s，说明操作数模型和内核的实际工作量同比例。Rys/MD 每组操作数的绝对常数是模型估计，K/J 的 MFU 绝对值可能有约 ±1.5 倍的系统偏差；标度指数不受影响。</p>
+  </section>
+
+  <section>
+    <h2>理论标度与实测标度</h2>
+    <p class="prose">8 个体系对 N 做双对数线性拟合：左边是 FLOPs（理论标度），右边是 ab1 混合版实测时间。两者的差就是“效率随体系变化”：时间指数低于 FLOPs 指数说明大体系利用率更高。</p>
+    <div class="scroll"><table id="fit-table"></table></div>
+    <div class="charts2">
+      <div class="chart"><svg id="ch-flops" viewBox="0 0 560 360" role="img" aria-label="各部件 FLOPs 随 N 变化（双对数）"></svg><div class="legend" id="lg-flops"></div></div>
+      <div class="chart"><svg id="ch-time" viewBox="0 0 560 360" role="img" aria-label="各部件实测时间随 N 变化（双对数）"></svg><div class="legend" id="lg-time"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>硬件利用率（MFU）</h2>
+    <p class="prose">MFU = 实际 FLOP/s ÷ 理论峰值。GPU 峰值按 RTX PRO 5000 Blackwell 额定加速频率算 FP64：14080 核 × 2 × 2.617 GHz ÷ 64 = <b>1.15 TFLOP/s</b>（实测 cupy DGEMM 1.007）。CPU 峰值按 48 核 × 32 FLOP/周期（Zen 5，两条 512 位 FMA）× 4.28 GHz（由单线程 DGEMM 0.125 TFLOP/s 反推）= <b>6.57 TFLOP/s</b>。但 ab1 节点 48 线程 DGEMM 只有 <b>≈2.0 TFLOP/s</b>（每次运行前都测了），所以 CPU 另给一列“占实测 DGEMM”，代表这台节点实际能拿到的上限。</p>
+    <div class="charts2">
+      <div class="chart"><svg id="ch-mfu" viewBox="0 0 560 330" role="img" aria-label="各部件 MFU 随 N 变化"></svg><div class="legend" id="lg-mfu"></div></div>
+      <div class="chart"><svg id="ch-share" viewBox="0 0 560 330" role="img" aria-label="混合版时间构成"></svg><div class="legend" id="lg-share"></div></div>
+    </div>
+    <div class="scroll"><table id="mfu-table"></table></div>
+    <p class="note">C431 和 C516 超过 cuSOLVER 上限 23150，第 1 次迭代的稠密本征值落到 CPU（LAPACK <code>evr</code>，三对角化受内存带宽限制），只有峰值的 2%。CPU 版 A 每次迭代都用这种稠密求解，速率 0.13–0.19 TFLOP/s（峰值的 2–3%）。</p>
+  </section>
+
+  <section>
+    <h2>GPU 最大可能加速</h2>
+    <p class="prose">把混合版时间拆成 GPU 部件（J、K、GPU 本征值）、CPU 部件和 PCIe 传输，给出三种上限：GPU 部件跑到 FP64 峰值；GPU 部件跑到实测 DGEMM 速率；GPU 部件耗时为 0（Amdahl 极限）。同时给出相对 CPU 版（A）的对应倍数。</p>
+    <div class="chart"><svg id="ch-speed" viewBox="0 0 980 360" role="img" aria-label="加速比与上限"></svg><div class="legend" id="lg-speed"></div></div>
+    <div class="scroll"><table id="speed-table"></table></div>
+    <p class="note" id="cross-note"></p>
+  </section>
+
+  <section>
+    <h2>A（CPU）与 B（混合）逐部件对比</h2>
+    <div class="scroll"><table id="ab-table"></table></div>
+    <p class="note">A 的 J（CFMM）和 K（LinK）并发执行，jk 列是两者重叠后的实际耗时；A 的 J/K 算法和 GPU 不同，没有给它们算 FLOPs。</p>
+  </section>
+
+  <section>
+    <h2>说明与复现</h2>
+    <ul class="findings note">
+      <li>时间全部来自 ab1（同一任务 48c/256 GB/1 GPU，ABBA 顺序，每次运行前 GEMM 探测 1.94–2.19 TFLOP/s）。FLOPs 来自计数作业 fS2（C43–C258）和 fL2（C344–C516），它们在别的节点上跑，耗时不用于分析。</li>
+      <li>硬件探测：RTX PRO 5000 72GB，最大 SM 频率 3090 MHz，DGEMM 负载下 2370–2545 MHz；FP64 DGEMM 1.007、FP32 GEMM 48.7 TFLOP/s。EPYC 9A75（未公开型号，lscpu 最大 5.0 GHz）。NVIDIA 没有公布这张卡的 FP64 数值，FP64 = 1/64 FP32 是 GB202 的架构比例。</li>
+      <li>代码与数据：<code>~/fieldquantum/hf-link-torch-20261126/flops1/</code>（<code>count_hybrid.py</code>、<code>kcount.c</code>、<code>analyze_flops.py</code>，结果在 <code>results/fS2</code>、<code>results/fL2</code>）；实测在 <code>ab1/results/ab1/</code>。</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const D = {"rows":[{"nc":43,"n":2522,"it":10,"builds":11,"matched":11,"gpu_dense":true,"probe":2.11,"P":{"J":{"t":4.9,"f":1423425951354.0,"mfu":0.2525,"ud":0.2887},"K":{"t":83.77,"f":43779932598269.0,"mfu":0.4539,"ud":0.519},"xfer":{"t":0.29,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":0.23,"f":118298641916.0,"mfu":0.4467,"ud":0.5108},"chefsi":{"t":5.22,"f":2475262901142.0,"mfu":0.0721,"ud":0.2246},"chefsi_apply":{"t":4.18,"f":2446509286728.0,"mfu":0.0889,"ud":0.2771},"grad":{"t":0.22,"f":74542880100.0,"mfu":0.0525,"ud":0.1636},"diis":{"t":3.17,"f":25361595168.0,"mfu":0.0012,"ud":0.0038},"fock":{"t":1.1,"f":629687916.0,"mfu":0.0001,"ud":0.0003},"other":{"t":0.5,"f":22261694000.0,"mfu":0.0067,"ud":0.021}},"B":{"T_B_parts_s":99.394,"T_A_parts_s":442.682,"gpu_s":88.896,"cpu_s":10.204,"xfer_s":0.294,"gpu_flops":45321657191539.0,"cpu_flops":2598058758326.0,"gpu_mfu":0.4428,"cpu_mfu":0.0387,"S_gpu_parts_at_peak":2.2586,"T_B_gpu_at_peak_s":49.8575,"S_B_gpu_at_peak":1.9936,"S_B_gpu_at_dgemm":1.7907,"S_B_gpu_free":9.4679,"S_vs_A_measured":4.4538,"S_vs_A_gpu_at_peak":8.8789,"S_vs_A_gpu_free":42.1682},"A":{"jk":431.3,"J":170.9,"K":423.5,"eig":4.5,"grad":0.8,"diis":4.7,"fock":1.2,"other":0.2},"Aeig_f":733628825366.6664,"Ait":10},{"nc":86,"n":5016,"it":10,"builds":11,"matched":11,"gpu_dense":true,"probe":1.98,"P":{"J":{"t":17.41,"f":5803378908052.0,"mfu":0.2895,"ud":0.331},"K":{"t":215.7,"f":118345713222547.0,"mfu":0.4765,"ud":0.5449},"xfer":{"t":0.75,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":1.31,"f":901693254528.0,"mfu":0.5959,"ud":0.6814},"chefsi":{"t":16.74,"f":10864090918414.799,"mfu":0.0987,"ud":0.3277},"chefsi_apply":{"t":13.45,"f":10656193672396.799,"mfu":0.1205,"ud":0.4002},"grad":{"t":1.17,"f":353732132160.0,"mfu":0.0461,"ud":0.1531},"diis":{"t":9.12,"f":200601878400.0,"mfu":0.0033,"ud":0.0111},"fock":{"t":1.75,"f":2490865344.0,"mfu":0.0002,"ud":0.0007},"other":{"t":1.72,"f":174612176640.0,"mfu":0.0155,"ud":0.0514}},"B":{"T_B_parts_s":265.669,"T_A_parts_s":915.076,"gpu_s":234.422,"cpu_s":30.498,"xfer_s":0.749,"gpu_flops":125050785385127.0,"cpu_flops":11595527970958.799,"gpu_mfu":0.4633,"cpu_mfu":0.0578,"S_gpu_parts_at_peak":2.1586,"T_B_gpu_at_peak_s":139.847,"S_B_gpu_at_peak":1.8997,"S_B_gpu_at_dgemm":1.7093,"S_B_gpu_free":8.5022,"S_vs_A_measured":3.4444,"S_vs_A_gpu_at_peak":6.5434,"S_vs_A_gpu_free":29.2852},"A":{"jk":870.8,"J":417.6,"K":852.8,"eig":21.1,"grad":2.2,"diis":17.4,"fock":2.2,"other":1.3},"Aeig_f":3422851546752.0005,"Ait":10},{"nc":129,"n":7510,"it":9,"builds":10,"matched":10,"gpu_dense":true,"probe":1.97,"P":{"J":{"t":33.92,"f":11944878332180.0,"mfu":0.3058,"ud":0.3497},"K":{"t":299.75,"f":163599991951208.0,"mfu":0.474,"ud":0.542},"xfer":{"t":1.43,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":4.1,"f":3008703620285.7144,"mfu":0.6378,"ud":0.7293},"chefsi":{"t":35.02,"f":27954464907780.426,"mfu":0.1214,"ud":0.4052},"chefsi_apply":{"t":29.24,"f":27341608249371.426,"mfu":0.1422,"ud":0.4746},"grad":{"t":2.84,"f":934533154311.4287,"mfu":0.0501,"ud":0.1671},"diis":{"t":14.59,"f":562055309200.0,"mfu":0.0059,"ud":0.0196},"fock":{"t":2.24,"f":5076009000.0,"mfu":0.0003,"ud":0.0011},"other":{"t":3.31,"f":526889734200.0,"mfu":0.0242,"ud":0.0808}},"B":{"T_B_parts_s":397.205,"T_A_parts_s":1440.377,"gpu_s":337.769,"cpu_s":58.003,"xfer_s":1.433,"gpu_flops":178553573903673.72,"cpu_flops":29983019114491.855,"gpu_mfu":0.4591,"cpu_mfu":0.0786,"S_gpu_parts_at_peak":2.1782,"T_B_gpu_at_peak_s":214.5004,"S_B_gpu_at_peak":1.8518,"S_B_gpu_at_dgemm":1.6778,"S_B_gpu_free":6.6829,"S_vs_A_measured":3.6263,"S_vs_A_gpu_at_peak":6.715,"S_vs_A_gpu_free":24.2341},"A":{"jk":1342.7,"J":664.5,"K":1309.7,"eig":53.1,"grad":4.6,"diis":34.0,"fock":3.5,"other":2.5},"Aeig_f":9986228563190.475,"Ait":10},{"nc":172,"n":10004,"it":9,"builds":10,"matched":10,"gpu_dense":true,"probe":2.12,"P":{"J":{"t":58.38,"f":21301261566720.0,"mfu":0.3169,"ud":0.3623},"K":{"t":418.59,"f":226118696643366.0,"mfu":0.4691,"ud":0.5364},"xfer":{"t":2.99,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":8.67,"f":7080861292032.0,"mfu":0.7092,"ud":0.8109},"chefsi":{"t":63.56,"f":57047856674777.6,"mfu":0.1365,"ud":0.4233},"chefsi_apply":{"t":52.26,"f":55599813176857.6,"mfu":0.1618,"ud":0.5018},"grad":{"t":4.7,"f":1970696839550.4,"mfu":0.0638,"ud":0.1978},"diis":{"t":21.3,"f":1329750487520.0,"mfu":0.0095,"ud":0.0295},"fock":{"t":3.24,"f":9007201440.0,"mfu":0.0004,"ud":0.0013},"other":{"t":6.04,"f":1244795239008.0,"mfu":0.0313,"ud":0.0972}},"B":{"T_B_parts_s":587.478,"T_A_parts_s":1763.504,"gpu_s":485.647,"cpu_s":98.843,"xfer_s":2.988,"gpu_flops":254500819502118.0,"cpu_flops":61602106442296.0,"gpu_mfu":0.4551,"cpu_mfu":0.0948,"S_gpu_parts_at_peak":2.1973,"T_B_gpu_at_peak_s":322.8516,"S_B_gpu_at_peak":1.8197,"S_B_gpu_at_dgemm":1.6569,"S_B_gpu_free":5.7691,"S_vs_A_measured":3.0018,"S_vs_A_gpu_at_peak":5.4623,"S_vs_A_gpu_free":17.3179},"A":{"jk":1553.0,"J":849.9,"K":1501.3,"eig":148.3,"grad":6.7,"diis":46.7,"fock":4.9,"other":3.9},"Aeig_f":18848259565310.395,"Ait":9},{"nc":258,"n":14992,"it":9,"builds":10,"matched":10,"gpu_dense":true,"probe":2.0,"P":{"J":{"t":127.7,"f":48075939764840.0,"mfu":0.3269,"ud":0.3738},"K":{"t":641.6,"f":334539822208784.0,"mfu":0.4528,"ud":0.5178},"xfer":{"t":5.76,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":25.93,"f":23749796602709.332,"mfu":0.7953,"ud":0.9094},"chefsi":{"t":150.71,"f":169215795334673.12,"mfu":0.1708,"ud":0.5614},"chefsi_apply":{"t":130.5,"f":164352770031138.16,"mfu":0.1916,"ud":0.6297},"grad":{"t":9.8,"f":6008865957388.801,"mfu":0.0933,"ud":0.3067},"diis":{"t":40.55,"f":4479383520640.0,"mfu":0.0168,"ud":0.0552},"fock":{"t":6.8,"f":20228405760.0,"mfu":0.0005,"ud":0.0015},"other":{"t":12.25,"f":4187279992320.0,"mfu":0.052,"ud":0.1709}},"B":{"T_B_parts_s":1021.096,"T_A_parts_s":2818.688,"gpu_s":795.236,"cpu_s":220.103,"xfer_s":5.757,"gpu_flops":406365558576333.3,"cpu_flops":183911553210781.94,"gpu_mfu":0.4438,"cpu_mfu":0.1271,"S_gpu_parts_at_peak":2.2534,"T_B_gpu_at_peak_s":578.7672,"S_B_gpu_at_peak":1.7643,"S_B_gpu_at_dgemm":1.6223,"S_B_gpu_free":4.5209,"S_vs_A_measured":2.7605,"S_vs_A_gpu_at_peak":4.8702,"S_vs_A_gpu_free":12.4798},"A":{"jk":2264.8,"J":1318.7,"K":2169.9,"eig":415.8,"grad":16.1,"diis":103.9,"fock":9.2,"other":8.8},"Aeig_f":57162912413030.41,"Ait":9},{"nc":344,"n":19980,"it":9,"builds":10,"matched":10,"gpu_dense":true,"probe":2.19,"P":{"J":{"t":223.76,"f":85599833601680.0,"mfu":0.3322,"ud":0.3799},"K":{"t":890.24,"f":447856491513624.0,"mfu":0.4369,"ud":0.4996},"xfer":{"t":9.51,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":58.82,"f":56120789833200.0,"mfu":0.8286,"ud":0.9475},"chefsi":{"t":295.03,"f":361418861640240.0,"mfu":0.1863,"ud":0.5594},"chefsi_apply":{"t":260.84,"f":350536913159040.0,"mfu":0.2044,"ud":0.6136},"grad":{"t":18.38,"f":13484709532260.0,"mfu":0.1116,"ud":0.335},"diis":{"t":70.79,"f":10607704077600.0,"mfu":0.0228,"ud":0.0684},"fock":{"t":10.48,"f":35928036000.0,"mfu":0.0005,"ud":0.0016},"other":{"t":25.24,"f":9908952328800.0,"mfu":0.0597,"ud":0.1793}},"B":{"T_B_parts_s":1602.251,"T_A_parts_s":4249.771,"gpu_s":1172.822,"cpu_s":419.923,"xfer_s":9.506,"gpu_flops":589577114948504.0,"cpu_flops":395456155614900.0,"gpu_mfu":0.4366,"cpu_mfu":0.1433,"S_gpu_parts_at_peak":2.2906,"T_B_gpu_at_peak_s":941.4458,"S_B_gpu_at_peak":1.7019,"S_B_gpu_at_dgemm":1.5787,"S_B_gpu_free":3.7311,"S_vs_A_measured":2.6524,"S_vs_A_gpu_at_peak":4.5141,"S_vs_A_gpu_free":9.8963},"A":{"jk":3120.4,"J":2053.1,"K":2902.2,"eig":916.0,"grad":23.2,"diis":158.0,"fock":15.0,"other":17.2},"Aeig_f":127884227380380.0,"Ait":9},{"nc":431,"n":25026,"it":10,"builds":11,"matched":11,"gpu_dense":false,"probe":1.99,"P":{"J":{"t":384.58,"f":147947228478082.0,"mfu":0.3341,"ud":0.382},"K":{"t":1402.82,"f":690791072441456.0,"mfu":0.4277,"ud":0.489},"xfer":{"t":17.48,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":186.93,"f":27086564785986.0,"mfu":0.022,"ud":0.0728},"chefsi":{"t":555.48,"f":746109125990784.0,"mfu":0.2043,"ud":0.675},"chefsi_apply":{"t":496.64,"f":722956406725728.0,"mfu":0.2214,"ud":0.7315},"grad":{"t":32.79,"f":28637475469875.0,"mfu":0.1329,"ud":0.4389},"diis":{"t":116.96,"f":25021245060000.0,"mfu":0.0325,"ud":0.1075},"fock":{"t":17.54,"f":62003766924.0,"mfu":0.0005,"ud":0.0018},"other":{"t":50.93,"f":21632425349040.0,"mfu":0.0646,"ud":0.2135}},"B":{"T_B_parts_s":2765.503,"T_A_parts_s":7261.36,"gpu_s":1787.395,"cpu_s":960.628,"xfer_s":17.48,"gpu_flops":838738300919538.0,"cpu_flops":848548840422609.0,"gpu_mfu":0.4075,"cpu_mfu":0.1344,"S_gpu_parts_at_peak":2.4539,"T_B_gpu_at_peak_s":1706.5082,"S_B_gpu_at_peak":1.6206,"S_B_gpu_at_dgemm":1.527,"S_B_gpu_free":2.8274,"S_vs_A_measured":2.6257,"S_vs_A_gpu_at_peak":4.2551,"S_vs_A_gpu_free":7.4239},"A":{"jk":4963.8,"J":3103.8,"K":4611.8,"eig":1903.1,"grad":43.2,"diis":295.4,"fock":25.1,"other":30.8},"Aeig_f":271126345516245.0,"Ait":10},{"nc":516,"n":29956,"it":10,"builds":11,"matched":11,"gpu_dense":false,"probe":2.07,"P":{"J":{"t":549.32,"f":212184795010672.0,"mfu":0.3355,"ud":0.3836},"K":{"t":1792.2,"f":860006904318814.0,"mfu":0.4167,"ud":0.4765},"xfer":{"t":24.19,"f":0.0,"mfu":null,"ud":null},"eig0":{"t":285.04,"f":45296251903027.125,"mfu":0.0242,"ud":0.0768},"chefsi":{"t":846.08,"f":1262362149033933.0,"mfu":0.227,"ud":0.7208},"chefsi_apply":{"t":757.73,"f":1222667396335713.0,"mfu":0.2455,"ud":0.7795},"grad":{"t":47.96,"f":47921465189958.62,"mfu":0.152,"ud":0.4827},"diis":{"t":168.83,"f":42920345697600.0,"mfu":0.0387,"ud":0.1228},"fock":{"t":23.4,"f":88838831664.0,"mfu":0.0006,"ud":0.0018},"other":{"t":83.77,"f":37096942434240.0,"mfu":0.0674,"ud":0.2139}},"B":{"T_B_parts_s":3820.788,"T_A_parts_s":8047.158,"gpu_s":2341.517,"cpu_s":1455.079,"xfer_s":24.192,"gpu_flops":1072191699329486.0,"cpu_flops":1435685993090422.8,"gpu_mfu":0.3977,"cpu_mfu":0.1501,"S_gpu_parts_at_peak":2.5147,"T_B_gpu_at_peak_s":2410.4133,"S_B_gpu_at_peak":1.5851,"S_B_gpu_at_dgemm":1.5019,"S_B_gpu_free":2.5829,"S_vs_A_measured":2.1062,"S_vs_A_gpu_at_peak":3.3385,"S_vs_A_gpu_free":5.4399},"A":{"jk":4866.9,"J":3358.6,"K":4305.9,"eig":2712.9,"grad":50.6,"diis":340.7,"fock":32.1,"other":44.0},"Aeig_f":407711661263799.7,"Ait":9}],"fits":{"J":{"flops":{"exp":2.012,"r2":0.9993,"n_points":8},"time":{"exp":1.902,"r2":0.9982,"n_points":8}},"K":{"flops":{"exp":1.151,"r2":0.9923,"n_points":8},"time":{"exp":1.193,"r2":0.9924,"n_points":8}},"xfer":{"flops":null,"time":{"exp":1.819,"r2":0.9923,"n_points":8}},"eig0":{"flops":{"exp":2.473,"r2":0.9492,"n_points":8},"time":{"exp":2.883,"r2":0.9935,"n_points":8}},"chefsi":{"flops":{"exp":2.534,"r2":0.9959,"n_points":8},"time":{"exp":2.073,"r2":0.9932,"n_points":8}},"chefsi_apply":{"flops":{"exp":2.526,"r2":0.9958,"n_points":8},"time":{"exp":2.125,"r2":0.9927,"n_points":8}},"grad":{"flops":{"exp":2.632,"r2":0.9962,"n_points":8},"time":{"exp":2.127,"r2":0.9974,"n_points":8}},"diis":{"flops":{"exp":2.988,"r2":0.9986,"n_points":8},"time":{"exp":1.579,"r2":0.9907,"n_points":8}},"fock":{"flops":{"exp":1.992,"r2":0.9991,"n_points":8},"time":{"exp":1.286,"r2":0.949,"n_points":8}},"other":{"flops":{"exp":2.989,"r2":0.9995,"n_points":8},"time":{"exp":2.038,"r2":0.9889,"n_points":8}},"total_B":{"time":{"exp":1.441,"r2":0.9892,"n_points":8},"flops":{"exp":1.562,"r2":0.9885,"n_points":8}},"total_A":{"time":{"exp":1.18,"r2":0.9856,"n_points":8}},"K_full_1e-12_build":{"flops":{"exp":1.22,"r2":0.9934,"n_points":6},"time":{"exp":1.252,"r2":0.9974,"n_points":6},"quartets":{"exp":1.204,"r2":0.9941,"n_points":6}}},"peaks":{"gpu_fp64_peak_tflops":1.15148,"gpu_sm_mhz":2617.0,"gpu_dgemm_tflops":1.007,"cpu_core_ghz_est":4.279891304347826,"cpu_fp64_peak_tflops":6.573913043478261,"cpu_dgemm48_tflops_flopsnode":NaN}};
+const R = D.rows, N = R.map(r => r.n);
+const fmt = (x, d = 1) => (x == null || !isFinite(x)) ? "–" : x.toFixed(d);
+const pct = x => (x == null || !isFinite(x)) ? "–" : (100 * x).toFixed(x < 0.1 ? 1 : 0) + "%";
+const css = v => `var(${v})`;
+const NAMES = { J: "J", K: "K", eig0: "eig0", chefsi: "CheFSI", grad: "grad", diis: "DIIS", fock: "Fock", other: "其他", xfer: "PCIe" };
+const COL = { J: "--c1", K: "--c2", eig0: "--c4", chefsi: "--c3", grad: "--c5", diis: "--c6", fock: "--pcie", other: "--muted", xfer: "--line" };
+const last = R[R.length - 1], r344 = R.find(r => r.nc === 344);
+
+// KPIs
+const k = [
+  ["K 的 GPU MFU", `${pct(Math.min(...R.map(r => r.P.K.mfu)))}–${pct(Math.max(...R.map(r => r.P.K.mfu)))}`, "FP64 峰值 1.15 TFLOP/s"],
+  ["J 的 GPU MFU", `${pct(Math.min(...R.map(r => r.P.J.mfu)))}–${pct(Math.max(...R.map(r => r.P.J.mfu)))}`, "无筛选 RI-J，FLOPs ∝ N^" + D.fits.J.flops.exp.toFixed(2)],
+  ["CPU 部件 MFU", `${pct(R[0].B.cpu_mfu)}–${pct(Math.max(...R.map(r => r.B.cpu_mfu)))}`, `占实测 DGEMM：CheFSI ${pct(R[0].P.chefsi.ud)}–${pct(last.P.chefsi.ud)}`],
+  ["实测 B/A 加速", `${fmt(R[0].B.S_vs_A_measured, 2)}× → ${fmt(last.B.S_vs_A_measured, 2)}×`, `C${R[0].nc} → C${last.nc}，同节点`],
+  ["GPU 部件跑满峰值", `${fmt(Math.min(...R.map(r => r.B.S_B_gpu_at_peak)), 2)}–${fmt(Math.max(...R.map(r => r.B.S_B_gpu_at_peak)), 2)}×`, "混合版整体再快多少"],
+  ["GPU 耗时为 0 的极限", `${fmt(R[0].B.S_B_gpu_free, 1)}× → ${fmt(last.B.S_B_gpu_free, 1)}×`, "被 CPU 部件封顶"],
+];
+document.getElementById("kpis").innerHTML = k.map(([l, v, d]) => `<div class="kpi"><div class="label">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+const F = D.fits;
+// crossover of GPU-side and CPU-side time (fit C172+)
+function lfit(xs, ys) { const lx = xs.map(Math.log), ly = ys.map(Math.log), n = lx.length;
+  const mx = lx.reduce((a, b) => a + b) / n, my = ly.reduce((a, b) => a + b) / n;
+  let sxy = 0, sxx = 0; for (let i = 0; i < n; i++) { sxy += (lx[i] - mx) * (ly[i] - my); sxx += (lx[i] - mx) ** 2; }
+  const p = sxy / sxx; return { p, c: my - p * mx }; }
+const big = R.filter(r => r.nc >= 172);
+const fg = lfit(big.map(r => r.n), big.map(r => r.B.gpu_s)), fc = lfit(big.map(r => r.n), big.map(r => r.B.cpu_s));
+const nx = Math.exp((fg.c - fc.c) / (fc.p - fg.p));
+const fga = lfit(N, R.map(r => r.B.gpu_s)), fca = lfit(N, R.map(r => r.B.cpu_s));
+const nxa = Math.exp((fga.c - fca.c) / (fca.p - fga.p));
+
+const fl = [
+  `<b>GPU 已经用得很满。</b>K 稳定在 FP64 峰值的 ${pct(Math.min(...R.map(r => r.P.K.mfu)))}–${pct(Math.max(...R.map(r => r.P.K.mfu)))}，J 约 ${pct(r344.P.J.mfu)}，GPU 稠密本征值在 C344 达到 ${pct(r344.P.eig0.mfu)}。即使 GPU 部件全部跑到峰值，混合版整体也只能再快 ${fmt(Math.min(...R.map(r => r.B.S_B_gpu_at_peak)), 2)}–${fmt(Math.max(...R.map(r => r.B.S_B_gpu_at_peak)), 2)} 倍。这张卡的 FP64 只有 FP32 的 1/64，所以 FP64 积分内核本身就受算力限制。`,
+  `<b>真正的上限来自 CPU 部件。</b>假设 GPU 部件耗时为 0，混合版最多快 ${fmt(R[0].B.S_B_gpu_free, 1)} 倍（C${R[0].nc}），到 C${last.nc} 只剩 ${fmt(last.B.S_B_gpu_free, 1)} 倍。CheFSI、第 1 次迭代的 CPU 稠密本征值和 DIIS 在 C${last.nc} 占混合版时间的 ${pct((last.P.chefsi.t + last.P.eig0.t + last.P.diis.t) / last.B.T_B_parts_s)}。`,
+  `<b>理论标度：</b>K 的 FLOPs ∝ N^${F.K.flops.exp.toFixed(2)}（最终 τ=1e-12 全量构建单次 N^${F["K_full_1e-12_build"].flops.exp.toFixed(2)}），J ∝ N^${F.J.flops.exp.toFixed(2)}（没有辅助基筛选，O(N²)），CheFSI ∝ N^${F.chefsi.flops.exp.toFixed(2)}，DIIS 和密度 ∝ N^${F.diis.flops.exp.toFixed(1)}。实测时间：K N^${F.K.time.exp.toFixed(2)}，J N^${F.J.time.exp.toFixed(2)}，CheFSI N^${F.chefsi.time.exp.toFixed(2)}；混合版总时间 N^${F.total_B.time.exp.toFixed(2)}，CPU 版 N^${F.total_A.time.exp.toFixed(2)}。`,
+  `<b>CPU 的 MFU 看起来低，主要是节点问题。</b>按 6.57 TFLOP/s 理论峰值，CheFSI 只有 ${pct(R[0].P.chefsi.mfu)}–${pct(last.P.chefsi.mfu)}；但 ab1 节点 48 线程 DGEMM 只有约 2.0 TFLOP/s（单线程 0.125 → 理想 6 TFLOP/s，说明共享节点上 48 线程拿不到 48 个整核）。相对实测 DGEMM，CheFSI 达到 ${pct(R[0].P.chefsi.ud)}–${pct(last.P.chefsi.ud)}，大体系已接近这台节点的实际上限。`,
+  `<b>随 N 增大，CPU 部件会超过 GPU 部件。</b>GPU 侧时间 ∝ N^${fga.p.toFixed(2)}，CPU 侧 ∝ N^${fca.p.toFixed(2)}（C172 以上拟合：N^${fg.p.toFixed(2)} 对 N^${fc.p.toFixed(2)}），两者在 N ≈ ${Math.round(nx / 1000)}k–${Math.round(nxa / 1000)}k（约 C${Math.round((nx - 28) / 58)}–C${Math.round((nxa - 28) / 58)}）相交。再往上，GPU 加速的意义主要取决于 CPU 端的本征求解和 DIIS。要用 GPU 加速这些 GEMM 型部件，只能走 FP32 或 Ozaki 拆分（实测 FP32 48.7 TFLOP/s）；FP64 下这张卡（1.0 TFLOP/s）比 CPU 节点（2.0 TFLOP/s）还慢。`,
+];
+document.getElementById("findings").innerHTML = fl.map(s => `<li>${s}</li>`).join("");
+document.getElementById("cross-note").innerHTML = `外推：GPU 侧时间 ∝ N^${fga.p.toFixed(2)}、CPU 侧 ∝ N^${fca.p.toFixed(2)}（全部点）；只用 C172 以上则为 N^${fg.p.toFixed(2)} 与 N^${fc.p.toFixed(2)}。两者相交于 N ≈ ${Math.round(nx).toLocaleString()}（C172+ 拟合）到 ${Math.round(nxa).toLocaleString()}（全部点）。此后“GPU 耗时为 0”的上限低于 2 倍。`;
+
+// Fit table
+const fitParts = ["K", "J", "eig0", "chefsi", "grad", "diis", "fock", "other"];
+let ft = `<thead><tr><th class="l">部件</th><th>FLOPs 指数</th><th>R²</th><th>时间指数</th><th>R²</th><th class="l">含义</th></tr></thead><tbody>`;
+const meaning = { K: "线性附近：局域屏蔽 + τ 时间表", J: "O(N²)：所有轨道对 × 所有辅助壳层", eig0: "N≤23150 时 N³ 在 GPU，此后换到 CPU", chefsi: "N²·m 型 GEMM，m ∝ N", grad: "N²·n<sub>occ</sub> GEMM", diis: "N·n<sub>occ</sub>² 内积，时间受稀疏存储限制", fock: "逐元素，受内存带宽限制", other: "D = 2CCᵀ（GEMM）+ 范数" };
+for (const p of fitParts) { const f = F[p]; ft += `<tr><td>${NAMES[p]}</td><td class="num">${f.flops ? f.flops.exp.toFixed(2) : "–"}</td><td class="num">${f.flops ? f.flops.r2.toFixed(3) : "–"}</td><td class="num">${f.time.exp.toFixed(2)}</td><td class="num">${f.time.r2.toFixed(3)}</td><td class="l">${meaning[p]}</td></tr>`; }
+const kf = F["K_full_1e-12_build"];
+ft += `<tr><td>K 单次（τ=1e-12 全量）</td><td class="num">${kf.flops.exp.toFixed(2)}</td><td class="num">${kf.flops.r2.toFixed(3)}</td><td class="num">${kf.time.exp.toFixed(2)}</td><td class="num">${kf.time.r2.toFixed(3)}</td><td class="l">壳层四元组数 N^${kf.quartets.exp.toFixed(2)}</td></tr>`;
+ft += `<tr><td><b>混合版总计</b></td><td class="num">${F.total_B.flops.exp.toFixed(2)}</td><td class="num">${F.total_B.flops.r2.toFixed(3)}</td><td class="num">${F.total_B.time.exp.toFixed(2)}</td><td class="num">${F.total_B.time.r2.toFixed(3)}</td><td class="l">CPU 版总时间 N^${F.total_A.time.exp.toFixed(2)}</td></tr></tbody>`;
+document.getElementById("fit-table").innerHTML = ft;
+
+// MFU table
+let mt = `<thead><tr><th class="l">C</th><th>N</th>`;
+const mParts = [["K", "gpu"], ["J", "gpu"], ["eig0", null], ["chefsi", "cpu"], ["grad", "cpu"], ["diis", "cpu"], ["other", "cpu"]];
+for (const [p] of mParts) mt += `<th>${NAMES[p]}<br>TF/s · MFU</th>`;
+mt += `<th>CheFSI<br>占 DGEMM</th><th>GPU 整体 MFU</th><th>CPU 整体 MFU</th></tr></thead><tbody>`;
+for (const r of R) { mt += `<tr><td>C${r.nc}</td><td class="num">${r.n}</td>`;
+  for (const [p] of mParts) { const q = r.P[p]; const tf = q.t > 0 ? q.f / q.t / 1e12 : NaN;
+    const dv = p === "eig0" ? (r.gpu_dense ? "gpu" : "cpu") : mParts.find(x => x[0] === p)[1];
+    mt += `<td class="num">${fmt(tf, 3)} · <span style="color:var(--${dv})">${pct(q.mfu)}</span></td>`; }
+  mt += `<td class="num">${pct(r.P.chefsi.ud)}</td><td class="num">${pct(r.B.gpu_mfu)}</td><td class="num">${pct(r.B.cpu_mfu)}</td></tr>`; }
+document.getElementById("mfu-table").innerHTML = mt + "</tbody>";
+
+// Speed table
+let st = `<thead><tr><th class="l">C</th><th>N</th><th>A 时间 s</th><th>B 时间 s</th><th>GPU s</th><th>CPU s</th><th>PCIe s</th><th>实测 A/B</th><th>GPU 部件<br>单独上限</th><th>B 再快<br>（峰值）</th><th>B 再快<br>（DGEMM）</th><th>B 再快<br>（GPU=0）</th><th>相对 A<br>（峰值）</th><th>相对 A<br>（GPU=0）</th></tr></thead><tbody>`;
+for (const r of R) { const b = r.B;
+  st += `<tr><td>C${r.nc}</td><td class="num">${r.n}</td><td class="num">${fmt(b.T_A_parts_s, 0)}</td><td class="num">${fmt(b.T_B_parts_s, 0)}</td><td class="num">${fmt(b.gpu_s, 0)}</td><td class="num">${fmt(b.cpu_s, 0)}</td><td class="num">${fmt(b.xfer_s, 1)}</td><td class="num"><b>${fmt(b.S_vs_A_measured, 2)}×</b></td><td class="num">${fmt(b.S_gpu_parts_at_peak, 2)}×</td><td class="num">${fmt(b.S_B_gpu_at_peak, 2)}×</td><td class="num">${fmt(b.S_B_gpu_at_dgemm, 2)}×</td><td class="num">${fmt(b.S_B_gpu_free, 2)}×</td><td class="num">${fmt(b.S_vs_A_gpu_at_peak, 2)}×</td><td class="num">${fmt(b.S_vs_A_gpu_free, 1)}×</td></tr>`; }
+document.getElementById("speed-table").innerHTML = st + "</tbody>";
+
+// A vs B table
+let at = `<thead><tr><th class="l">C</th><th>A: J</th><th>A: K</th><th>A: jk 实际</th><th>A: 本征值</th><th>A: DIIS</th><th>B: J</th><th>B: K</th><th>B: 本征值</th><th>B: DIIS</th><th>K 加速</th><th>J 加速</th><th>本征值加速</th></tr></thead><tbody>`;
+for (const r of R) { const a = r.A, p = r.P, be = p.eig0.t + p.chefsi.t;
+  at += `<tr><td>C${r.nc}</td><td class="num">${fmt(a.J, 0)}</td><td class="num">${fmt(a.K, 0)}</td><td class="num">${fmt(a.jk, 0)}</td><td class="num">${fmt(a.eig, 0)}</td><td class="num">${fmt(a.diis, 0)}</td><td class="num">${fmt(p.J.t, 0)}</td><td class="num">${fmt(p.K.t, 0)}</td><td class="num">${fmt(be, 0)}</td><td class="num">${fmt(p.diis.t, 0)}</td><td class="num">${fmt(a.K / p.K.t, 2)}×</td><td class="num">${fmt(a.J / p.J.t, 1)}×</td><td class="num">${fmt(a.eig / be, 2)}×</td></tr>`; }
+document.getElementById("ab-table").innerHTML = at + "</tbody>";
+
+// ---- charts
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); let st = attrs.style || ""; for (const k in attrs) { if (k === "style") continue; const v = String(attrs[k]); if ((k === "fill" || k === "stroke") && v.startsWith("var(")) st += `;${k}:${v}`; else e.setAttribute(k, v); } if (st) e.setAttribute("style", st); if (text != null) e.textContent = text; parent.appendChild(e); return e; }
+function legend(id, items) { document.getElementById(id).innerHTML = items.map(([n, c, dash]) => `<span style="--sw:var(${c})${dash ? ";opacity:.75" : ""}">${n}</span>`).join(""); }
+const sup = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+const e10 = v => "10" + String(v).split("").map(c => sup[c]).join("");
+
+function loglog(svgId, series, yLabel, W, H) {
+  const svg = document.getElementById(svgId); svg.innerHTML = "";
+  const m = { l: 58, r: 74, t: 22, b: 40 };
+  const xs = N, x0 = Math.log10(2000), x1 = Math.log10(36000);
+  const ys = series.flatMap(s => s.y.filter(v => v > 0));
+  const y0 = Math.floor(Math.log10(Math.min(...ys))), y1 = Math.ceil(Math.log10(Math.max(...ys)));
+  const X = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (Math.log10(v) - y0) / (y1 - y0) * (H - m.t - m.b);
+  for (let e = y0; e <= y1; e++) { el("line", { x1: m.l, x2: W - m.r, y1: Y(10 ** e), y2: Y(10 ** e), class: "grid" }, svg); el("text", { x: m.l - 6, y: Y(10 ** e) + 4, "text-anchor": "end" }, svg, e10(e)); }
+  for (const t of [2500, 5000, 10000, 20000, 30000]) { el("line", { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, class: "grid" }, svg); el("text", { x: X(t), y: H - m.b + 15, "text-anchor": "middle" }, svg, t >= 10000 ? (t / 1000) + "k" : t); }
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ttl" }, svg, "N（AO 数）");
+  el("text", { x: 14, y: m.t - 8, class: "ttl" }, svg, yLabel);
+  const labels = [];
+  for (const s of series) { const c = css(s.c); const pts = xs.map((x, i) => [x, s.y[i]]).filter(p => p[1] > 0);
+    el("polyline", { points: pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: c, "stroke-width": 2, "stroke-dasharray": s.dash ? "5 4" : "none" }, svg);
+    for (const p of pts) el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: c }, svg);
+    const lp = pts[pts.length - 1]; labels.push({ y: Y(lp[1]), x: X(lp[0]) + 6, t: s.tag, c }); }
+  labels.sort((a, b) => a.y - b.y); for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 12) labels[i].y = labels[i - 1].y + 12;
+  for (const l of labels) el("text", { x: l.x, y: l.y + 4, style: `fill:${l.c}` }, svg, l.t);
+}
+const fp = ["K", "J", "chefsi", "eig0", "grad", "diis", "other"];
+loglog("ch-flops", fp.map(p => ({ y: R.map(r => r.P[p].f), c: COL[p], tag: `${NAMES[p]} N^${F[p].flops.exp.toFixed(2)}` })), "FLOPs（整个 SCF）", 560, 360);
+legend("lg-flops", fp.map(p => [NAMES[p], COL[p]]));
+loglog("ch-time", fp.map(p => ({ y: R.map(r => r.P[p].t), c: COL[p], tag: `${NAMES[p]} N^${F[p].time.exp.toFixed(2)}` })), "实测时间 s（ab1 混合版）", 560, 360);
+legend("lg-time", fp.map(p => [NAMES[p], COL[p]]));
+
+// MFU chart (linear y)
+(function () {
+  const svg = document.getElementById("ch-mfu"), W = 560, H = 330, m = { l: 46, r: 92, t: 22, b: 40 };
+  const x0 = Math.log10(2000), x1 = Math.log10(36000);
+  const X = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - v / 1.0 * (H - m.t - m.b);
+  for (const v of [0, .2, .4, .6, .8, 1]) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, (v * 100) + "%"); }
+  for (const t of [2500, 5000, 10000, 20000, 30000]) el("text", { x: X(t), y: H - m.b + 15, "text-anchor": "middle" }, svg, t >= 10000 ? (t / 1000) + "k" : t);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ttl" }, svg, "N（AO 数）");
+  el("text", { x: 10, y: m.t - 8, class: "ttl" }, svg, "MFU（相对理论峰值）");
+  const ser = [["K", "--c2", r => r.P.K.mfu, "K（GPU）"], ["J", "--c1", r => r.P.J.mfu, "J（GPU）"], ["eig0", "--c4", r => r.gpu_dense ? r.P.eig0.mfu : null, "eig0（GPU）"],
+    ["chefsi", "--c3", r => r.P.chefsi.mfu, "CheFSI（CPU）"], ["chefsiud", "--c3", r => r.P.chefsi.ud, "CheFSI/DGEMM", true], ["grad", "--c5", r => r.P.grad.mfu, "grad（CPU）"]];
+  const labels = [];
+  for (const [k, c, f, name, dash] of ser) { const col = css(c); const pts = R.map(r => [r.n, f(r)]).filter(p => p[1] != null);
+    el("polyline", { points: pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2, "stroke-dasharray": dash ? "5 4" : "none" }, svg);
+    for (const p of pts) el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: col }, svg);
+    const lp = pts[pts.length - 1]; labels.push({ x: X(lp[0]) + 6, y: Y(lp[1]), t: name, c: col }); }
+  labels.sort((a, b) => a.y - b.y); for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 12) labels[i].y = labels[i - 1].y + 12;
+  for (const l of labels) el("text", { x: l.x, y: l.y + 4, style: `fill:${l.c}` }, svg, l.t);
+  legend("lg-mfu", [["K（GPU）", "--c2"], ["J（GPU）", "--c1"], ["eig0（GPU，N≤23150）", "--c4"], ["CheFSI（CPU，实线 = 理论峰值，虚线 = 占实测 DGEMM）", "--c3"], ["grad（CPU）", "--c5"]]);
+})();
+
+// stacked share chart
+(function () {
+  const svg = document.getElementById("ch-share"), W = 560, H = 330, m = { l: 46, r: 12, t: 22, b: 40 };
+  const parts = ["K", "J", "eig0", "chefsi", "diis", "grad", "fock", "other", "xfer"];
+  const bw = (W - m.l - m.r) / R.length;
+  const Y = v => H - m.b - v * (H - m.t - m.b);
+  for (const v of [0, .25, .5, .75, 1]) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, (v * 100) + "%"); }
+  el("text", { x: 10, y: m.t - 8, class: "ttl" }, svg, "混合版时间构成");
+  R.forEach((r, i) => { let acc = 0; const T = r.B.T_B_parts_s;
+    for (const p of parts) { const f = r.P[p].t / T; if (f <= 0) continue;
+      el("rect", { x: m.l + i * bw + 4, y: Y(acc + f), width: bw - 8, height: Math.max(0, Y(acc) - Y(acc + f)), fill: css(COL[p]) }, svg); acc += f; }
+    el("text", { x: m.l + i * bw + bw / 2, y: H - m.b + 15, "text-anchor": "middle" }, svg, "C" + r.nc);
+    el("text", { x: m.l + i * bw + bw / 2, y: H - m.b + 28, "text-anchor": "middle" }, svg, Math.round(T) + "s"); });
+  legend("lg-share", parts.map(p => [NAMES[p] + (["K", "J"].includes(p) ? "（GPU）" : p === "xfer" ? "" : p === "eig0" ? "（≤C344 GPU）" : "（CPU）"), COL[p]]));
+})();
+
+// speedup chart
+(function () {
+  const svg = document.getElementById("ch-speed"), W = 980, H = 360, m = { l: 50, r: 200, t: 22, b: 40 };
+  const x0 = Math.log10(2000), x1 = Math.log10(36000);
+  const X = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const y0 = 0, y1 = Math.log10(50);
+  const Y = v => H - m.b - (Math.log10(v) - y0) / (y1 - y0) * (H - m.t - m.b);
+  for (const v of [1, 2, 3, 5, 10, 20, 50]) { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, v + "×"); }
+  for (const t of [2500, 5000, 10000, 20000, 30000]) el("text", { x: X(t), y: H - m.b + 15, "text-anchor": "middle" }, svg, t >= 10000 ? (t / 1000) + "k" : t);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ttl" }, svg, "N（AO 数）");
+  el("text", { x: 10, y: m.t - 8, class: "ttl" }, svg, "相对 CPU 版（A）的加速，对数坐标");
+  const ser = [["实测 B", "--fg", r => r.B.S_vs_A_measured], ["GPU 部件跑到 DGEMM 速率", "--c1", r => r.B.T_A_parts_s / (r.B.T_B_parts_s / r.B.S_B_gpu_at_dgemm), true],
+    ["GPU 部件跑到 FP64 峰值", "--c2", r => r.B.S_vs_A_gpu_at_peak, true], ["GPU 耗时为 0（Amdahl）", "--c5", r => r.B.S_vs_A_gpu_free, true]];
+  const labels = [];
+  for (const [name, c, f, dash] of ser) { const col = css(c); const pts = R.map(r => [r.n, f(r)]);
+    el("polyline", { points: pts.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: col, "stroke-width": dash ? 1.8 : 2.6, "stroke-dasharray": dash ? "6 4" : "none" }, svg);
+    for (const p of pts) el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3, fill: col }, svg);
+    const lp = pts[pts.length - 1]; labels.push({ x: X(lp[0]) + 8, y: Y(lp[1]), t: `${name} ${lp[1].toFixed(2)}×`, c: col }); }
+  labels.sort((a, b) => a.y - b.y); for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 13) labels[i].y = labels[i - 1].y + 13;
+  for (const l of labels) el("text", { x: l.x, y: l.y + 4, style: `fill:${l.c}` }, svg, l.t);
+  legend("lg-speed", ser.map(([n, c, , d]) => [n, c, d]));
+})();
+</script>
